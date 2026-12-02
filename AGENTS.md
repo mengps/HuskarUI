@@ -12,10 +12,10 @@ HuskarUI 是一套参考 Ant Design 的 Qt Quick/QML 组件库（MIT）。README
 
 先确保子模块已拉取：`git clone --recursive`，已有仓库执行 `git submodule update --init --recursive`。
 
-本机 Qt 装在 `/home/mengpengsheng/Qt`（6.7.3、6.8.9）。Ninja（CI 同款）：
+Qt 6 安装路径因机器而异，把 `CMAKE_PREFIX_PATH` 指向本机对应平台目录即可（如 Qt 6.8.9 的 `gcc_64`、`msvc2022_64` 或 `macos`）。Ninja（CI 同款）：
 
 ```sh
-cmake -DCMAKE_PREFIX_PATH=/home/mengpengsheng/Qt/6.8.9/gcc_64 -G Ninja -B build -S .
+cmake -DCMAKE_PREFIX_PATH=<Qt6 安装目录> -G Ninja -B build -S .
 cmake --build build --config Release --target all install --parallel
 ```
 
