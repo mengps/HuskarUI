@@ -51,8 +51,8 @@ Visual Studio generator 则把构建目标换成 `ALL_BUILD INSTALL`。Windows �
 
 ### Gallery 与文档流水线
 
-- Gallery 既是演示程序也是文档源：`gallery/qml/Examples/<Category>/Exp<Component>.qml` 中的 `DocDescription`、`Description`、`ThemeToken`、`CodeBox` 文本就是组件文档与示例代码。
-- 新增或修改示例页面时，要在 `gallery/qml/Global.qml` 的 `galleryModel` 中注册，并把 QML 文件加入 `gallery/CMakeLists.txt` 的 `QML_FILES`。
+- Gallery 既是演示程序也是文档源：`gallery/ui/Examples/<Category>/Exp<Component>.qml` 中的 `DocDescription`、`Description`、`ThemeToken`、`CodeBox` 文本就是组件文档与示例代码。
+- 新增或修改示例页面时，要在 `gallery/ui/Global.qml` 的 `galleryModel` 中注册，并把 QML 文件加入 `gallery/CMakeLists.txt` 的 `QML_FILES`。
 - `python utils/main.py` 会**删除并重建** `docs/`，从 Examples 重新提取文档，同时更新 `.agents/skills/huskarui/guide.metainfo.json`。不要手改 `docs/`（会被覆盖）：应修改示例中的文档块后重新生成。脚本依赖 `loguru`。
 - 文档内部链接写作 `[文字](internal://ComponentName)`，生成器会转换成相对路径。
 - `utils/extract_docs.py` 的 `sources_table` 把每个组件映射到源文件。新增组件后要补这一项，否则生成的文档没有源文件引用。

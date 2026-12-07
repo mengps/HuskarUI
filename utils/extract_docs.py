@@ -149,7 +149,7 @@ def extract_category(file_path: str) -> str:
     """从文件路径中提取组件分类
 
     Args:
-        file_path: 文件路径，格式为 gallery/qml/Examples/Category/ExpComponent.qml
+        file_path: 文件路径，格式为 gallery/ui/Examples/Category/ExpComponent.qml
 
     Returns:
         分类名称，如DataDisplay、Feedback等

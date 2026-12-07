@@ -28,7 +28,7 @@ int main(int argc, char *argv[])
 
     CustomTheme::instance()->registerAll();
 
-    const QUrl url = QUrl(QStringLiteral("qrc:/Gallery/qml/Gallery.qml"));
+    const QUrl url = QUrl(QStringLiteral("qrc:/Gallery/ui/Gallery.qml"));
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreated,
         &app, [url](QObject *obj, const QUrl &objUrl) {
             if (!obj && url == objUrl)

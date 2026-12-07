@@ -17,7 +17,7 @@ def gen_docs() -> None:
     docs_dir = cwd / "docs"
     if docs_dir.exists():
         rmtree(docs_dir)
-    examples_dir = cwd / "gallery/qml/Examples"
+    examples_dir = cwd / "gallery/ui/Examples"
     output_meta_path = cwd / ".agents/skills/huskarui/guide.metainfo.json"
     docs = extract_all_docs(examples_dir, cwd)
     save_docs_to_json(docs, output_meta_path)
