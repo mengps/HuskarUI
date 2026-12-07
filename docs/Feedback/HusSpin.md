@@ -50,7 +50,7 @@ colorProgressBar | color | - | 进度环颜色
 colorProgressTrack | color | - | 进度环轨道颜色
 colorContentMask | color | - | 局部加载遮罩颜色
 colorFullscreenMask | color | - | 全屏加载遮罩颜色
-sizeHint | string | 'normal' | 支持 'small'（14）、'normal'（20）、'large'（32）
+sizeHint | string | 'normal' | 尺寸提示，支持 'small'、'normal'、'large'，缩放比例取自 `HusTheme.sizeHint`
 contentDescription | string | '' | 内容描述(提高可用性)
 
 <br/>

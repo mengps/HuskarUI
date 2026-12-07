@@ -47,13 +47,7 @@ T.Control {
     property color colorContentMask: themeSource.colorContentMask
     property color colorFullscreenMask: themeSource.colorFullscreenMask
     property string sizeHint: 'normal'
-    property real sizeRatio: {
-        switch (sizeHint) {
-        case 'small': return 0.7;
-        case 'large': return 1.6;
-        default: return 1.0;
-        }
-    }
+    property real sizeRatio: HusTheme.sizeHint[sizeHint]
     property string contentDescription: ''
     property var themeSource: HusTheme.HusSpin
 
