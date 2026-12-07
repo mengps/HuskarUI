@@ -93,10 +93,6 @@ input | [HusInput](./HusInput.md) | - | 访问内部输入框
 
 ### 支持的函数：
 
-- `increase()` 增加数值(步长由属性 `step` 给出) 
-
-- `decrease()` 减少数值(步长由属性 `step` 给出) 
-
 - `getFullText(): string` 获取完整输入文本 
 
 以下函数来自 `TextInput`，具体请查阅官方文档：
