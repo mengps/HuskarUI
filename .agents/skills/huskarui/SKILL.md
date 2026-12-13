@@ -1,5 +1,5 @@
 ---
-name: "HuskarUI"
+name: huskarui
 description: "Queries HuskarUI metadata with Python and guides HuskarUI-first QML/C++ code. Invoke when choosing components, checking examples, or generating HuskarUI UI."
 ---
 
