@@ -51,6 +51,9 @@ T.Control {
         Variant_Outlined
     }
 
+    signal stepClicked(int index)
+
+    property bool animationEnabled: HusTheme.animationEnabled
     property var items: []
     property int current: 0
     property int initial: 0
@@ -59,16 +62,12 @@ T.Control {
     property int variant: HusSteps.Variant_Filled
     property int orientation: Qt.Horizontal
     property int titlePlacement: Qt.Horizontal
-    property string sizeHint: 'normal'
     property bool responsive: true
     property bool ellipsis: false
     property bool interactive: false
-    property bool animationEnabled: HusTheme.animationEnabled
     property int maxCount: 0
     property real percent: -1
     property real offset: 0
-    property Component iconDelegate: null
-    property Component contentDelegate: null
     property var styles: ({})
     property real iconSize: sizeHint === 'small' ? iconSizeSmall : 32
     property real iconSizeSmall: 24
@@ -91,18 +90,71 @@ T.Control {
     property color colorError: themeSource.colorError
     property color colorText: themeSource.colorText
     property color colorLine: themeSource.colorLine
-
+    property string sizeHint: 'normal'
     property var themeSource: HusTheme.HusSteps
 
-    signal stepClicked(int index)
+    property Component iconDelegate: null
+    property Component contentDelegate: null
+
+    Accessible.role: Accessible.Grouping
 
     objectName: '__HusSteps__'
     implicitWidth: implicitContentWidth + leftPadding + rightPadding
     implicitHeight: implicitContentHeight + topPadding + bottomPadding
-    font.family: themeSource.fontFamily
-    font.pixelSize: Number(themeSource.fontSize)
+    font {
+        family: themeSource.fontFamily
+        pixelSize: parseInt(themeSource.fontSize)
+    }
     padding: __private.styles.root?.padding ?? 0
-    Accessible.role: Accessible.Grouping
+    background: HusRectangle {
+        color: __private.styles.root?.color ?? 'transparent'
+        radius: __private.styles.root?.radius ?? 0
+        border.color: __private.styles.root?.borderColor ?? 'transparent'
+        border.width: __private.styles.root?.borderWidth ?? 0
+        border.style: __private.styles.root?.borderStyle ?? Qt.SolidLine
+    }
+    contentItem: Item {
+        id: __layout
+
+        readonly property int count: __private.displayItems.length
+        readonly property real inlineOffset: __private.inline && !__private.vertical ? Math.max(0, control.offset) : 0
+        readonly property real offsetWidth: width * inlineOffset / Math.max(1, count + inlineOffset)
+        readonly property real panelTip: Math.min(__private.panelPoint, width / Math.max(1, 3 * count))
+        readonly property real regularWidth: __private.regularHorizontal ?
+                                             __grid.children.reduce((total, child) => total + (child instanceof StepItem ?
+                                                                  child.implicitWidth : 0), 0) +
+                                             Math.max(0, count - 1) * __grid.columnSpacing : 0
+        readonly property real extraWidth: Math.max(0, width - regularWidth) / Math.max(1, count - 1)
+
+        implicitWidth: {
+            if (__private.panel)
+                return count * control.cellWidth + Math.max(0, count - 1) * __private.panelPoint;
+            if (__private.regularHorizontal)
+                return regularWidth;
+            return __grid.implicitWidth + inlineOffset * control.inlineCellWidth;
+        }
+        implicitHeight: __grid.implicitHeight
+
+        GridLayout {
+            id: __grid
+
+            LayoutMirroring.enabled: false
+            LayoutMirroring.childrenInherit: true
+
+            x: control.mirrored || !__private.inline ? 0 : parent.offsetWidth
+            width: parent.width - parent.offsetWidth
+            columns: __private.vertical ? 1 : Math.max(1, __private.displayItems.length)
+            rowSpacing: __private.inline || !__private.vertical ? 0 : 12
+            columnSpacing: __private.stacked || __private.panel || __private.navigation || __private.vertical ? 0 :
+                           __private.itemGap
+            layoutDirection: control.mirrored ? Qt.RightToLeft : Qt.LeftToRight
+
+            Repeater {
+                model: __private.displayItems.length
+                delegate: StepItem {}
+            }
+        }
+    }
 
     QtObject {
         id: __private
@@ -188,57 +240,6 @@ T.Control {
                     return HusSteps.Status_Error;
             }
             return step.to <= currentIndex ? HusSteps.Status_Finish : HusSteps.Status_Wait;
-        }
-    }
-
-    background: HusRectangle {
-        color: __private.styles.root?.color ?? 'transparent'
-        radius: __private.styles.root?.radius ?? 0
-        border.color: __private.styles.root?.borderColor ?? 'transparent'
-        border.width: __private.styles.root?.borderWidth ?? 0
-        border.style: __private.styles.root?.borderStyle ?? Qt.SolidLine
-    }
-
-    contentItem: Item {
-        id: __layout
-
-        readonly property int count: __private.displayItems.length
-        readonly property real inlineOffset: __private.inline && !__private.vertical ? Math.max(0, control.offset) : 0
-        readonly property real offsetWidth: width * inlineOffset / Math.max(1, count + inlineOffset)
-        readonly property real panelTip: Math.min(__private.panelPoint, width / Math.max(1, 3 * count))
-        readonly property real regularWidth: __private.regularHorizontal ?
-                                             __grid.children.reduce((total, child) => total + (child instanceof StepItem ?
-                                                                  child.implicitWidth : 0), 0) +
-                                             Math.max(0, count - 1) * __grid.columnSpacing : 0
-        readonly property real extraWidth: Math.max(0, width - regularWidth) / Math.max(1, count - 1)
-
-        implicitWidth: {
-            if (__private.panel)
-                return count * control.cellWidth + Math.max(0, count - 1) * __private.panelPoint;
-            if (__private.regularHorizontal)
-                return regularWidth;
-            return __grid.implicitWidth + inlineOffset * control.inlineCellWidth;
-        }
-        implicitHeight: __grid.implicitHeight
-
-        GridLayout {
-            id: __grid
-
-            LayoutMirroring.enabled: false
-            LayoutMirroring.childrenInherit: true
-
-            x: control.mirrored || !__private.inline ? 0 : parent.offsetWidth
-            width: parent.width - parent.offsetWidth
-            columns: __private.vertical ? 1 : Math.max(1, __private.displayItems.length)
-            rowSpacing: __private.inline || !__private.vertical ? 0 : 12
-            columnSpacing: __private.stacked || __private.panel || __private.navigation || __private.vertical ? 0 :
-                           __private.itemGap
-            layoutDirection: control.mirrored ? Qt.RightToLeft : Qt.LeftToRight
-
-            Repeater {
-                model: __private.displayItems.length
-                delegate: StepItem {}
-            }
         }
     }
 
@@ -541,8 +542,10 @@ T.Control {
                 anchors.centerIn: parent
                 visible: !__step.custom && !__step.dot && !__step.finished && !__step.error
                 text: __step.sourceIndex + control.initial + 1
-                font.family: control.font.family
-                font.pixelSize: control.iconFontSize
+                font {
+                    family: control.font.family
+                    pixelSize: control.iconFontSize
+                }
                 color: __private.styles.itemIcon?.textColor ?? __step.iconForeground
                 Accessible.ignored: true
             }
@@ -620,8 +623,10 @@ T.Control {
                 visible: text.length > 0
                 text: __step.dataItem.title ?? ''
                 textFormat: Text.PlainText
-                font.family: control.font.family
-                font.pixelSize: __private.titleSize
+                font {
+                    family: control.font.family
+                    pixelSize:__private.titleSize
+                }
                 color: __private.styles.itemTitle?.color ?? __step.titleColor
                 lineHeightMode: Text.FixedHeight
                 lineHeight: __private.titleLine
@@ -641,8 +646,10 @@ T.Control {
                 visible: text.length > 0
                 text: __step.dataItem.subTitle ?? ''
                 textFormat: Text.PlainText
-                font.family: control.font.family
-                font.pixelSize: __private.subtitleSize
+                font {
+                    family: control.font.family
+                    pixelSize:__private.subtitleSize
+                }
                 color: __private.styles.itemSubtitle?.color ??
                        (__private.inline ? control.themeSource.colorSubtle : __private.panel && __step.active || __step.error ?
                                            __step.contentColor : control.themeSource.colorDescription)
@@ -673,9 +680,11 @@ T.Control {
                 width: parent.width
                 text: typeof __step.dataItem.content === 'string' ? __step.dataItem.content : (__step.dataItem.description ?? '')
                 textFormat: Text.PlainText
-                font.family: control.font.family
-                font.pixelSize: control.font.pixelSize
-                font.italic: __private.styles.itemContent?.italic ?? false
+                font {
+                    family: control.font.family
+                    pixelSize: control.font.pixelSize
+                    italic: __private.styles.itemContent?.italic ?? false
+                }
                 lineHeightMode: Text.FixedHeight
                 lineHeight: __private.contentLine
                 color: __private.styles.itemContent?.color ?? __step.contentColor
@@ -721,11 +730,11 @@ T.Control {
                 if (!__step.active)
                     control.stepClicked(__step.sourceIndex + control.initial);
             }
+            Keys.onReturnPressed: clicked()
+            Keys.onEnterPressed: clicked()
 
             Accessible.description: __descriptionText.text
             Accessible.selected: __step.active
-            Keys.onReturnPressed: clicked()
-            Keys.onEnterPressed: clicked()
         }
     }
 }
