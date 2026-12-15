@@ -15,18 +15,25 @@ Flickable {
 
         DocDescription {
             desc: qsTr(`
-# HusSteps 步骤条
-
-展示多步骤流程的当前位置和各步骤的状态。
-
-* **模块 { HuskarUI.Basic }**
-* **继承自 { Control }**
-
-### 支持的属性：
-
+# HusSteps 步骤条\n
+展示多步骤流程的当前位置和各步骤的状态。\n
+* **模块 { HuskarUI.Basic }**\n
+* **继承自 { Control }**\n
+\n<br/>
+\n### 支持的代理：\n
+- **iconDelegate: Component** 自定义步骤图标代理，可访问属性：\n
+  - \`stepIndex: int\` 步骤索引(含 initial)\n
+  - \`stepStatus: enum\` 步骤状态\n
+  - \`stepActive: bool\` 是否为当前步骤\n
+  - \`stepData: var\` 步骤数据\n
+- **contentDelegate: Component** 自定义步骤详情代理，可访问属性：\n
+  - \`stepIndex: int\` 步骤索引(含 initial)\n
+  - \`stepData: var\` 步骤数据\n
+\n<br/>
+\n### 支持的属性：\n
 属性名 | 类型 | 默认值 | 描述
 ------ | --- | :---: | ---
-items | array | [] | 步骤数组。每项支持 title、subTitle、content、iconSource、status、disabled。description 可作为 content 的别名。修改步骤数据后重新赋值以刷新视图
+items | array | [] | 步骤数组。修改步骤数据后重新赋值以刷新视图
 current | int | 0 | 当前步骤索引
 initial | int | 0 | 首个步骤的索引，同时影响步骤编号
 status | enum | HusSteps.Status_Process | 当前步骤的状态。支持 Status_Wait、Status_Process、Status_Finish、Status_Error。单项 status 优先
@@ -42,9 +49,6 @@ animationEnabled | bool | HusTheme.animationEnabled | 是否开启动画
 maxCount | int | 0 | 大于等于 3 时限制显示的实际步骤数，折叠区间显示为省略节点
 percent | real | -1 | 默认类型的进行中的步骤显示环形进度，范围 0–100
 offset | real | 0 | 横向内联类型起始侧留空的步骤列数
-iconDelegate | Component | null | 自定义步骤图标，可读取 stepIndex、stepStatus、stepActive、stepData
-contentDelegate | Component | null | 自定义步骤详情，可读取 stepIndex 和 stepData
-styles | object / function | {} | 按语义部位设置外观。函数接收 HusSteps 实例
 iconSize | real | 32 或 iconSizeSmall | 默认及导航类型的步骤图标尺寸，小号时默认取 iconSizeSmall
 iconSizeSmall | real | 24 | 小号步骤图标尺寸
 customIconFontSize | real | 24 | 自定义图标的字号
@@ -62,21 +66,38 @@ navArrowColor | color | HusTheme.Primary.colorTextDisabled | 导航步骤之间�
 labelGap | real | 8 | 步骤图标与标题、同行标题与副标题的基础间距
 lineWidth | real | 1 | 步骤连线和描边的基础线宽
 responsiveWidth | real | 576 | 自动切换为纵向布局的窗口宽度阈值
-colorPrimary / colorError / colorText / colorLine | color | 主题值 | 常用状态色、正文色及连线色
+colorPrimary | color | - | 步骤条主色
+colorError | color | - | 步骤条错误色
+colorText | color | - | 步骤条正文色
+colorLine | color | - | 步骤条连线色
 themeSource | var | HusTheme.HusSteps | 步骤条的主题令牌
-
-未指定状态的步骤按索引推导。当前步骤之前为已完成，之后为等待。
-
-### 语义样式
-
-- \`root\` 支持 padding、color、radius、borderColor、borderWidth、borderStyle。
-- \`itemIcon\` 支持 radius、color、borderColor、textColor。
-- \`itemTitle\`、\`itemSubtitle\` 和 \`itemContent\` 支持 color，详情另支持 italic。
-- \`itemRail\` 支持 color。
-
-### 支持的信号：
-
-- \`stepClicked(index: int)\` 用户激活其他可用步骤时发出。应用可在此信号中更新 \`current\`。
+\n<br/>
+\n### {items}支持的属性：\n
+属性名 | 类型 | 可选/必选 | 描述
+------ | --- | :---: | ---
+title | string | 必选 | 标题
+subTitle | string | 可选 | 副标题
+content | string | 可选 | 详情内容
+description | string | 可选 | 详情内容别名，content 为字符串时优先
+iconSource | int丨string | 可选 | 自定义步骤图标
+status | enum | 可选 | 单项状态，支持 HusSteps.Status_Wait、Status_Process、Status_Finish、Status_Error
+disabled | bool | 可选 | 是否禁用
+\n<br/>
+\n未指定状态的步骤按索引推导。当前步骤之前为已完成，之后为等待。\n
+\n<br/>
+\n### {styles}支持的属性：\n
+\`styles\` 可设置为样式对象，也可设置为接收 HusSteps 实例并返回样式对象的函数。\n
+属性名 | 类型 | 可选/必选 | 描述
+------ | --- | :---: | ---
+root | object | 可选 | 根节点样式，支持 padding、color、radius、borderColor、borderWidth、borderStyle
+itemIcon | object | 可选 | 步骤图标样式，支持 radius、color、borderColor、textColor
+itemTitle | object | 可选 | 步骤标题样式，支持 color
+itemSubtitle | object | 可选 | 步骤副标题样式，支持 color
+itemContent | object | 可选 | 步骤详情样式，支持 color、italic
+itemRail | object | 可选 | 步骤连线样式，支持 color
+\n<br/>
+\n### 支持的信号：\n
+- \`stepClicked(index: int)\` 用户激活其他可用步骤时发出。应用可在此信号中更新 \`current\`。\n
 `)
         }
 
