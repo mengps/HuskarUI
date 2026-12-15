@@ -8,4 +8,5 @@ Navigation分类包含以下组件：
 - [HusContextMenu 上下文菜单](./HusContextMenu.md)
 - [HusMenu 菜单](./HusMenu.md)
 - [HusPagination 分页](./HusPagination.md)
+- [HusSteps 步骤条](./HusSteps.md)
 - [HusScrollBar 滚动条](./HusScrollBar.md)

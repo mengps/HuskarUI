@@ -209,6 +209,13 @@ QtObject {
                     desc: qsTr('defaultButton[Width/Height]支持自动宽高。\n拼写变化: [prev/next]ButtonTooltip->[prev/next]ButtonToolTip。')
                 },
                 {
+                    key: 'HusSteps',
+                    label: qsTr('HusSteps 步骤条'),
+                    source: './Examples/Navigation/ExpSteps.qml',
+                    addVersion: '0.7.1.0',
+                    desc: qsTr('展示多步骤流程的当前位置和各步骤的状态。')
+                },
+                {
                     key: 'HusContextMenu',
                     label: qsTr('HusContextMenu 上下文菜单'),
                     source: './Examples/Navigation/ExpContextMenu.qml',

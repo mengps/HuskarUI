@@ -98,6 +98,7 @@ sources_table = {
     "HusOTPInput": ["src/imports/HusOTPInput.qml"],
     "HusPage": ["src/imports/HusPage.qml"],
     "HusPagination": ["src/imports/HusPagination.qml"],
+    "HusSteps": ["src/imports/HusSteps.qml"],
     "HusPopconfirm": ["src/imports/HusPopconfirm.qml"],
     "HusPopover": ["src/imports/HusPopover.qml"],
     "HusPopup": ["src/imports/HusPopup.qml"],

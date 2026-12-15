@@ -103,6 +103,7 @@ qt_add_qml_module(${PROJECT_NAME}
         ui/Examples/Navigation/ExpContextMenu.qml
         ui/Examples/Navigation/ExpScrollBar.qml
         ui/Examples/Navigation/ExpPagination.qml
+        ui/Examples/Navigation/ExpSteps.qml
         ui/Examples/Navigation/ExpBreadcrumb.qml
         ui/Examples/Layout/ExpDivider.qml
         ui/Examples/Layout/ExpSpace.qml
@@ -167,6 +168,10 @@ qt_add_resources(${PROJECT_NAME} "images"
     PREFIX "/Gallery"
     FILES
         images/huskarui_new_square.svg
+        images/steps-avatar-0.png
+        images/steps-avatar-1.png
+        images/steps-avatar-2.png
+        images/steps-avatar-3.png
         images/switch_effect1.jpg
         images/switch_effect2.jpg
 )
