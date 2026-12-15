@@ -169,6 +169,24 @@ QtObject {
         },
 
         OverviewSample {
+            key: 'HusSteps'
+            content: Item {
+                HusSteps {
+                    anchors.centerIn: parent
+                    width: parent.width - 32
+                    orientation: Qt.Vertical
+                    sizeHint: 'small'
+                    current: 1
+                    items: [
+                        { title: 'Finished' },
+                        { title: 'In Progress' },
+                        { title: 'Waiting' }
+                    ]
+                }
+            }
+        },
+
+        OverviewSample {
             key: 'HusContextMenu'
             normalSize: Qt.size(388, 258)
             compactSize: Qt.size(328, 240)
