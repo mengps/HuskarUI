@@ -709,7 +709,7 @@ T.Control {
         HoverHandler {
             id: __hover
             enabled: __step.available && (__step.clickable || __private.inline)
-            cursorShape: __step.clickable && !__step.active || __private.inline ? Qt.PointingHandCursor : Qt.ArrowCursor
+            cursorShape: __step.clickable || __private.inline ? Qt.PointingHandCursor : Qt.ArrowCursor
         }
 
         HusToolTip {
@@ -732,6 +732,10 @@ T.Control {
             }
             Keys.onReturnPressed: clicked()
             Keys.onEnterPressed: clicked()
+
+            HoverHandler {
+                cursorShape: Qt.PointingHandCursor
+            }
 
             Accessible.description: __descriptionText.text
             Accessible.selected: __step.active
