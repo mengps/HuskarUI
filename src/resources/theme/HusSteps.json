@@ -1,0 +1,25 @@
+{
+    "__style__": {
+        "fontFamily": "@fontPrimaryFamily",
+        "fontSize": "@fontPrimarySize",
+        "panelRadius": "@radiusPrimary",
+        "colorPrimary": "@colorPrimary",
+        "colorPrimaryHover": "@colorPrimaryHover",
+        "colorPrimaryBg": "@colorPrimaryBg",
+        "colorPrimaryBgHover": "@colorPrimaryBgHover",
+        "colorOnPrimary": "#ffffff",
+        "colorError": "@colorError",
+        "colorErrorBg": "@colorErrorBg",
+        "colorErrorBgHover": "@colorErrorBgHover",
+        "colorErrorHover": "@colorErrorHover",
+        "colorText": "@colorTextPrimary",
+        "colorLabel": "@colorTextSecondary",
+        "colorDescription": "@colorTextTertiary",
+        "colorSubtle": "@colorTextQuaternary",
+        "colorDisabled": "@colorTextQuaternary",
+        "colorFill": "@colorFillSecondary",
+        "colorLine": "@colorTextQuaternary",
+        "colorProgressTrack": "@colorSplit",
+        "colorContainer": "@colorBgContainer"
+    }
+}
