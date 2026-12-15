@@ -76,4 +76,11 @@ python .agents/skills/huskarui/query_metainfo.py .agents/skills/huskarui/guide.m
 - 使用 4 空格缩进。优先使用 `let`/`const`，比较时使用 `===`/`!==`。
 - QML 组件根对象只声明公开接口。内部状态、派生属性和辅助函数放在 `QtObject { id: __private }` 中，通过 `__private.xxx` 使用。根对象上带 `__` 前缀的属性仍可被外部访问。
 - 枚举常量命名形如 `Type_Default`、`Shape_Circle`。
+- QML 中设置同一对象的多个分组属性（如 `font`、`anchors`、`padding` 等）时，使用分组块写法，不要拆成多条`anchors.*`，而应该使用：
+```qml
+  anchors {
+      fill: parent
+      margins: 8
+  }
+```
 - 源文件保留 MIT 许可头。
