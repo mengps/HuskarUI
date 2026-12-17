@@ -33,6 +33,7 @@ Flickable {
 \n### 支持的属性：\n
 属性名 | 类型 | 默认值 | 描述
 ------ | --- | :---: | ---
+animationEnabled | bool | HusTheme.animationEnabled | 是否开启动画
 items | array | [] | 步骤数组。修改步骤数据后重新赋值以刷新视图
 current | int | 0 | 当前步骤索引
 initial | int | 0 | 首个步骤的索引，同时影响步骤编号
@@ -45,7 +46,6 @@ sizeHint | string | 'normal' | 支持 'normal' 和 'small'
 responsive | bool | true | 当窗口宽度小于 responsiveWidth 时自动切换为纵向
 ellipsis | bool | false | 文字超出可用宽度时显示省略号
 interactive | bool | false | 允许用户通过鼠标或键盘激活步骤
-animationEnabled | bool | HusTheme.animationEnabled | 是否开启动画
 maxCount | int | 0 | 大于等于 3 时限制显示的实际步骤数，折叠区间显示为省略节点
 percent | real | -1 | 默认类型的进行中的步骤显示环形进度，范围 0–100
 offset | real | 0 | 横向内联类型起始侧留空的步骤列数
