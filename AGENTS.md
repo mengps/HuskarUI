@@ -1,86 +1,85 @@
-# 仓库规范
+# HuskarUI 开发指南
 
-## 项目概况
+HuskarUI 是参考 Ant Design 的 Qt Quick/QML 组件库，采用 MIT 许可和 C++17。按 README 和 CI 使用 Qt 6.7 及以上版本，CMake 的最低查找版本为 6.5。以下命令均在仓库根目录执行。
 
-HuskarUI 是一套参考 Ant Design 的 Qt Quick/QML 组件库（MIT）。README 与 CI 以 Qt >= 6.7 为准（CMake 最低查找 6.5），C++ 标准 17。仓库同时包含组件库与 Gallery 演示/文档程序。
+## 开始修改前
 
-- `src/` → QML 模块 `HuskarUI.Basic`：`src/imports/*.qml` 是全部 `Hus*` 组件；`src/cpp/` 是 C++ 支撑库与 QML 单例（`HusTheme`、`HusApp`、`HusApi`、`HusRouter`、`HusThemeFunctions`）。
-- `src_impl/` → QML 模块 `HuskarUI.Impl`：`HusWindowAgent`，基于 qwindowkit 的无边框窗口实现。
-- `3rdparty/` 下有两个 git submodule：`qwindowkit`、`QR-Code-generator`。
-
-## 构建
-
-先确保子模块已拉取：`git clone --recursive`，已有仓库执行 `git submodule update --init --recursive`。
-
-Qt 6 安装路径因机器而异，把 `CMAKE_PREFIX_PATH` 指向本机对应平台目录即可（如 Qt 6.8.9 的 `gcc_64`、`msvc2022_64` 或 `macos`）。Ninja（CI 同款）：
+- 用 `git status --short` 检查工作区，保留已有改动。跨仓库管理使用 `repo`，本仓库的第三方依赖使用 Git 子模块。
+- 写 HuskarUI 代码前先查询组件 API。只通过脚本查询 `guide.metainfo.json`，不要整份读取。若文档与实现不一致，核对对应的 QML 和 C++ 声明。
 
 ```sh
-cmake -DCMAKE_PREFIX_PATH=<Qt6 安装目录> -G Ninja -B build -S .
-cmake --build build --config Release --target all install --parallel
+meta=.agents/skills/huskarui
+python3 "$meta/query_metainfo.py" "$meta/guide.metainfo.json" HusButton --exact
 ```
 
-Visual Studio generator 则把构建目标换成 `ALL_BUILD INSTALL`。Windows 上使用 Ninja 需要在 MSVC 开发者环境（`vcvars64`）中运行。
+将 `HusButton --exact` 换成 `list` 可列出组件，换成 `button` 可按关键词搜索。
 
-- 安装默认写入 Qt SDK（`INSTALL_HUSKARUI_IN_DEFAULT_LOCATION=ON`）：头文件到 `include/HuskarUI`，库到 `bin`/`lib`，QML 插件到 `qml/HuskarUI/Basic` 与 `qml/HuskarUI/Impl`。改安装位置：`-DINSTALL_HUSKARUI_IN_DEFAULT_LOCATION=OFF -DHUSKARUI_INSTALL_DIRECTORY=<dir>`。
-- Gallery 可执行文件输出到 `bin/<BuildType>/`；运行前需已 `install`，或保证 `HuskarUIBasic` / `HuskarUIImpl` 库在加载路径中。
-- 常用选项：`BUILD_HUSKARUI_GALLERY`（默认 ON）、`BUILD_HUSKARUI_STATIC_LIBRARY`（默认 OFF）、`BUILD_HUSKARUI_ON_DESKTOP_PLATFORM`（桌面平台默认 ON，关闭后不构建 qwindowkit）。
-- 版本号在根 `CMakeLists.txt` 的 `HUSKARUI_VERSION_MAJOR/MINOR/PATCH/TWEAK`。
+## 按任务定位文件
 
-消费方用法：`find_package(HuskarUI REQUIRED)` 后 `target_link_libraries(<target> HuskarUI::Basic)`，QML 中 `import HuskarUI.Basic`。
+| 任务 | 修改位置与注意事项 |
+| --- | --- |
+| 实现组件 | `src/imports/HusButton.qml` 属于 `HuskarUI.Basic`。需要在 Qt Designer 展示时，补充 `src/designer/huskaruibasic.metainfo`。 |
+| 注册 C++ 类型 | 在 `src/cpp/` 使用 `QML_ELEMENT` 或 `QML_NAMED_ELEMENT`，单例加 `QML_SINGLETON`。导出宏为 `HUSKARUI_EXPORT`。 |
+| 处理 Qt 版本差异 | 查看 `src/CMakeLists.txt` 中的私有模块检测，尤其是 TreeModel 和 QQuickDoubleSpinBox 的编译条件。 |
+| 修改无边框窗口 | `src_impl/` 提供 `HuskarUI.Impl` 模块和 `HusWindowAgent`，桌面实现依赖 qwindowkit。 |
+| 调整版本号 | 修改根 `CMakeLists.txt` 中的 `HUSKARUI_VERSION_{MAJOR,MINOR,PATCH,TWEAK}`。 |
 
-## 验证
+### 组件与主题
 
-- 仓库没有自动化测试，也没有 clang-format / qmllint 配置。CI（`.github/workflows/`）只做构建，覆盖 Windows MSVC、Linux GCC、macOS Clang 及 Qt 6.7.3–6.10.3。
-- 修改后至少要构建通过。UI 改动应运行 Gallery 验证，或用 `.agents/skills/qmlpreviewer` 的 Qt 6 `qml` 截图流程单独预览 QML 文件。
+`src/CMakeLists.txt` 通过 `hus_get_dir_sources` 收集 `imports/*.qml` 和 `resources/theme/*.json`。**新增、删除或重命名这些文件后，重新运行 CMake 配置**，无需逐个列入源文件清单。
 
-## 架构
+组件通过 `property var themeSource: HusTheme.HusButton` 读取主题，例如 `themeSource.colorText`。新增独立组件主题时，以 `HusButton` 为例核对四处，名称保持一致。
 
-### 组件与 C++ 注册
+1. 在 `src/resources/theme/HusButton.json` 定义组件的 `__style__`，优先用 `@token` 引用全局值。
+2. 在同目录 `Index.json` 的 `__component__` 中添加 `"HusButton": ":/HuskarUI/resources/theme/HusButton.json"`。
+3. 在 `src/cpp/theme/hustheme.h` 声明 `HUS_PROPERTY_READONLY(QVariantMap, HusButton)`。
+4. 在 `src/cpp/theme/hustheme.cpp` 的 `initializeComponentPropertyHash()` 中添加 `ADD_COMPONENT_PROPERTY(HusButton)`。
 
-- 组件文件为 `src/imports/*.qml`，优先继承 `QtQuick.Templates`（如 `T.Button`）。CMake 通过 `hus_get_dir_sources` glob `imports/*.qml`，新增 QML 文件无需改 `src/CMakeLists.txt`（但需重新运行一次 CMake 配置才会被 glob 到）；如需在 Qt Designer 中显示，再补 `src/designer/huskaruibasic.metainfo`。
-- C++ 类型通过 `QML_ELEMENT` / `QML_SINGLETON` + `QML_NAMED_ELEMENT` 注册，导出宏为 `HUSKARUI_EXPORT`（静态库构建时为空）。
-- Qt 版本条件编译集中在 `src/CMakeLists.txt`：Qt >= 6.10 使用私有模块；`QQuickDoubleSpinBox` 仅在 Qt < 6.11 且存在私有头时编译；TreeModel 仅在 LabsQmlModels 私有头可用时编译。
+全局 token 见 `Index.json` 的 `__init__` 和 `__style__`。颜色按浅色、深色排列，例如 `"#f5f5f5|#181818"`。运行时自定义主题使用 `HusTheme.installIndexTheme()` 或 `HusTheme.installComponentTheme()`。
 
-### 主题系统
+### Gallery 与生成文档
 
-- `src/resources/theme/Index.json` 定义全局 token（`__init__` / `__vars__` / `__style__`），值形如 `"#f5f5f5|#181818"`（浅色|深色），支持 `$genColor`、`$alpha`、`@token` 等表达式；每个组件的 `<Component>.json` 引用全局 token。
-- 主题 JSON 通过 `qt_add_resources` 编入 `:/HuskarUI/theme`。
-- `HusTheme` C++ 单例把每份 JSON 暴露为 `HusTheme.<Component>` 的 `QVariantMap`。组件中惯用 `property var themeSource: HusTheme.HusButton`，再读取 `themeSource.colorText` 等 token。
-- **新增带主题的组件需同步三处**：新增 `src/resources/theme/<Component>.json`；在 `src/cpp/theme/hustheme.h` 添加 `HUS_PROPERTY_READONLY(QVariantMap, <Component>)`；在 `hustheme.cpp` 的 `initializeComponentPropertyHash()` 添加 `ADD_COMPONENT_PROPERTY(<Component>)`。
-- 自定义主题使用 `HusTheme.installIndexTheme()` / `installComponentTheme()`，Gallery 的 `CustomTheme` 是现成示例。
+- 组件文档和示例源自 `gallery/ui/Examples/`。例如 `HusButton` 对应 `General/ExpButton.qml`。修改公开 API 时同步检查 `DocDescription`、`Description`、`ThemeToken` 和 `CodeBox`，内部链接写作 `[按钮](internal://HusButton)`。
+- 新增或移动页面时，更新 `gallery/ui/Global.qml` 的 `galleryModel` 和 `gallery/CMakeLists.txt` 的 `QML_FILES`。新增组件还需在 `utils/extract_docs.py` 的 `sources_table` 中登记源文件。
+- **不要手改生成物。** `python3 utils/main.py` 会先删除并重建 `docs/`，同时覆盖 `.agents/skills/huskarui/guide.metainfo.json`。更新文档时，先检查这两处是否有需要保留的改动，确认已安装 `loguru`，再从根目录运行脚本并核对差异。
 
-### Gallery 与文档流水线
+## QML 约定
 
-- Gallery 既是演示程序也是文档源：`gallery/ui/Examples/<Category>/Exp<Component>.qml` 中的 `DocDescription`、`Description`、`ThemeToken`、`CodeBox` 文本就是组件文档与示例代码。
-- 新增或修改示例页面时，要在 `gallery/ui/Global.qml` 的 `galleryModel` 中注册，并把 QML 文件加入 `gallery/CMakeLists.txt` 的 `QML_FILES`。
-- `python utils/main.py` 会**删除并重建** `docs/`，从 Examples 重新提取文档，同时更新 `.agents/skills/huskarui/guide.metainfo.json`。不要手改 `docs/`（会被覆盖）：应修改示例中的文档块后重新生成。脚本依赖 `loguru`。
-- 文档内部链接写作 `[文字](internal://ComponentName)`，生成器会转换成相对路径。
-- `utils/extract_docs.py` 的 `sources_table` 把每个组件映射到源文件。新增组件后要补这一项，否则生成的文档没有源文件引用。
+- 保留源文件的 MIT 许可头。使用 4 空格缩进，优先用 `const` / `let` 和 `===` / `!==`。
+- 按 `QtQuick` → `QtQuick.*` → `HuskarUI.Basic` 的顺序导入。控件优先继承模板，如 `import QtQuick.Templates as T` 后使用 `T.Button`。
+- 组件名用 PascalCase，属性、函数和 id 用 camelCase。根对象可用 `id: control`，组件内部对象的 id 必须以 `__` 开头，如 `__layout`。枚举常量如 `Type_Default`、`Shape_Circle`。
+- 根对象只声明公开接口。内部状态、派生属性和辅助函数放入 `QtObject { id: __private }`，通过 `__private.xxx` 访问。根属性加 `__` 前缀仍会暴露给调用方。
+- 同时设置 `anchors`、`font` 等同一分组的多个子属性时，使用分组块。
 
-### AI 组件查询
-
-写 HuskarUI 代码前先用技能元数据查组件，不要凭记忆猜 API：
-
-```sh
-python .agents/skills/huskarui/query_metainfo.py .agents/skills/huskarui/guide.metainfo.json list
-python .agents/skills/huskarui/query_metainfo.py .agents/skills/huskarui/guide.metainfo.json HusButton --exact
-python .agents/skills/huskarui/query_metainfo.py .agents/skills/huskarui/guide.metainfo.json button
-```
-
-`guide.metainfo.json` 很大，始终通过脚本查询，不要整份读取。
-
-## 代码约定
-
-- QML import 顺序：`QtQuick` → `QtQuick.*` → `HuskarUI.Basic`；继承模板时使用 `import QtQuick.Templates as T`。
-- 组件名使用 PascalCase，属性、函数和 id 使用 camelCase。QML 组件的内部对象 id 必须以双下划线（`__`）开头，例如 `__layout`。组件文件的根对象可使用 `id: control`。
-- 使用 4 空格缩进。优先使用 `let`/`const`，比较时使用 `===`/`!==`。
-- QML 组件根对象只声明公开接口。内部状态、派生属性和辅助函数放在 `QtObject { id: __private }` 中，通过 `__private.xxx` 使用。根对象上带 `__` 前缀的属性仍可被外部访问。
-- 枚举常量命名形如 `Type_Default`、`Shape_Circle`。
-- QML 中设置同一对象的多个分组属性（如 `font`、`anchors`、`padding` 等）时，使用分组块写法，不要拆成多条`anchors.*`，而应该使用：
 ```qml
-  anchors {
-      fill: parent
-      margins: 8
-  }
+anchors {
+    fill: parent
+    margins: 8
+}
 ```
-- 源文件保留 MIT 许可头。
+
+## 构建与验证
+
+已有构建目录时，先核对 `build/CMakeCache.txt` 中的 Qt 路径、生成器和构建类型。配置匹配时直接构建，需要重新收集文件时先执行 `cmake -S . -B build`。
+
+```sh
+cmake --build build --parallel 4
+```
+
+首次构建时，初始化 `qwindowkit` 和 `QR-Code-generator` 子模块。以下为 Linux 单配置 Ninja 示例，按本机 Qt 安装位置调整路径。
+
+```sh
+git submodule update --init --recursive
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_PREFIX_PATH="$HOME/Qt/6.8.9/gcc_64"
+cmake --build build --parallel 4
+```
+
+- Windows 使用 Ninja 时先加载 MSVC 开发环境。Visual Studio 等多配置生成器在构建时用 `--config Release` 选择配置。各平台构建命令见 `.github/workflows/`。
+- `BUILD_HUSKARUI_GALLERY` 默认开启，`BUILD_HUSKARUI_STATIC_LIBRARY` 默认关闭。桌面平台默认构建 qwindowkit，可用 `-DBUILD_HUSKARUI_ON_DESKTOP_PLATFORM=OFF` 关闭。
+- 日常构建无需安装。**默认安装会写入 Qt SDK**。要隔离安装，在配置时加上 `-DINSTALL_HUSKARUI_IN_DEFAULT_LOCATION=OFF -DHUSKARUI_INSTALL_DIRECTORY="$PWD/build/install"`，构建后执行 `cmake --install build`。
+
+### 交付检查
+
+- 修改后至少确认构建通过。CI 只验证构建。UI 改动还需运行 `bin/<BuildType>/Gallery` 验证相关交互，或按 `.agents/skills/qmlpreviewer/SKILL.md` 截图检查。主题改动检查浅色和深色两种模式。
+- 提交前检查 `git diff --check` 和 `git status --short`。提交信息使用简体中文，例如 `fix(steps): 修正步骤条标题对齐`。说明实际完成的验证及未覆盖项。
