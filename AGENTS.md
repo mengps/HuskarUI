@@ -90,3 +90,4 @@ cmake --build build --parallel 4
 
 - 修改后至少确认构建通过。CI 只验证构建。UI 改动还需运行 `bin/<BuildType>/Gallery` 验证相关交互，或按 `.agents/skills/qmlpreviewer/SKILL.md` 截图检查。主题改动检查浅色和深色两种模式。
 - 提交前检查 `git diff --check` 和 `git status --short`。提交信息使用简体中文，例如 `fix(steps): 修正步骤条标题对齐`。说明实际完成的验证及未覆盖项。
+- 由 Codex 参与完成的提交，在提交信息末尾添加 `Co-authored-by: Codex <codex@openai.com>`，保留项目原有的 Git 作者身份。
