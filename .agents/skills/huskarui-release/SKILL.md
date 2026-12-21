@@ -24,6 +24,6 @@ description: 发布 HuskarUI 的 GitHub 版本，包括版本号核对、更新�
 ## GitHub Release
 
 - 用户要求发布时，使用 GitHub CLI 或等效工具，在已核实的目标提交创建指定标签及 Release。保留历史版本的 Beta 发布惯例，除非用户指定 prerelease 或 draft。
-- 上传每个组件的 PNG 作为 Release 附件。在发行说明的“新增组件示例”部分使用 Markdown 图片语法嵌入对应的 Release 下载 URL，例如 `![HusSteps 示例](https://github.com/mengps/HuskarUI/releases/download/v0.7.1.0-beta/HusSteps.png)`。
+- 上传每个组件的 PNG 作为 Release 附件。在发行说明末尾（`Full Changelog` 之后）添加 `## Preview`，按组件名称展示截图，参考 `v0.6.1-beta` 的排版。使用 Markdown 图片语法嵌入对应的 Release 下载 URL，例如 `![HusSteps 示例](https://github.com/mengps/HuskarUI/releases/download/v0.7.1.0-beta/HusSteps.png)`。
 - 若标签或 Release 已存在，核对其指向与发布内容，再补充所需说明或图片。发现标签指向冲突时，先与用户确认；保留已有发布附件及其他发行说明。
 - 核验 Release 已发布、标签指向正确、截图附件与说明中的链接一致。标签触发 GitHub Actions 自动构建并上传各平台发行包。检查工作流状态，若仍在执行，告知用户；用户要求等待时跟进至完成，处理可恢复的构建或上传失败。
