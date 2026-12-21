@@ -58,6 +58,13 @@ anchors {
 }
 ```
 
+## 版本发布
+
+- 发布 HuskarUI 时使用 `.agents/skills/huskarui-release/SKILL.md` 中的发布流程。
+- 当 `HUSKARUI_VERSION_PATCH` 增加时，对比上一发行标签与本次待发布提交，确定本次新增的公开组件。
+- 为每个新增组件从 Gallery 的实际示例中选取具有代表性的用法，使用 `.agents/skills/qmlpreviewer` 渲染清晰的 PNG 截图并检查显示效果。
+- 将截图以组件名称命名（如 `HusSteps.png`），上传至对应的 GitHub Release，并在发行说明的“新增组件示例”部分嵌入展示。一个版本新增多个组件时须逐一覆盖。
+
 ## 构建与验证
 
 已有构建目录时，先核对 `build/CMakeCache.txt` 中的 Qt 路径、生成器和构建类型。配置匹配时直接构建，需要重新收集文件时先执行 `cmake -S . -B build`。
