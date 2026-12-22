@@ -36,18 +36,21 @@ HusPopup {
     property bool showArrow: true
     property int arrowWidth: 16
     property int arrowHeight: 8
+    property HusPopoverTokens tokens: HusPopoverTokens { defaults: HusTheme.HusPopover }
     property color colorIcon: control.tokens.colorIcon
     property color colorTitle: control.tokens.colorTitle
     property color colorDescription: control.tokens.colorDescription
-    property font titleFont: Qt.font({
-                                         family: control.tokens.fontFamily,
-                                         bold: true,
-                                         pixelSize: parseInt(control.tokens.fontSizeTitle)
-                                     })
-    property font descriptionFont: Qt.font({
-                                               family: control.tokens.fontFamily,
-                                               pixelSize: parseInt(control.tokens.fontSizeDescription)
-                                           })
+    property font titleFont
+    titleFont {
+        family: control.tokens.fontFamily
+        bold: true
+        pixelSize: control.tokens.fontSizeTitle
+    }
+    property font descriptionFont
+    descriptionFont {
+        family: control.tokens.fontFamily
+        pixelSize: control.tokens.fontSizeDescription
+    }
     property Component arrowDelegate: Canvas {
         id: __arrowDelegate
         width: arrowWidth
@@ -141,9 +144,6 @@ HusPopup {
     property Component footerDelegate: Item { }
 
     objectName: '__HusPopover__'
-    property HusPopoverTokens tokens: HusPopoverTokens {
-        defaults: HusTheme.HusPopover
-    }
     implicitHeight: implicitBackgroundHeight + topInset + bottomInset
     transformOrigin: __private.isTop ? Item.Bottom : Item.Top
     enter: Transition {

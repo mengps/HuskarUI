@@ -50,8 +50,8 @@ T.Control {
     property int buttonRightPadding: 10
     property int buttonTopPadding: 8
     property int buttonBottomPadding: 8
-    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
     property HusButtonTokens tokens: HusButtonTokens { defaults: HusTheme.HusButton }
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
 
     property Component toolTipDelegate: HusToolTip {
         animationEnabled: control.animationEnabled

@@ -51,28 +51,27 @@ HusRectangleInternal {
     property var checkedKeys: []
 
     property bool showColumnHeader: true
-    property font columnHeaderTitleFont: Qt.font({
-                                                     family: tokens.fontFamily,
-                                                     pixelSize: parseInt(tokens.fontSize)
-                                                 })
+    property HusTableViewTokens tokens: HusTableViewTokens { defaults: HusTheme.HusTableView }
+    property HusRadius radiusBg: HusRadius { topLeft: tokens.radiusBg; topRight: tokens.radiusBg }
+    property font columnHeaderTitleFont
+    columnHeaderTitleFont {
+        family: tokens.fontFamily
+        pixelSize: tokens.fontSize
+    }
     property color colorColumnHeaderTitle: tokens.colorColumnTitle
     property color colorColumnHeaderBg: tokens.colorColumnHeaderBg
 
     property bool showRowHeader: true
-    property font rowHeaderTitleFont: Qt.font({
-                                                  family: tokens.fontFamily,
-                                                  pixelSize: parseInt(tokens.fontSize)
-                                              })
+    property font rowHeaderTitleFont
+    rowHeaderTitleFont {
+        family: tokens.fontFamily
+        pixelSize: tokens.fontSize
+    }
     property color colorRowHeaderTitle: tokens.colorRowTitle
     property color colorRowHeaderBg: tokens.colorRowHeaderBg
 
     property color colorGridLine: tokens.colorGridLine
     property color colorResizeBlockBg: tokens.colorResizeBlockBg
-    property HusRadius radiusBg: HusRadius {
-        topLeft: tokens.radiusBg
-        topRight: tokens.radiusBg
-    }
-    property HusTableViewTokens tokens: HusTableViewTokens { defaults: HusTheme.HusTableView }
 
     property alias verScrollBar: __vScrollBar
     property alias horScrollBar: __hScrollBar

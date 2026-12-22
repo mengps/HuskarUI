@@ -61,10 +61,10 @@ T.Control {
     property var defaultSelectedKeys: []
     property string selectedKey: ''
     property var initModel: []
+    property HusMenuTokens tokens: HusMenuTokens { defaults: HusTheme.HusMenu }
     property HusRadius radiusMenuBg: HusRadius { all: tokens.radiusMenuBg }
     property HusRadius radiusPopupBg: HusRadius { all: tokens.radiusPopupBg }
     property string contentDescription: ''
-    property HusMenuTokens tokens: HusMenuTokens { defaults: HusTheme.HusMenu }
 
     property alias scrollBar: __menuScrollBar
 

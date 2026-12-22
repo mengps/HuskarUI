@@ -62,8 +62,8 @@ T.Control {
     property string description: ''
     property int descriptionSpacing: 12
     property alias descriptionFont: control.font
-    property color colorDescription: tokens.colorDescription
     property HusEmptyTokens tokens: HusEmptyTokens { defaults: HusTheme.HusEmpty }
+    property color colorDescription: tokens.colorDescription
 
     property Component imageDelegate: Image {
         width: control.imageWidth

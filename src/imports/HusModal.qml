@@ -50,19 +50,22 @@ HusPopup {
     property string description: ''
     property string confirmText: ''
     property string cancelText: ''
+    property HusModalTokens tokens: HusModalTokens { defaults: HusTheme.HusModal }
     property color colorOverlay: control.tokens.colorOverlay
     property color colorIcon: control.tokens.colorIcon
     property color colorTitle: control.tokens.colorTitle
     property color colorDescription: control.tokens.colorDescription
-    property font titleFont: Qt.font({
-                                         family: control.tokens.fontFamily,
-                                         bold: true,
-                                         pixelSize: parseInt(control.tokens.fontSizeTitle)
-                                     })
-    property font descriptionFont: Qt.font({
-                                               family: control.tokens.fontFamily,
-                                               pixelSize: parseInt(control.tokens.fontSizeDescription)
-                                           })
+    property font titleFont
+    titleFont {
+        family: control.tokens.fontFamily
+        bold: true
+        pixelSize: control.tokens.fontSizeTitle
+    }
+    property font descriptionFont
+    descriptionFont {
+        family: control.tokens.fontFamily
+        pixelSize: control.tokens.fontSizeDescription
+    }
     property Component iconDelegate: HusIconText {
         color: control.colorIcon
         iconSource: control.iconSource
@@ -221,9 +224,6 @@ HusPopup {
     }
 
     objectName: '__HusModal__'
-    property HusModalTokens tokens: HusModalTokens {
-        defaults: HusTheme.HusModal
-    }
     parent: T.Overlay.overlay
     x: {
         switch (control.position) {

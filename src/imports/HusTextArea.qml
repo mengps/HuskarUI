@@ -49,14 +49,11 @@ T.Control {
     property alias colorPlaceholderText: __textArea.placeholderTextColor
     property alias colorSelectedText: __textArea.selectedTextColor
     property alias colorSelection: __textArea.selectionColor
-    property color colorBg: enabled ? tokens.colorBg : tokens.colorBgDisabled
-    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
-    property HusBorder borderBg: HusBorder {
-        color: enabled ? active ? tokens.colorBorderHover :
-                                  tokens.colorBorder : tokens.colorBorderDisabled
-    }
-    property string contentDescription: ''
     property HusTextAreaTokens tokens: HusTextAreaTokens { defaults: HusTheme.HusTextArea }
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
+    property HusBorder borderBg: HusBorder { color: enabled ? active ? tokens.colorBorderHover : tokens.colorBorder : tokens.colorBorderDisabled }
+    property color colorBg: enabled ? tokens.colorBg : tokens.colorBgDisabled
+    property string contentDescription: ''
 
     property alias textArea: __textArea
     property alias verScrollBar: __vScrollBar

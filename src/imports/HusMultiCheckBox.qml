@@ -47,10 +47,11 @@ HusSelect {
     property real itemWidth: 120 * sizeRatio
     property real itemHeight: 30 * sizeRatio
     property real defaultPopupWidth: width
+    property HusMultiCheckBoxTokens tokens: HusMultiCheckBoxTokens { defaults: HusTheme.HusMultiCheckBox }
+    property HusRadius radiusTagBg: HusRadius { all: tokens.radiusTagBg }
     property color colorTagText: enabled ? tokens.colorTagText :
                                            tokens.colorTagTextDisabled
     property color colorTagBg: tokens.colorTagBg
-    property HusRadius radiusTagBg: HusRadius { all: tokens.radiusTagBg }
 
     property Component prefixDelegate: HusText {
         font: control.font
@@ -201,9 +202,6 @@ HusSelect {
     Behavior on colorTagBg { enabled: control.animationEnabled; ColorAnimation { duration: HusTheme.Primary.durationFast } }
 
     objectName: '__HusMultiCheckBox__'
-    property HusMultiCheckBoxTokens tokens: HusMultiCheckBoxTokens {
-        defaults: HusTheme.HusMultiCheckBox
-    }
     font {
         family: tokens.fontFamily
         pixelSize: parseInt(tokens.fontSize) * sizeRatio

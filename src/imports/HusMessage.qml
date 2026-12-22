@@ -58,8 +58,8 @@ Item {
     property color colorMessage: HusTheme.HusMessage.colorMessage
     property color colorBg: HusTheme.isDark ? HusTheme.HusMessage.colorBgDark : HusTheme.HusMessage.colorBg
     property color colorBgShadow: HusTheme.HusMessage.colorBgShadow
-    property HusRadius radiusBg: HusRadius { all: HusTheme.HusMessage.radiusBg }
     property HusMenuTokens tokens: HusMenuTokens { defaults: HusTheme.HusMenu }
+    property HusRadius radiusBg: HusRadius { all: HusTheme.HusMessage.radiusBg }
 
     property Component messageDelegate: HusText {
         font: control.messageFont

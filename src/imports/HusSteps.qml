@@ -86,12 +86,12 @@ T.Control {
     property real labelGap: 8
     property real lineWidth: 1
     property real responsiveWidth: 576
+    property HusStepsTokens tokens: HusStepsTokens { defaults: HusTheme.HusSteps }
     property color colorPrimary: tokens.colorPrimary
     property color colorError: tokens.colorError
     property color colorText: tokens.colorText
     property color colorLine: tokens.colorLine
     property string sizeHint: 'normal'
-    property HusStepsTokens tokens: HusStepsTokens { defaults: HusTheme.HusSteps }
 
     property Component iconDelegate: null
     property Component contentDelegate: null

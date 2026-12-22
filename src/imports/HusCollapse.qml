@@ -38,23 +38,25 @@ T.Control {
     property var activeKey: accordion ? '' : []
     property var defaultActiveKey: []
     property var expandIcon: HusIcon.RightOutlined || ''
-    property font titleFont: Qt.font({
-                                         family: tokens.fontFamily,
-                                         pixelSize: parseInt(tokens.fontSizeTitle)
-                                     })
-    property font contentFont: Qt.font({
-                                           family: tokens.fontFamily,
-                                           pixelSize: parseInt(tokens.fontSizeContent)
-                                       })
+    property HusCollapseTokens tokens: HusCollapseTokens { defaults: HusTheme.HusCollapse }
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
+    property HusBorder borderBg: HusBorder { color: enabled ? tokens.colorBorder : tokens.colorBorderDisabled }
+    property font titleFont
+    titleFont {
+        family: tokens.fontFamily
+        pixelSize: tokens.fontSizeTitle
+    }
+    property font contentFont
+    contentFont {
+        family: tokens.fontFamily
+        pixelSize: tokens.fontSizeContent
+    }
     property color colorBg: enabled ? tokens.colorBg : tokens.colorBgDisabled
     property color colorIcon: enabled ? tokens.colorIcon : tokens.colorIconDisabled
     property color colorTitle: enabled ? tokens.colorTitle : tokens.colorTitleDisabled
     property color colorTitleBg: enabled ? tokens.colorTitleBg : tokens.colorTitleBgDisabled
     property color colorContent: enabled ? tokens.colorContent : tokens.colorContentDisabled
     property color colorContentBg: enabled ? tokens.colorContentBg : tokens.colorContentBgDisabled
-    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
-    property HusBorder borderBg: HusBorder { color: enabled ? tokens.colorBorder : tokens.colorBorderDisabled }
-    property HusCollapseTokens tokens: HusCollapseTokens { defaults: HusTheme.HusCollapse }
 
     property Component titleDelegate: Row {
         leftPadding: 16

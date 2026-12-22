@@ -80,13 +80,13 @@ T.Control {
     property int visualMinutes: currentMinutes
     property int visualSeconds: currentSeconds
 
-    property color colorBg: tokens.colorBg
+    property HusDateTimePickerTokens tokens: HusDateTimePickerTokens { defaults: HusTheme.HusDateTimePicker }
     property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
     property HusRadius radiusItemBg: HusRadius { all: tokens.radiusItemBg }
     property HusBorder borderBg: HusBorder { color: tokens.colorBorder }
+    property color colorBg: tokens.colorBg
     property string sizeHint: 'normal'
     property real sizeRatio: HusTheme.sizeHint[sizeHint]
-    property HusDateTimePickerTokens tokens: HusDateTimePickerTokens { defaults: HusTheme.HusDateTimePicker }
 
     property Component dayDelegate: HusButton {
         padding: 0

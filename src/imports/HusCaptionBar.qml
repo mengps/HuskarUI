@@ -80,8 +80,8 @@ Rectangle {
         () => {
             if (targetWindow) targetWindow.close();
         }
-    property string contentDescription: winTitle
     property HusCaptionButtonTokens tokens: HusCaptionButtonTokens { defaults: HusTheme.HusCaptionButton }
+    property string contentDescription: winTitle
 
     property Component winNavButtonsDelegate: Row {
         layoutDirection: control.mirrored ? Qt.RightToLeft : Qt.LeftToRight

@@ -45,15 +45,15 @@ T.Control {
     property bool itemPassword: false
     property string itemPasswordCharacter: ''
     property var formatter: (text) => text
+    property HusInputTokens tokens: HusInputTokens { defaults: HusTheme.HusInput }
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
     property color colorItemText: enabled ? tokens.colorText : tokens.colorTextDisabled
     property color colorItemBorder: enabled ? tokens.colorBorder : tokens.colorBorderDisabled
     property color colorItemBorderActive: enabled ? tokens.colorBorderHover : tokens.colorBorderDisabled
     property color colorItemBg: enabled ? tokens.colorBg : tokens.colorBgDisabled
     property color colorShadow: enabled ? tokens.colorShadow : 'transparent'
-    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
     property string sizeHint: 'normal'
     property real sizeRatio: HusTheme.sizeHint[sizeHint]
-    property HusInputTokens tokens: HusInputTokens { defaults: HusTheme.HusInput }
 
     property Component dividerDelegate: Item { }
 

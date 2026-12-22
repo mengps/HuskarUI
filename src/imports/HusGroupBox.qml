@@ -29,18 +29,14 @@ import HuskarUI.Basic
 T.GroupBox {
     id: control
 
+    property HusGroupBoxTokens tokens: HusGroupBoxTokens { defaults: HusTheme.HusGroupBox }
+    property HusRadius radiusBg: HusRadius { all: HusTheme.Primary.radiusPrimary }
+    property HusBorder borderBg: HusBorder { width: 1 / Screen.devicePixelRatio; color: enabled ? tokens.colorBorder : tokens.colorBorderDisabled }
     property color colorTitle: enabled ? tokens.colorTitle :
                                          tokens.colorTitleDisabled
     property color colorBg: 'transparent'
-    property HusRadius radiusBg: HusRadius { all: HusTheme.Primary.radiusPrimary }
-    property HusBorder borderBg: HusBorder {
-        width: 1 / Screen.devicePixelRatio
-        color: enabled ? tokens.colorBorder :
-                         tokens.colorBorderDisabled
-    }
     property string sizeHint: 'normal'
     property real sizeRatio: HusTheme.sizeHint[sizeHint]
-    property HusGroupBoxTokens tokens: HusGroupBoxTokens { defaults: HusTheme.HusGroupBox }
 
     objectName: '__HusGroupBox__'
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,

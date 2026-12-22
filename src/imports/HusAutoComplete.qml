@@ -39,6 +39,7 @@ HusInput {
     property bool showToolTip: false
     property int defaultPopupMaxHeight: 240 * control.sizeRatio
     property int defaultOptionSpacing: 0
+    property HusAutoCompleteTokens tokens: HusAutoCompleteTokens { defaults: HusTheme.HusAutoComplete }
 
     property Component labelDelegate: HusText {
         text: textData
@@ -127,9 +128,6 @@ HusInput {
     }
 
     objectName: '__HusAutoComplete__'
-    property HusAutoCompleteTokens tokens: HusAutoCompleteTokens {
-        defaults: HusTheme.HusAutoComplete
-    }
     iconPosition: HusInput.Position_Right
     clearEnabled: 'active'
 

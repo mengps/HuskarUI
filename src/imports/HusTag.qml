@@ -47,14 +47,12 @@ T.Control {
     property var closeIconSource: 0 ?? ''
     property int closeIconSize: parseInt(HusTheme.HusButton.fontSize)
     property string presetColor: ''
+    property HusTagTokens tokens: HusTagTokens { defaults: HusTheme.HusTag }
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
+    property HusBorder borderBg: HusBorder { color: presetColor === '' ? tokens.colorDefaultBorder : __private.isCustom ? 'transparent' : __private.colorArray[2] }
     property color colorText: presetColor == '' ? tokens.colorDefaultText : __private.isCustom ? '#fff' : __private.colorArray[5]
     property color colorBg: presetColor == '' ? tokens.colorDefaultBg : __private.isCustom ? presetColor : __private.colorArray[0]
     property color colorIcon: colorText
-    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
-    property HusBorder borderBg: HusBorder {
-        color: presetColor === '' ? tokens.colorDefaultBorder : __private.isCustom ? 'transparent' : __private.colorArray[2]
-    }
-    property HusTagTokens tokens: HusTagTokens { defaults: HusTheme.HusTag }
 
     onTagStateChanged: {
         switch (tagState) {

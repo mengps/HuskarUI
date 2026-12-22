@@ -39,22 +39,19 @@ T.ComboBox {
     property bool loading: false
     property string placeholderText: ''
     property int defaultPopupMaxHeight: 240 * sizeRatio
+    property HusSelectTokens tokens: HusSelectTokens { defaults: HusTheme.HusSelect }
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
+    property HusRadius radiusItemBg: HusRadius { all: tokens.radiusItemBg }
+    property HusRadius radiusPopupBg: HusRadius { all: tokens.radiusPopupBg }
+    property HusBorder borderBg: HusBorder { color: enabled ? active ? tokens.colorBorderHover : tokens.colorBorder : tokens.colorBorderDisabled }
     property color colorText: enabled ?
                                   (popup.visible && !editable) ? tokens.colorTextActive :
                                                                  tokens.colorText : tokens.colorTextDisabled
     property color colorBg: enabled ? tokens.colorBg : tokens.colorBgDisabled
 
-    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
-    property HusRadius radiusItemBg: HusRadius { all: tokens.radiusItemBg }
-    property HusRadius radiusPopupBg: HusRadius { all: tokens.radiusPopupBg }
-    property HusBorder borderBg: HusBorder {
-        color: enabled ? active ? tokens.colorBorderHover :
-                                  tokens.colorBorder : tokens.colorBorderDisabled
-    }
     property string sizeHint: 'normal'
     property real sizeRatio: HusTheme.sizeHint[sizeHint]
     property string contentDescription: ''
-    property HusSelectTokens tokens: HusSelectTokens { defaults: HusTheme.HusSelect }
 
     property Component indicatorDelegate: HusIconText {
         id: __indicatorIcon

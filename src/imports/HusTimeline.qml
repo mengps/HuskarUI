@@ -42,17 +42,18 @@ T.Control {
     property int defaultLineWidth: 1
     property string defaultTimeFormat: 'yyyy-MM-dd'
     property int defaultContentFormat: Text.AutoText
-    property font timeFont: Qt.font({
-                                        family: tokens.fontFamily,
-                                        pixelSize: parseInt(tokens.fontSize)
-                                    })
+    property HusTimelineTokens tokens: HusTimelineTokens { defaults: HusTheme.HusTimeline }
+    property font timeFont
+    timeFont {
+        family: tokens.fontFamily
+        pixelSize: tokens.fontSize
+    }
     property alias contentFont: control.font
     property color colorNode: tokens.colorNode
     property color colorNodeBg: tokens.colorNodeBg
     property color colorLine: tokens.colorLine
     property color colorTimeText: tokens.colorTimeText
     property color colorContentText: tokens.colorContentText
-    property HusTimelineTokens tokens: HusTimelineTokens { defaults: HusTheme.HusTimeline }
 
     property Component nodeDelegate: Item {
         height: __loading.active ? __loading.height : __icon.active ? __icon.height : defaultNodeSize

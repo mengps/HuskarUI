@@ -43,10 +43,12 @@ Item {
 
     property bool animationEnabled: HusTheme.animationEnabled
     property string title: ''
-    property font titleFont: Qt.font({
-                                         family: tokens.fontFamily,
-                                         pixelSize: parseInt(tokens.fontSize)
-                                     })
+    property HusDividerTokens tokens: HusDividerTokens { defaults: HusTheme.HusDivider }
+    property font titleFont
+    titleFont {
+        family: tokens.fontFamily
+        pixelSize: tokens.fontSize
+    }
     property int titleAlign: HusDivider.Align_Left
     property int titlePadding: 20
     property int lineStyle: HusDivider.SolidLine
@@ -56,7 +58,6 @@ Item {
     property color colorText: enabled ? tokens.colorText :
                                         tokens.colorTextDisabled
     property color colorSplit: tokens.colorSplit
-    property HusDividerTokens tokens: HusDividerTokens { defaults: HusTheme.HusDivider }
 
     property Component titleDelegate: HusText {
         text: control.title

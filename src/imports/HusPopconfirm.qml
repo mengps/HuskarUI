@@ -34,6 +34,7 @@ HusPopover {
 
     property string confirmText: ''
     property string cancelText: ''
+    property HusPopconfirmTokens tokens: HusPopconfirmTokens { defaults: HusTheme.HusPopconfirm }
     property Component confirmButtonDelegate: HusButton {
         animationEnabled: control.animationEnabled
         padding: 10
@@ -79,7 +80,4 @@ HusPopover {
     }
 
     objectName: '__HusPopconfirm__'
-    property HusPopconfirmTokens tokens: HusPopconfirmTokens {
-        defaults: HusTheme.HusPopconfirm
-    }
 }

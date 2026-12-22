@@ -46,13 +46,13 @@ T.Control {
     property var fillIcon: HusIcon.StarFilled || ''
     property var emptyIcon: HusIcon.StarFilled || ''
     property var halfIcon: HusIcon.StarFilled || ''
+    property HusRateTokens tokens: HusRateTokens { defaults: HusTheme.HusRate }
     property color colorFill: tokens.colorFill
     property color colorEmpty: tokens.colorEmpty
     property color colorHalf: tokens.colorHalf
     property color colorToolTipShadow: tokens.colorToolTipShadow
     property color colorToolTipText: tokens.colorToolTipText
     property color colorToolTipBg: HusTheme.isDark ? tokens.colorToolTipBgDark : tokens.colorToolTipBg
-    property HusRateTokens tokens: HusRateTokens { defaults: HusTheme.HusRate }
 
     property Component fillDelegate: HusIconText {
         colorIcon: control.colorFill

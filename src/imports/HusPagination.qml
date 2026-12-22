@@ -41,9 +41,9 @@ T.Control {
     property var pageSizeModel: []
     property string prevButtonToolTip: qsTr('上一页')
     property string nextButtonToolTip: qsTr('下一页')
+    property HusPaginationTokens tokens: HusPaginationTokens { defaults: HusTheme.HusPagination }
     property string sizeHint: 'normal'
     property real sizeRatio: HusTheme.sizeHint[sizeHint]
-    property HusPaginationTokens tokens: HusPaginationTokens { defaults: HusTheme.HusPagination }
 
     property Component prevButtonDelegate: ActionButton {
         iconSource: HusIcon.LeftOutlined

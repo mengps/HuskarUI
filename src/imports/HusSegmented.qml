@@ -41,13 +41,13 @@ T.Control {
                                         family: 'HuskarUI-Icons',
                                         pixelSize: control.font.pixelSize
                                     })
-    property color colorBg: HusTheme.isDark ? tokens.colorBgDark : tokens.colorBg
-    property color colorIndicatorBg: tokens.colorIndicatorBg
+    property HusSegmentedTokens tokens: HusSegmentedTokens { defaults: HusTheme.HusSegmented }
     property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
     property HusBorder borderBg: HusBorder { color: tokens.colorBorder }
+    property color colorBg: HusTheme.isDark ? tokens.colorBgDark : tokens.colorBg
+    property color colorIndicatorBg: tokens.colorIndicatorBg
     property string sizeHint: 'normal'
     property real sizeRatio: HusTheme.sizeHint[sizeHint]
-    property HusSegmentedTokens tokens: HusSegmentedTokens { defaults: HusTheme.HusSegmented }
 
     property Component indicatorDelegate: HusRectangleInternal {
         id: __indicator

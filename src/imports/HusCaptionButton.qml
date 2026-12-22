@@ -29,10 +29,7 @@ HusIconButton {
 
     property bool isError: false
     property bool noDisabledState: false
-
-    property HusCaptionButtonTokens tokens: HusCaptionButtonTokens {
-        defaults: HusTheme.HusCaptionButton
-    }
+    property HusCaptionButtonTokens tokens: HusCaptionButtonTokens { defaults: HusTheme.HusCaptionButton }
 
     objectName: '__HusCaptionButton__'
     leftPadding: 12 * sizeRatio

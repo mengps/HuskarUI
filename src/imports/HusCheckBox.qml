@@ -34,6 +34,8 @@ T.CheckBox {
     property bool readOnly: false
     property int indicatorSize: 18 * sizeRatio
     property int elide: Text.ElideNone
+    property HusCheckBoxTokens tokens: HusCheckBoxTokens { defaults: HusTheme.HusCheckBox }
+    property HusRadius radiusIndicator: HusRadius { all: tokens.radiusIndicator }
     property color colorText: enabled ? tokens.colorText : tokens.colorTextDisabled
     property color colorIndicator: {
         if (enabled) {
@@ -46,11 +48,9 @@ T.CheckBox {
     property color colorIndicatorBorder: enabled ?
                                              (hovered || checked) ? tokens.colorIndicatorBorderChecked :
                                                                     tokens.colorIndicatorBorder : tokens.colorIndicatorDisabled
-    property HusRadius radiusIndicator: HusRadius { all: tokens.radiusIndicator }
     property string contentDescription: ''
     property string sizeHint: 'normal'
     property real sizeRatio: HusTheme.sizeHint[sizeHint]
-    property HusCheckBoxTokens tokens: HusCheckBoxTokens { defaults: HusTheme.HusCheckBox }
 
     Behavior on colorText { enabled: control.animationEnabled; ColorAnimation { duration: HusTheme.Primary.durationFast } }
     Behavior on colorIndicator { enabled: control.animationEnabled; ColorAnimation { duration: HusTheme.Primary.durationFast } }

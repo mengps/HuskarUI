@@ -56,6 +56,8 @@ T.Control {
     property bool range: false
     property int snapMode: HusSlider.NoSnap
     property int orientation: Qt.Horizontal
+    property HusSliderTokens tokens: HusSliderTokens { defaults: HusTheme.HusSlider }
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
     property color colorBg: (enabled && hovered) ? tokens.colorBgHover : tokens.colorBg
     property color colorHandle: tokens.colorHandle
     property color colorTrack: {
@@ -66,9 +68,7 @@ T.Control {
         else
             return hovered ? tokens.colorTrackHover : tokens.colorTrack;
     }
-    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
     property string contentDescription: ''
-    property HusSliderTokens tokens: HusSliderTokens { defaults: HusTheme.HusSlider }
 
     property Component handleToolTipDelegate: Item { }
     property Component handleDelegate: Rectangle {

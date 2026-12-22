@@ -70,6 +70,8 @@ T.Control {
     property bool tabAddable: false
     property bool tabCentered: false
     property bool tabCardMovable: true
+    property HusTabViewTokens tokens: HusTabViewTokens { defaults: HusTheme.HusTabView }
+    property HusRadius radiusTabBg: HusRadius { all: tokens.radiusTabBg }
     property int defaultTabWidth: 80
     property int defaultTabHeight: parseInt(tokens.fontSize) + 16
     property alias defaultTabSpacing: control.spacing
@@ -90,8 +92,6 @@ T.Control {
     property color colorTabCardBgActive: tokens.colorTabCardBgActive
     property color colorTabCardBorder: tokens.colorTabCardBorder
     property color colorTabCardBorderActive: tokens.colorTabCardBorderActive
-    property HusRadius radiusTabBg: HusRadius { all: tokens.radiusTabBg }
-    property HusTabViewTokens tokens: HusTabViewTokens { defaults: HusTheme.HusTabView }
 
     property Component addButtonDelegate: HusCaptionButton {
         id: __addButton

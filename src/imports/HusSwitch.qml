@@ -36,6 +36,8 @@ T.Switch {
     property string uncheckedText: ''
     property var checkedIconSource: 0 ?? ''
     property var uncheckedIconSource: 0 ?? ''
+    property HusSwitchTokens tokens: HusSwitchTokens { defaults: HusTheme.HusSwitch }
+    property HusRadius radiusBg: HusRadius { all: control.implicitIndicatorHeight * 0.5 }
     property int iconSize: parseInt(tokens.fontSize) - 2
     property alias textFont: control.font
     property color colorText: enabled ? tokens.colorText : tokens.colorTextDisabled
@@ -53,9 +55,7 @@ T.Switch {
                                   control.hovered ? tokens.colorBgHover :
                                                     tokens.colorBg;
     }
-    property HusRadius radiusBg: HusRadius { all: control.implicitIndicatorHeight * 0.5 }
     property string contentDescription: ''
-    property HusSwitchTokens tokens: HusSwitchTokens { defaults: HusTheme.HusSwitch }
 
     property Component handleDelegate: Rectangle {
         radius: height * 0.5

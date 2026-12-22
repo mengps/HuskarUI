@@ -50,16 +50,17 @@ T.Control {
     property string searchPlaceholder: 'Search here'
     property var pagination: false ?? {}
     property bool oneWay: false
-    property font titleFont: Qt.font({
-                                         family: tokens.fontFamilyTitle,
-                                         pixelSize: parseInt(tokens.fontSizeTitle)
-                                     })
+    property HusTransferTokens tokens: HusTransferTokens { defaults: HusTheme.HusTransfer }
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
+    property HusBorder borderBg: HusBorder { color: tokens.colorBorder }
+    property font titleFont
+    titleFont {
+        family: tokens.fontFamilyTitle
+        pixelSize: tokens.fontSizeTitle
+    }
     property color colorTitle: tokens.colorColumnTitle
     property color colorText: tokens.colorText
     property color colorBg: tokens.colorBg
-    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
-    property HusBorder borderBg: HusBorder { color: tokens.colorBorder }
-    property HusTransferTokens tokens: HusTransferTokens { defaults: HusTheme.HusTransfer }
 
     property alias sourceTableView: __sourceList.view
     property alias targetTableView: __targetList.view
@@ -275,9 +276,7 @@ T.Control {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 animationEnabled: control.animationEnabled
-                tokens: HusTableViewTokens {
-                    defaults: control.tokens.values
-                }
+                tokens: HusTableViewTokens { defaults: control.tokens.values }
                 color: control.colorBg
                 colorColumnHeaderBg: 'transparent'
                 columnResizable: false

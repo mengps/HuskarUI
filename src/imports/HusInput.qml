@@ -49,6 +49,11 @@ T.TextField {
     property bool active: hovered || activeFocus
     property int type: HusInput.Type_Outlined
     property bool showShadow: false
+    property HusInputTokens tokens: HusInputTokens { defaults: HusTheme.HusInput }
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
+    property HusBorder borderBg: HusBorder { color: enabled ? active ? tokens.colorBorderHover : tokens.colorBorder : tokens.colorBorderDisabled }
+    property string sizeHint: 'normal'
+    property real sizeRatio: HusTheme.sizeHint[sizeHint]
     property var iconSource: 0 ?? ''
     property int iconSize: parseInt(tokens.fontSizeIcon) * sizeRatio
     property int iconPosition: HusInput.Position_Left
@@ -76,15 +81,7 @@ T.TextField {
         }
     }
     property color colorShadow: enabled ? tokens.colorShadow : 'transparent'
-    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
-    property HusBorder borderBg: HusBorder {
-        color: enabled ? active ? tokens.colorBorderHover :
-                                  tokens.colorBorder : tokens.colorBorderDisabled
-    }
-    property string sizeHint: 'normal'
-    property real sizeRatio: HusTheme.sizeHint[sizeHint]
     property string contentDescription: ''
-    property HusInputTokens tokens: HusInputTokens { defaults: HusTheme.HusInput }
 
     property Component iconDelegate: HusIconText {
         leftPadding: control.iconPosition === HusInput.Position_Left ? 10 * sizeRatio: 0

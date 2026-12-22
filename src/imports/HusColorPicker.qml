@@ -56,19 +56,19 @@ T.AbstractButton {
     property alias titleFont: __colorPickerPanel.titleFont
     property alias inputFont: __colorPickerPanel.inputFont
     property alias colorBg: __colorPickerPanel.colorBg
+    property HusColorPickerTokens tokens: HusColorPickerTokens { defaults: HusTheme.HusColorPicker }
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
+    property HusRadius radiusTriggerBg: HusRadius { all: tokens.radiusTriggerBg }
+    property HusRadius radiusPopupBg: HusRadius { all: tokens.radiusPopupBg }
+    property alias borderBg: __colorPickerPanel.borderBg
     property color colorText: enabled ? tokens.colorText : tokens.colorTextDisabled
     property alias colorInput: __colorPickerPanel.colorInput
     property alias colorTitle: __colorPickerPanel.colorTitle
     property alias colorPresetIcon: __colorPickerPanel.colorPresetIcon
     property alias colorPresetText: __colorPickerPanel.colorPresetText
-    property alias borderBg: __colorPickerPanel.borderBg
-    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
-    property HusRadius radiusTriggerBg: HusRadius { all: tokens.radiusTriggerBg }
-    property HusRadius radiusPopupBg: HusRadius { all: tokens.radiusPopupBg }
 
     property string sizeHint: 'normal'
     property real sizeRatio: HusTheme.sizeHint[sizeHint]
-    property HusColorPickerTokens tokens: HusColorPickerTokens { defaults: HusTheme.HusColorPicker }
 
     property alias popup: __popup
     property alias panel: __colorPickerPanel

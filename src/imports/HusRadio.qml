@@ -31,15 +31,15 @@ T.RadioButton {
     property bool animationEnabled: HusTheme.animationEnabled
     property bool effectEnabled: true
     property int hoverCursorShape: Qt.PointingHandCursor
+    property HusRadioTokens tokens: HusRadioTokens { defaults: HusTheme.HusRadio }
+    property HusRadius radiusIndicator: HusRadius { all: tokens.radiusIndicator }
     property color colorText: enabled ? tokens.colorText : tokens.colorTextDisabled
     property color colorIndicator: enabled ?
                                        checked ? tokens.colorIndicatorChecked :
                                                  tokens.colorIndicator : tokens.colorIndicatorDisabled
     property color colorIndicatorBorder: (enabled && (hovered || checked)) ? tokens.colorIndicatorBorderChecked :
                                                                              tokens.colorIndicatorBorder
-    property HusRadius radiusIndicator: HusRadius { all: tokens.radiusIndicator }
     property string contentDescription: ''
-    property HusRadioTokens tokens: HusRadioTokens { defaults: HusTheme.HusRadio }
 
     objectName: '__HusRadio__'
     implicitWidth: implicitContentWidth + leftPadding + rightPadding

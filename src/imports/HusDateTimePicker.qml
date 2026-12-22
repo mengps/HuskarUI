@@ -88,6 +88,7 @@ HusInput {
 
     property alias locale: __dateTimePickerPanel.locale
 
+    property HusDateTimePickerTokens tokens: HusDateTimePickerTokens { defaults: HusTheme.HusDateTimePicker }
     property alias radiusItemBg: __dateTimePickerPanel.radiusItemBg
     property alias radiusPopupBg: __picker.radiusBg
 
@@ -136,9 +137,6 @@ HusInput {
 
     objectName: '__HusDateTimePicker__'
     width: (showDate && showTime ? 210 : 160) * control.sizeRatio
-    property HusDateTimePickerTokens tokens: HusDateTimePickerTokens {
-        defaults: HusTheme.HusDateTimePicker
-    }
     iconSource: (__private.interactive && control.hovered && control.length !== 0) ?
                     HusIcon.CloseCircleFilled : control.showDate ? HusIcon.CalendarOutlined :
                                                                    HusIcon.ClockCircleOutlined

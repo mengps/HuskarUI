@@ -40,10 +40,11 @@ import HuskarUI.Basic
     property int iconPosition: HusIconButton.Position_Start
     property int orientation: Qt.Horizontal
     property alias textFont: control.font
-    property font iconFont: Qt.font({
-                                        family: 'HuskarUI-Icons',
-                                        pixelSize: iconSize
-                                    })
+    property font iconFont
+    iconFont {
+        family: 'HuskarUI-Icons'
+        pixelSize: iconSize
+    }
     property color colorIcon: colorText
 
     property Component iconDelegate: HusIconText {

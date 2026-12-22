@@ -41,20 +41,26 @@ T.Control {
     property string bodyAvatarText: ''
     property string bodyTitle: ''
     property string bodyDescription: ''
-    property font titleFont: Qt.font({
-                                         family: tokens.fontFamily,
-                                         pixelSize: parseInt(tokens.fontSizeTitle),
-                                         weight: Font.DemiBold,
-                                     })
-    property font bodyTitleFont: Qt.font({
-                                             family: tokens.fontFamily,
-                                             pixelSize: parseInt(tokens.fontSizeBodyTitle),
-                                             weight: Font.DemiBold,
-                                         })
-    property font bodyDescriptionFont: Qt.font({
-                                                   family: tokens.fontFamily,
-                                                   pixelSize: parseInt(tokens.fontSizeBodyDescription),
-                                               })
+    property HusCardTokens tokens: HusCardTokens { defaults: HusTheme.HusCard }
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
+    property HusBorder borderBg: HusBorder { width: 1; color: tokens.colorBorder }
+    property font titleFont
+    titleFont {
+        family: tokens.fontFamily
+        pixelSize: tokens.fontSizeTitle
+        weight: Font.DemiBold
+    }
+    property font bodyTitleFont
+    bodyTitleFont {
+        family: tokens.fontFamily
+        pixelSize: tokens.fontSizeBodyTitle
+        weight: Font.DemiBold
+    }
+    property font bodyDescriptionFont
+    bodyDescriptionFont {
+        family: tokens.fontFamily
+        pixelSize: tokens.fontSizeBodyDescription
+    }
     property color colorTitle: tokens.colorTitle
     property color colorBg: tokens.colorBg
     property color colorShadow: tokens.colorShadow
@@ -62,12 +68,6 @@ T.Control {
     property color colorBodyAvatarBg: 'transparent'
     property color colorBodyTitle: tokens.colorBodyTitle
     property color colorBodyDescription: tokens.colorBodyDescription
-    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
-    property HusBorder borderBg: HusBorder {
-        width: 1
-        color: tokens.colorBorder
-    }
-    property HusCardTokens tokens: HusCardTokens { defaults: HusTheme.HusCard }
 
     property Component titleDelegate: Item {
         implicitHeight: 60

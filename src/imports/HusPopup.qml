@@ -39,10 +39,10 @@ T.Popup {
     property real maximumWidth: Number.NaN
     property real minimumHeight: 0
     property real maximumHeight: Number.NaN
+    property HusPopupTokens tokens: HusPopupTokens { defaults: HusTheme.HusPopup }
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
     property color colorShadow: tokens.colorShadow
     property color colorBg: HusTheme.isDark ? tokens.colorBgDark : tokens.colorBg
-    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
-    property HusPopupTokens tokens: HusPopupTokens { defaults: HusTheme.HusPopup }
 
     objectName: '__HusPopup__'
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,

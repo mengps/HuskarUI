@@ -49,10 +49,7 @@ T.Control {
                                                 __private.isCustom ? presetColor : __private.colorArray[5]
     property color colorText: 'white'
 
-    property HusBorder borderBg: HusBorder {
-        width: 2
-        color: !__private.isNumber ? 'transparent' : 'white'
-    }
+    property HusBorder borderBg: HusBorder { width: 2; color: !__private.isNumber ? 'transparent' : 'white' }
 
     onCountChanged: {
         const max = Math.min(count, overflowCount);

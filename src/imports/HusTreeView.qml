@@ -64,12 +64,12 @@ T.Control {
                                             family: 'HuskarUI-Icons',
                                             pixelSize: defaultNodeIconSize
                                         })
-    property color colorLine: tokens.colorLine
-    property color colorNodeIcon: tokens.colorNodeIcon
+    property HusTreeViewTokens tokens: HusTreeViewTokens { defaults: HusTheme.HusTreeView }
     property HusRadius radiusSwitcherBg: HusRadius { all: tokens.radiusSwitcherBg }
     property HusRadius radiusTitleBg: HusRadius { all: tokens.radiusTitleBg }
+    property color colorLine: tokens.colorLine
+    property color colorNodeIcon: tokens.colorNodeIcon
     property string contentDescription: ''
-    property HusTreeViewTokens tokens: HusTreeViewTokens { defaults: HusTheme.HusTreeView }
 
     property alias verScrollBar: __vScrollBar
     property alias horScrollBar: __hScrollBar

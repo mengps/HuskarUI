@@ -54,11 +54,16 @@ DoubleSpinBox {
     property string suffix: ''
     property var upIcon: HusIcon.UpOutlined || ''
     property var downIcon: HusIcon.DownOutlined || ''
+    property HusInputTokens tokens: HusInputTokens { defaults: HusTheme.HusInput }
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
+    property string sizeHint: 'normal'
+    property real sizeRatio: HusTheme.sizeHint[sizeHint]
     property alias inputFont: control.font
-    property font labelFont: Qt.font({
-                                         family: 'HuskarUI-Icons',
-                                         pixelSize: parseInt(tokens.fontSize) * sizeRatio
-                                     })
+    property font labelFont
+    labelFont {
+        family: 'HuskarUI-Icons'
+        pixelSize: tokens.fontSize * sizeRatio
+    }
     property var beforeLabel: '' || []
     property var afterLabel: '' || []
     property int initBeforeLabelIndex: 0
@@ -71,10 +76,6 @@ DoubleSpinBox {
     property alias colorText: __input.colorText
     property alias colorBg: __input.colorBg
     property color colorShadow: enabled ? tokens.colorShadow : 'transparent'
-    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
-    property string sizeHint: 'normal'
-    property real sizeRatio: HusTheme.sizeHint[sizeHint]
-    property HusInputTokens tokens: HusInputTokens { defaults: HusTheme.HusInput }
 
     property alias input: __input
 

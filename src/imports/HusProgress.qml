@@ -68,6 +68,7 @@ T.Control {
                 default: return `${control.percent.toFixed(control.precision)}%`;
             }
         }
+    property HusProgressTokens tokens: HusProgressTokens { defaults: HusTheme.HusProgress }
     property color colorBar: {
         switch (control.status) {
         case HusProgress.Status_Success: return tokens.colorBarSuccess;
@@ -85,7 +86,6 @@ T.Control {
         default: return tokens.colorInfoNormal;
         }
     }
-    property HusProgressTokens tokens: HusProgressTokens { defaults: HusTheme.HusProgress }
 
     property Component infoDelegate: HusIconText {
         color: control.colorInfo

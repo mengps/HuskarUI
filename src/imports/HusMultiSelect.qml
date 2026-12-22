@@ -44,10 +44,11 @@ HusSelect {
     readonly property alias tagCount: __tagListModel.count
     property int maxTagCount: -1
     property int tagSpacing: 5 * sizeRatio
+    property HusMultiSelectTokens tokens: HusMultiSelectTokens { defaults: HusTheme.HusMultiSelect }
+    property HusRadius radiusTagBg: HusRadius { all: tokens.radiusTagBg }
     property color colorTagText: enabled ? tokens.colorTagText :
                                            tokens.colorTagTextDisabled
     property color colorTagBg: tokens.colorTagBg
-    property HusRadius radiusTagBg: HusRadius { all: tokens.radiusTagBg }
 
     property Component prefixDelegate: HusText {
         font: control.font
@@ -198,9 +199,6 @@ HusSelect {
     Behavior on colorTagBg { enabled: control.animationEnabled; ColorAnimation { duration: HusTheme.Primary.durationFast } }
 
     objectName: '__HusMultiSelect__'
-    property HusMultiSelectTokens tokens: HusMultiSelectTokens {
-        defaults: HusTheme.HusMultiSelect
-    }
     font {
         family: tokens.fontFamily
         pixelSize: parseInt(tokens.fontSize) * sizeRatio

@@ -40,6 +40,7 @@ HusPopup {
     property alias items: __panel.items
     property alias currentIndex: __panel.currentIndex
     readonly property alias count: __panel.count
+    property HusImagePreviewTokens tokens: HusImagePreviewTokens { defaults: HusTheme.HusImagePreview }
 
     property alias sourceDelegate: __panel.sourceDelegate
     property Component closeDelegate: HusIconButton {
@@ -132,9 +133,6 @@ HusPopup {
     }
 
     objectName: '__HusImagePreview__'
-    property HusImagePreviewTokens tokens: HusImagePreviewTokens {
-        defaults: HusTheme.HusImagePreview
-    }
     width: parent.width
     height: parent.height
     closePolicy: T.Popup.NoAutoClose
@@ -152,9 +150,7 @@ HusPopup {
     contentItem: HusImagePreviewPanel {
         id: __panel
         animationEnabled: control.animationEnabled
-        tokens: HusImagePreviewPanelTokens {
-            defaults: control.tokens.values
-        }
+        tokens: HusImagePreviewPanelTokens { defaults: control.tokens.values }
         minViewHeight: height - 200
         onClicked:
             inImage => {

@@ -36,10 +36,10 @@ T.Control {
     readonly property int count: __listModel.count
     property string separator: '/'
     property alias titleFont: control.font
+    property HusBreadcrumbTokens tokens: HusBreadcrumbTokens { defaults: HusTheme.HusBreadcrumb }
+    property HusRadius radiusItemBg: HusRadius { all: tokens.radiusItemBg }
     property int defaultIconSize: tokens.fontSize + 2
     property int defaultMenuWidth: 120
-    property HusRadius radiusItemBg: HusRadius { all: tokens.radiusItemBg }
-    property HusBreadcrumbTokens tokens: HusBreadcrumbTokens { defaults: HusTheme.HusBreadcrumb }
 
     property Component itemDelegate: HusRectangleInternal {
         id: __itemDelegate

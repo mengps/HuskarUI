@@ -43,24 +43,20 @@ T.Control {
     property var presets: []
     property int presetsOrientation: Qt.Vertical
     property int presetsLayoutDirection: Qt.LeftToRight
+    property HusColorPickerTokens tokens: HusColorPickerTokens { defaults: HusTheme.HusColorPicker }
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
+    property HusBorder borderBg: HusBorder { color: enabled ? active ? tokens.colorBorderHover : tokens.colorBorder : tokens.colorBorderDisabled }
     property alias titleFont: control.font
-    property font inputFont: Qt.font({
-                                         family: tokens.fontFamilyInput,
-                                         pixelSize: parseInt(tokens.fontSizeInput) - 2
-                                     })
+    property font inputFont
+    inputFont {
+        family: tokens.fontFamilyInput
+        pixelSize: tokens.fontSizeInput - 2
+    }
     property color colorBg: tokens.colorBg
     property color colorTitle: tokens.colorTitle
     property color colorInput: tokens.colorInput
     property color colorPresetIcon: tokens.colorPresetIcon
     property color colorPresetText: tokens.colorPresetText
-    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
-    property HusBorder borderBg: HusBorder {
-        color: enabled ?
-                   active ? tokens.colorBorderHover :
-                            tokens.colorBorder : tokens.colorBorderDisabled
-    }
-
-    property HusColorPickerTokens tokens: HusColorPickerTokens { defaults: HusTheme.HusColorPicker }
 
     property Component titleDelegate: HusText {
         text: control.title

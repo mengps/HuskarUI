@@ -29,13 +29,13 @@ T.Label {
     id: control
 
     property alias colorText: control.color
-    property color colorBg: enabled ? tokens.colorBg : tokens.colorBgDisabled
-    property color colorBorder: tokens.colorBorder
+    property HusLabelTokens tokens: HusLabelTokens { defaults: HusTheme.HusLabel }
     property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
     property HusBorder borderBg: HusBorder { color: tokens.colorBorder }
+    property color colorBg: enabled ? tokens.colorBg : tokens.colorBgDisabled
+    property color colorBorder: tokens.colorBorder
     property string sizeHint: 'normal'
     property real sizeRatio: HusTheme.sizeHint[sizeHint]
-    property HusLabelTokens tokens: HusLabelTokens { defaults: HusTheme.HusLabel }
 
     objectName: '__HusLabel__'
     padding: 5 * sizeRatio

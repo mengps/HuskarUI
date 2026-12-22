@@ -40,6 +40,7 @@ T.Control {
     property bool fullscreen: false
     property string tip: ''
     property var percent: undefined
+    property HusSpinTokens tokens: HusSpinTokens { defaults: HusTheme.HusSpin }
     property color colorTip: control.fullscreen ? 'white' : tokens.colorTip
     property color colorIndicator: control.fullscreen ? 'white' : tokens.colorIndicator
     property color colorProgressBar: control.fullscreen ? 'white' : tokens.colorProgressBar
@@ -49,7 +50,6 @@ T.Control {
     property string sizeHint: 'normal'
     property real sizeRatio: HusTheme.sizeHint[sizeHint]
     property string contentDescription: ''
-    property HusSpinTokens tokens: HusSpinTokens { defaults: HusTheme.HusSpin }
 
     property Component contentDelegate: null
     property Component indicatorDelegate: __defaultIndicator

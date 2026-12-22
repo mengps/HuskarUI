@@ -44,10 +44,10 @@ T.Control {
     property alias currentIndex: __listView.currentIndex
     readonly property alias count: __listView.count
     property real minViewHeight: height
-    property color colorBg: enabled ? tokens.colorBg : tokens.colorBgDisabled
+    property HusImagePreviewPanelTokens tokens: HusImagePreviewPanelTokens { defaults: HusTheme.HusImagePreviewPanel }
     property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
     property HusBorder borderBg: HusBorder { color: tokens.colorBorder }
-    property HusImagePreviewPanelTokens tokens: HusImagePreviewPanelTokens { defaults: HusTheme.HusImagePreviewPanel }
+    property color colorBg: enabled ? tokens.colorBg : tokens.colorBgDisabled
 
     property Component sourceDelegate: Image {
         source: sourceUrl

@@ -49,6 +49,28 @@ T.Button {
     property int hoverCursorShape: Qt.PointingHandCursor
     property int type: HusButton.Type_Default
     property int shape: HusButton.Shape_Default
+    property HusButtonTokens tokens: HusButtonTokens { defaults: HusTheme.HusButton }
+    property HusRadius radiusBg: HusRadius { all: control.tokens.radiusBg }
+    property HusBorder borderBg: HusBorder {
+        color: {
+            if (type == HusButton.Type_Link) return 'transparent';
+            if (enabled) {
+                switch(control.type)
+                {
+                case HusButton.Type_Default:
+                    return (control.active || control.visualFocus) ? tokens.colorBorderActive :
+                                                                     control.hovered ? tokens.colorBorderHover :
+                                                                                       tokens.colorDefaultBorder;
+                default:
+                    return (control.active || control.visualFocus) ? tokens.colorBorderActive :
+                                                                     control.hovered ? tokens.colorBorderHover :
+                                                                                       tokens.colorBorder;
+                }
+            } else {
+                return tokens.colorBorderDisabled;
+            }
+        }
+    }
     property color colorText: {
         if (enabled) {
             switch(control.type)
@@ -116,33 +138,9 @@ T.Button {
             return tokens.colorBgDisabled;
         }
     }
-    property HusRadius radiusBg: HusRadius { all: control.tokens.radiusBg }
-    property HusBorder borderBg: HusBorder {
-        color: {
-            if (type == HusButton.Type_Link) return 'transparent';
-            if (enabled) {
-                switch(control.type)
-                {
-                case HusButton.Type_Default:
-                    return (control.active || control.visualFocus) ? tokens.colorBorderActive :
-                                                                     control.hovered ? tokens.colorBorderHover :
-                                                                                       tokens.colorDefaultBorder;
-                default:
-                    return (control.active || control.visualFocus) ? tokens.colorBorderActive :
-                                                                     control.hovered ? tokens.colorBorderHover :
-                                                                                       tokens.colorBorder;
-                }
-            } else {
-                return tokens.colorBorderDisabled;
-            }
-        }
-    }
     property string sizeHint: 'normal'
     property real sizeRatio: HusTheme.sizeHint[sizeHint]
     property string contentDescription: text
-    property HusButtonTokens tokens: HusButtonTokens {
-        defaults: HusTheme.HusButton
-    }
 
     objectName: '__HusButton__'
     implicitWidth: implicitContentWidth + leftPadding + rightPadding

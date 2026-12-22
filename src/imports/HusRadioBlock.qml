@@ -52,9 +52,9 @@ T.Control {
     property int size: HusRadioBlock.Size_Auto
     property int radioWidth: 120
     property int radioHeight: 30
+    property HusRadioBlockTokens tokens: HusRadioBlockTokens { defaults: HusTheme.HusRadioBlock }
     property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
     property string contentDescription: ''
-    property HusRadioBlockTokens tokens: HusRadioBlockTokens { defaults: HusTheme.HusRadioBlock }
 
     property Component toolTipDelegate: HusToolTip {
         animationEnabled: control.animationEnabled
@@ -88,9 +88,7 @@ T.Control {
         hoverCursorShape: control.hoverCursorShape
         checked: control.currentCheckedIndex === index
         enabled: control.enabled && (model.enabled === undefined ? true : model.enabled)
-        tokens: HusButtonTokens {
-            defaults: control.tokens.values
-        }
+        tokens: HusButtonTokens { defaults: control.tokens.values }
         locale: control.locale
         font: control.font
         type: HusButton.Type_Default

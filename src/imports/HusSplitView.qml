@@ -33,8 +33,8 @@ T.SplitView {
     property var showCollapsibleIcon: false ?? ''
     property real handleSize: 2
     property real handleTriggerSize: 6
-    property HusRadius radiusCollapseBar: HusRadius { all: parseInt(tokens.radiusCollapseBar) - 2 }
     property HusSplitViewTokens tokens: HusSplitViewTokens { defaults: HusTheme.HusSplitView }
+    property HusRadius radiusCollapseBar: HusRadius { all: parseInt(tokens.radiusCollapseBar) - 2 }
 
     property Component collapseBarStart: HusIconButton {
         implicitWidth: control.orientation === Qt.Horizontal ? 12 : 30
