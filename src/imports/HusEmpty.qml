@@ -62,8 +62,8 @@ T.Control {
     property string description: ''
     property int descriptionSpacing: 12
     property alias descriptionFont: control.font
-    property color colorDescription: themeSource.colorDescription
-    property var themeSource: HusTheme.HusEmpty
+    property color colorDescription: tokens.colorDescription
+    property HusEmptyTokens tokens: HusEmptyTokens { defaults: HusTheme.HusEmpty }
 
     property Component imageDelegate: Image {
         width: control.imageWidth
@@ -84,8 +84,8 @@ T.Control {
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset,
                              implicitContentHeight + topPadding + bottomPadding)
     font {
-        family: themeSource.fontFamily
-        pixelSize: parseInt(themeSource.fontSize) - 1
+        family: tokens.fontFamily
+        pixelSize: parseInt(tokens.fontSize) - 1
     }
     contentItem: Item {
         implicitWidth: 200

@@ -52,9 +52,9 @@ T.Control {
     property int size: HusRadioBlock.Size_Auto
     property int radioWidth: 120
     property int radioHeight: 30
-    property HusRadius radiusBg: HusRadius { all: themeSource.radiusBg }
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
     property string contentDescription: ''
-    property var themeSource: HusTheme.HusRadioBlock
+    property HusRadioBlockTokens tokens: HusRadioBlockTokens { defaults: HusTheme.HusRadioBlock }
 
     property Component toolTipDelegate: HusToolTip {
         animationEnabled: control.animationEnabled
@@ -88,40 +88,42 @@ T.Control {
         hoverCursorShape: control.hoverCursorShape
         checked: control.currentCheckedIndex === index
         enabled: control.enabled && (model.enabled === undefined ? true : model.enabled)
-        themeSource: control.themeSource
+        tokens: HusButtonTokens {
+            defaults: control.tokens.values
+        }
         locale: control.locale
         font: control.font
         type: HusButton.Type_Default
         iconSource: model.iconSource ?? 0
         text: model.label ?? ''
-        borderBg.color: (enabled && checked) ? control.themeSource.colorBorderChecked :
-                                               control.themeSource.colorBorder;
+        borderBg.color: (enabled && checked) ? control.tokens.colorBorderChecked :
+                                               control.tokens.colorBorder;
         colorText: {
             if (enabled) {
                 if (control.type == HusRadioBlock.Type_Filled) {
-                    return checked ? control.themeSource.colorTextFilledChecked :
-                                     hovered ? control.themeSource.colorTextChecked :
-                                               control.themeSource.colorText;
+                    return checked ? control.tokens.colorTextFilledChecked :
+                                     hovered ? control.tokens.colorTextChecked :
+                                               control.tokens.colorText;
                 } else {
-                    return (checked || hovered) ? control.themeSource.colorTextChecked :
-                                                  control.themeSource.colorText;
+                    return (checked || hovered) ? control.tokens.colorTextChecked :
+                                                  control.tokens.colorText;
                 }
             } else {
-                return control.themeSource.colorTextDisabled;
+                return control.tokens.colorTextDisabled;
             }
         }
         colorBg: {
             if (enabled) {
                 if (control.type == HusRadioBlock.Type_Filled) {
-                    return down ? (checked ? control.themeSource.colorBgActive : control.themeSource.colorBg) :
-                                  hovered ? (checked ? control.themeSource.colorBgHover : control.themeSource.colorBg) :
-                                            checked ? control.themeSource.colorBgChecked :
-                                                      control.themeSource.colorBg;
+                    return down ? (checked ? control.tokens.colorBgActive : control.tokens.colorBg) :
+                                  hovered ? (checked ? control.tokens.colorBgHover : control.tokens.colorBg) :
+                                            checked ? control.tokens.colorBgChecked :
+                                                      control.tokens.colorBg;
                 } else {
-                    return control.themeSource.colorBg;
+                    return control.tokens.colorBg;
                 }
             } else {
-                return checked ? control.themeSource.colorBgCheckedDisabled : control.themeSource.colorBgDisabled;
+                return checked ? control.tokens.colorBgCheckedDisabled : control.tokens.colorBgDisabled;
             }
         }
         checkable: true
@@ -138,7 +140,7 @@ T.Control {
                 bottomRightRadius: __bg.bottomRightRadius
                 color: 'transparent'
                 border.width: 0
-                border.color: __rootItem.enabled ? control.themeSource.colorEffectBg : 'transparent'
+                border.color: __rootItem.enabled ? control.tokens.colorEffectBg : 'transparent'
                 opacity: 0.2
 
                 ParallelAnimation {
@@ -213,8 +215,8 @@ T.Control {
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset,
                              implicitContentHeight + topPadding + bottomPadding)
     font {
-        family: control.themeSource.fontFamily
-        pixelSize: parseInt(control.themeSource.fontSize)
+        family: control.tokens.fontFamily
+        pixelSize: parseInt(control.tokens.fontSize)
     }
     contentItem: Row {
         spacing: -1

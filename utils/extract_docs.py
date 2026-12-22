@@ -22,29 +22,31 @@ sources_table = {
         "src/cpp/controls/huswatermark.cpp",
     ],
     "HusColorGenerator": [
-        "src/cpp/theme/huscolorgenerator.h",
-        "src/cpp/theme/huscolorgenerator.cpp",
+        "3rdparty/qthemekit/src/colorgenerator.h",
+        "3rdparty/qthemekit/src/colorgenerator.cpp",
     ],
     "HusRadiusGenerator": [
-        "src/cpp/theme/husradiusgenerator.h",
-        "src/cpp/theme/husradiusgenerator.cpp",
+        "3rdparty/qthemekit/src/radiusgenerator.h",
+        "3rdparty/qthemekit/src/radiusgenerator.cpp",
     ],
     "HusSizeGenerator": [
-        "src/cpp/theme/hussizegenerator.h",
-        "src/cpp/theme/hussizegenerator.cpp",
+        "3rdparty/qthemekit/src/sizegenerator.h",
+        "3rdparty/qthemekit/src/sizegenerator.cpp",
     ],
     "HusSystemThemeHelper": [
-        "src/cpp/theme/hussystemthemehelper.h",
-        "src/cpp/theme/hussystemthemehelper.cpp",
+        "3rdparty/qthemekit/src/systemthemehelper.h",
+        "3rdparty/qthemekit/src/systemthemehelper.cpp",
     ],
     "HusThemeFunctions": [
-        "src/cpp/theme/husthemefunctions.h",
-        "src/cpp/theme/husthemefunctions.cpp",
+        "3rdparty/qthemekit/src/themefunctions.h",
+        "3rdparty/qthemekit/src/themefunctions.cpp",
     ],
     "HusTheme": [
         "src/cpp/theme/hustheme.h",
-        "src/cpp/theme/hustheme_p.h",
         "src/cpp/theme/hustheme.cpp",
+        "3rdparty/qthemekit/src/themeengine.h",
+        "3rdparty/qthemekit/src/themeengine_p.h",
+        "3rdparty/qthemekit/src/themeengine.cpp",
     ],
     "HusApi": ["src/cpp/utils/husapi.h", "src/cpp/utils/husapi.cpp"],
     "HusAsyncHasher": [

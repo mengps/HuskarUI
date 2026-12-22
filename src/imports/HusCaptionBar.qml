@@ -81,7 +81,7 @@ Rectangle {
             if (targetWindow) targetWindow.close();
         }
     property string contentDescription: winTitle
-    property var themeSource: HusTheme.HusCaptionButton
+    property HusCaptionButtonTokens tokens: HusCaptionButtonTokens { defaults: HusTheme.HusCaptionButton }
 
     property Component winNavButtonsDelegate: Row {
         layoutDirection: control.mirrored ? Qt.RightToLeft : Qt.LeftToRight
@@ -91,7 +91,7 @@ Rectangle {
             height: parent.height
             noDisabledState: true
             iconSource: HusIcon.ArrowLeftOutlined
-            iconSize: parseInt(control.themeSource.fontSize) + 2
+            iconSize: parseInt(control.tokens.fontSize) + 2
             visible: control.showReturnButton
             onClicked: control.returnCallback();
             contentDescription: qsTr('返回')

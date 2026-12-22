@@ -49,14 +49,14 @@ T.Control {
     property alias colorPlaceholderText: __textArea.placeholderTextColor
     property alias colorSelectedText: __textArea.selectedTextColor
     property alias colorSelection: __textArea.selectionColor
-    property color colorBg: enabled ? themeSource.colorBg : themeSource.colorBgDisabled
-    property HusRadius radiusBg: HusRadius { all: themeSource.radiusBg }
+    property color colorBg: enabled ? tokens.colorBg : tokens.colorBgDisabled
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
     property HusBorder borderBg: HusBorder {
-        color: enabled ? active ? themeSource.colorBorderHover :
-                                  themeSource.colorBorder : themeSource.colorBorderDisabled
+        color: enabled ? active ? tokens.colorBorderHover :
+                                  tokens.colorBorder : tokens.colorBorderDisabled
     }
     property string contentDescription: ''
-    property var themeSource: HusTheme.HusTextArea
+    property HusTextAreaTokens tokens: HusTextAreaTokens { defaults: HusTheme.HusTextArea }
 
     property alias textArea: __textArea
     property alias verScrollBar: __vScrollBar
@@ -105,8 +105,8 @@ T.Control {
     leftPadding: 10
     rightPadding: 10
     font {
-        family: control.themeSource.fontFamily
-        pixelSize: parseInt(control.themeSource.fontSize)
+        family: control.tokens.fontFamily
+        pixelSize: parseInt(control.tokens.fontSize)
     }
     wheelEnabled: autoSize ? (minRows > 0 && maxRows > 0) : (__vScrollBar.visible || __vScrollBar.active)
     contentItem: Item {
@@ -189,10 +189,10 @@ T.Control {
                 renderType: HusTheme.textRenderType
                 selectByMouse: true
                 selectByKeyboard: true
-                color: enabled ? control.themeSource.colorText : control.themeSource.colorTextDisabled
-                placeholderTextColor: enabled ? themeSource.colorPlaceholderText : themeSource.colorPlaceholderTextDisabled
-                selectedTextColor: control.themeSource.colorTextSelected
-                selectionColor: control.themeSource.colorSelection
+                color: enabled ? control.tokens.colorText : control.tokens.colorTextDisabled
+                placeholderTextColor: enabled ? tokens.colorPlaceholderText : tokens.colorPlaceholderTextDisabled
+                selectedTextColor: control.tokens.colorTextSelected
+                selectionColor: control.tokens.colorSelection
                 font: control.font
                 onEditingFinished: control.editingFinished();
 

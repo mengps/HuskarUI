@@ -34,7 +34,7 @@ Image {
     property string fallback: ''
     property string placeholder: ''
     property var items: []
-    property var themeSource: HusTheme.HusImage
+    property HusImageTokens tokens: HusImageTokens { defaults: HusTheme.HusImage }
 
     objectName: '__HusImage__'
     onSourceChanged: {
@@ -76,7 +76,7 @@ Image {
         anchors.fill: parent
         active: control.previewEnabled
         sourceComponent: Rectangle {
-            color: control.themeSource.colorOverlay
+            color: control.tokens.colorOverlay
             opacity: control.hovered ? 1.0 : 0.0
 
             Behavior on color { enabled: control.animationEnabled; ColorAnimation { duration: HusTheme.Primary.durationMid } }
@@ -88,15 +88,15 @@ Image {
 
                 HusIconText {
                     anchors.verticalCenter: parent.verticalCenter
-                    colorIcon: control.themeSource.colorText
+                    colorIcon: control.tokens.colorText
                     iconSource: HusIcon.EyeOutlined
-                    iconSize: parseInt(control.themeSource.fontSize) + 2
+                    iconSize: parseInt(control.tokens.fontSize) + 2
                 }
 
                 HusText {
                     anchors.verticalCenter: parent.verticalCenter
                     text: qsTr('预览')
-                    color: control.themeSource.colorText
+                    color: control.tokens.colorText
                 }
             }
 

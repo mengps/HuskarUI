@@ -38,6 +38,7 @@ colorBg | color | - | 背景颜色
 radiusBg | [HusRadius](internal://HusRadius) | - | 背景圆角
 borderBg | [HusBorder](internal://HusBorder) | - | 背景边框
 sizeHint | string | 'normal' | 尺寸提示
+tokens | HusButtonTokens | - | 局部主题，未设置的字段跟随全局主题
 contentDescription | string | '' | 内容描述(提高可用性)
                        `)
         }
@@ -198,6 +199,58 @@ contentDescription | string | '' | 内容描述(提高可用性)
                         type: HusButton.Type_Link
                         sizeHint: sizeHintRadio.currentCheckedValue
                     }
+                }
+            }
+        }
+
+        CodeBox {
+            width: parent.width
+            desc: qsTr(`
+通过 \`tokens\` 为单个按钮绑定主题属性。拖动滑块调整圆角，给字段赋值 \`undefined\` 可恢复主题默认值。\n
+                       `)
+            code: `
+                import QtQuick
+                import HuskarUI.Basic
+
+                Row {
+                    spacing: 15
+
+                    HusButton {
+                        text: qsTr('局部主题')
+                        type: HusButton.Type_Primary
+                        tokens {
+                            colorPrimaryBg: HusTheme.Primary.colorSuccess
+                            radiusBg: radiusSlider.currentValue
+                        }
+                    }
+
+                    HusSlider {
+                        id: radiusSlider
+                        width: 180
+                        height: 30
+                        max: 16
+                        value: 8
+                    }
+                }
+            `
+            exampleDelegate: Row {
+                spacing: 15
+
+                HusButton {
+                    text: qsTr('局部主题')
+                    type: HusButton.Type_Primary
+                    tokens {
+                        colorPrimaryBg: HusTheme.Primary.colorSuccess
+                        radiusBg: __radiusSlider.currentValue
+                    }
+                }
+
+                HusSlider {
+                    id: __radiusSlider
+                    width: 180
+                    height: 30
+                    max: 16
+                    value: 8
                 }
             }
         }

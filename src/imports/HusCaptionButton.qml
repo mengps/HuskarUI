@@ -30,7 +30,9 @@ HusIconButton {
     property bool isError: false
     property bool noDisabledState: false
 
-    themeSource: HusTheme.HusCaptionButton
+    property HusCaptionButtonTokens tokens: HusCaptionButtonTokens {
+        defaults: HusTheme.HusCaptionButton
+    }
 
     objectName: '__HusCaptionButton__'
     leftPadding: 12 * sizeRatio
@@ -39,29 +41,29 @@ HusIconButton {
     radiusBg.all: 0
     hoverCursorShape: Qt.ArrowCursor
     type: HusButton.Type_Text
-    iconSize: parseInt(themeSource.fontSize)
+    iconSize: parseInt(tokens.fontSize)
     effectEnabled: false
     colorIcon: {
         if (enabled || noDisabledState) {
-            return checked ? themeSource.colorIconChecked :
-                             themeSource.colorIcon;
+            return checked ? tokens.colorIconChecked :
+                             tokens.colorIcon;
         } else {
-            return themeSource.colorIconDisabled;
+            return tokens.colorIconDisabled;
         }
     }
     colorBg: {
         if (enabled || noDisabledState) {
             if (isError) {
-                return active ? themeSource.colorErrorBgActive:
-                                hovered ? themeSource.colorErrorBgHover :
-                                          themeSource.colorErrorBg;
+                return active ? tokens.colorErrorBgActive:
+                                hovered ? tokens.colorErrorBgHover :
+                                          tokens.colorErrorBg;
             } else {
-                return active ? themeSource.colorBgActive:
-                                hovered ? themeSource.colorBgHover :
-                                          themeSource.colorBg;
+                return active ? tokens.colorBgActive:
+                                hovered ? tokens.colorBgHover :
+                                          tokens.colorBg;
             }
         } else {
-            return themeSource.colorBgDisabled;
+            return tokens.colorBgDisabled;
         }
     }
 }

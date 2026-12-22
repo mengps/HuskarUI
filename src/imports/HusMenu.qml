@@ -61,10 +61,10 @@ T.Control {
     property var defaultSelectedKeys: []
     property string selectedKey: ''
     property var initModel: []
-    property HusRadius radiusMenuBg: HusRadius { all: themeSource.radiusMenuBg }
-    property HusRadius radiusPopupBg: HusRadius { all: themeSource.radiusPopupBg }
+    property HusRadius radiusMenuBg: HusRadius { all: tokens.radiusMenuBg }
+    property HusRadius radiusPopupBg: HusRadius { all: tokens.radiusPopupBg }
     property string contentDescription: ''
-    property var themeSource: HusTheme.HusMenu
+    property HusMenuTokens tokens: HusMenuTokens { defaults: HusTheme.HusMenu }
 
     property alias scrollBar: __menuScrollBar
 
@@ -259,8 +259,8 @@ T.Control {
     padding: 5
     rightPadding: 8
     font {
-        family: control.themeSource.fontFamily
-        pixelSize: parseInt(control.themeSource.fontSize)
+        family: control.tokens.fontFamily
+        pixelSize: parseInt(control.tokens.fontSize)
     }
     clip: true
     wheelEnabled: true
@@ -288,7 +288,7 @@ T.Control {
             anchors.right: parent.right
             active: control.showEdge
             sourceComponent: Rectangle {
-                color: control.themeSource.colorEdge
+                color: control.tokens.colorEdge
             }
         }
     }
@@ -313,7 +313,7 @@ T.Control {
         id: __menuButtonImpl
 
         property var iconSource: 0 ?? ''
-        property int iconSize: parseInt(control.themeSource.fontSize)
+        property int iconSize: parseInt(control.tokens.fontSize)
         property int iconSpacing: 5
         property bool expanded: false
         property bool showExpanded: false
@@ -333,29 +333,29 @@ T.Control {
         colorText: {
             if (enabled) {
                 if (isGroup) {
-                    return (isCurrent && control.compactMode !== HusMenu.Mode_Relaxed) ? control.themeSource.colorTextActive :
-                                                                                         control.themeSource.colorTextDisabled;
+                    return (isCurrent && control.compactMode !== HusMenu.Mode_Relaxed) ? control.tokens.colorTextActive :
+                                                                                         control.tokens.colorTextDisabled;
                 } else {
-                    return isCurrent ? control.themeSource.colorTextActive : control.themeSource.colorText;
+                    return isCurrent ? control.tokens.colorTextActive : control.tokens.colorText;
                 }
             } else {
-                return control.themeSource.colorTextDisabled;
+                return control.tokens.colorTextDisabled;
             }
         }
         colorBg: {
             if (enabled) {
                 if (isGroup)
-                    return (isCurrent && control.compactMode !== HusMenu.Mode_Relaxed) ? control.themeSource.colorBgActive :
-                                                                                         control.themeSource.colorBgDisabled;
+                    return (isCurrent && control.compactMode !== HusMenu.Mode_Relaxed) ? control.tokens.colorBgActive :
+                                                                                         control.tokens.colorBgDisabled;
                 else if (isCurrent)
-                    return control.themeSource.colorBgActive;
+                    return control.tokens.colorBgActive;
                 else if (hovered) {
-                    return control.themeSource.colorBgHover;
+                    return control.tokens.colorBgHover;
                 } else {
-                    return control.themeSource.colorBg;
+                    return control.tokens.colorBg;
                 }
             } else {
-                return control.themeSource.colorBgDisabled;
+                return control.tokens.colorBgDisabled;
             }
         }
         contentItem: Loader {
@@ -537,7 +537,7 @@ T.Control {
                         + ((control.compactMode !== HusMenu.Mode_Relaxed || control.popupMode) ? 0 : __childrenListView.height)
                 anchors.top: parent.top
                 color: (__rootItem.view.menuDeep === 0 ||
-                        control.compactMode !== HusMenu.Mode_Relaxed || control.popupMode) ? 'transparent' : control.themeSource.colorChildBg
+                        control.compactMode !== HusMenu.Mode_Relaxed || control.popupMode) ? 'transparent' : control.tokens.colorChildBg
                 visible: __rootItem.menuType == 'item' || __rootItem.menuType == 'group'
 
                 MenuButton {

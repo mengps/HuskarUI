@@ -80,13 +80,13 @@ T.Control {
     property int visualMinutes: currentMinutes
     property int visualSeconds: currentSeconds
 
-    property color colorBg: themeSource.colorBg
-    property HusRadius radiusBg: HusRadius { all: themeSource.radiusBg }
-    property HusRadius radiusItemBg: HusRadius { all: themeSource.radiusItemBg }
-    property HusBorder borderBg: HusBorder { color: themeSource.colorBorder }
+    property color colorBg: tokens.colorBg
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
+    property HusRadius radiusItemBg: HusRadius { all: tokens.radiusItemBg }
+    property HusBorder borderBg: HusBorder { color: tokens.colorBorder }
     property string sizeHint: 'normal'
     property real sizeRatio: HusTheme.sizeHint[sizeHint]
-    property var themeSource: HusTheme.HusDateTimePicker
+    property HusDateTimePickerTokens tokens: HusDateTimePickerTokens { defaults: HusTheme.HusDateTimePicker }
 
     property Component dayDelegate: HusButton {
         padding: 0
@@ -99,25 +99,25 @@ T.Control {
         font: control.font
         radiusBg: control.radiusItemBg
         effectEnabled: false
-        borderBg.color: model.today ? control.themeSource.colorDayBorderToday : 'transparent'
+        borderBg.color: model.today ? control.tokens.colorDayBorderToday : 'transparent'
         colorText: {
             if (control.datePickerMode == HusDateTimePicker.Mode_Week) {
-                return isCurrentWeek || isHoveredWeek ? control.themeSource.colorDayTextCurrent :
-                                                        isVisualMonth ? control.themeSource.colorDayText :
-                                                                        control.themeSource.colorDayTextNone;
+                return isCurrentWeek || isHoveredWeek ? control.tokens.colorDayTextCurrent :
+                                                        isVisualMonth ? control.tokens.colorDayText :
+                                                                        control.tokens.colorDayTextNone;
             } else {
-                return isVisualDay ? control.themeSource.colorDayTextCurrent :
-                                     isVisualMonth ? control.themeSource.colorDayText :
-                                                     control.themeSource.colorDayTextNone;
+                return isVisualDay ? control.tokens.colorDayTextCurrent :
+                                     isVisualMonth ? control.tokens.colorDayText :
+                                                     control.tokens.colorDayTextNone;
             }
         }
         colorBg: {
             if (control.datePickerMode == HusDateTimePicker.Mode_Week) {
                 return 'transparent';
             } else {
-                return isVisualDay ? control.themeSource.colorDayBgCurrent :
-                                      isHovered ? control.themeSource.colorDayBgHover :
-                                                  control.themeSource.colorDayBg;
+                return isVisualDay ? control.tokens.colorDayBgCurrent :
+                                      isHovered ? control.tokens.colorDayBgHover :
+                                                  control.tokens.colorDayBg;
             }
         }
     }
@@ -215,8 +215,8 @@ T.Control {
     leftPadding: (showDate ? 8 : 2) * sizeRatio
     rightPadding: (showDate ? (showTime ? 2 : 8) : 2) * sizeRatio
     font {
-        family: themeSource.fontFamily
-        pixelSize: parseInt(themeSource.fontSize) * sizeRatio
+        family: tokens.fontFamily
+        pixelSize: parseInt(tokens.fontSize) * sizeRatio
     }
     contentItem: ColumnLayout {
         spacing: 0
@@ -237,7 +237,7 @@ T.Control {
                 Rectangle {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 1
-                    color: control.themeSource.colorSplit
+                    color: control.tokens.colorSplit
                 }
 
                 ColumnLayout {
@@ -263,7 +263,7 @@ T.Control {
                             font: control.font
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
-                            color: control.themeSource.colorWeekText
+                            color: control.tokens.colorWeekText
 
                             required property string shortName
                         }
@@ -325,9 +325,9 @@ T.Control {
                                         clip: true
                                         color: {
                                             if (control.datePickerMode == HusDateTimePicker.Mode_Week) {
-                                                return __dayItem.isCurrentWeek ? control.themeSource.colorDayItemBgCurrent :
-                                                                                 __dayItem.isHoveredWeek ? control.themeSource.colorDayItemBgHover :
-                                                                                                           control.themeSource.colorDayItemBg;
+                                                return __dayItem.isCurrentWeek ? control.tokens.colorDayItemBgCurrent :
+                                                                                 __dayItem.isHoveredWeek ? control.tokens.colorDayItemBgHover :
+                                                                                                           control.tokens.colorDayItemBg;
                                             } else {
                                                 return 'transparent';
                                             }
@@ -543,7 +543,7 @@ T.Control {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 1
                     visible: control.showNow && control.datePickerMode == HusDateTimePicker.Mode_Day && !control.showTime
-                    color: control.themeSource.colorSplit
+                    color: control.tokens.colorSplit
                 }
 
                 Loader {
@@ -571,7 +571,7 @@ T.Control {
                         width: 1
                         height: parent.height
                         anchors.right: parent.right
-                        color: control.themeSource.colorSplit
+                        color: control.tokens.colorSplit
                     }
                 }
             }
@@ -589,8 +589,8 @@ T.Control {
                     HusText {
                         anchors.centerIn: parent
                         font {
-                            family: control.themeSource.fontFamily
-                            pixelSize: parseInt(control.themeSource.fontSize) * control.sizeRatio
+                            family: control.tokens.fontFamily
+                            pixelSize: parseInt(control.tokens.fontSize) * control.sizeRatio
                             bold: true
                         }
                         text: {
@@ -603,14 +603,14 @@ T.Control {
                                 return `${__minuteListView.checkValue}:${__secondListView.checkValue}`;
                             }
                         }
-                        color: control.themeSource.colorTimeHeaderText
+                        color: control.tokens.colorTimeHeaderText
                     }
 
                     Rectangle {
                         width: parent.width
                         height: 1
                         anchors.bottom: parent.bottom
-                        color: control.themeSource.colorSplit
+                        color: control.tokens.colorSplit
                         visible: control.showDate && control.showTime
                     }
                 }
@@ -630,7 +630,7 @@ T.Control {
                             width: 1
                             height: parent.height
                             anchors.right: parent.right
-                            color: control.themeSource.colorSplit
+                            color: control.tokens.colorSplit
                         }
                     }
 
@@ -647,7 +647,7 @@ T.Control {
                             anchors.right: parent.right
                             visible: control.timePickerMode == HusDateTimePicker.Mode_HHMMSS ||
                                      control.timePickerMode == HusDateTimePicker.Mode_MMSS
-                            color: control.themeSource.colorSplit
+                            color: control.tokens.colorSplit
                         }
                     }
 
@@ -671,7 +671,7 @@ T.Control {
                 Rectangle {
                     width: parent.width
                     height: 1
-                    color: control.themeSource.colorSplit
+                    color: control.tokens.colorSplit
                 }
 
                 HusButton {
@@ -783,11 +783,11 @@ T.Control {
                 contentItem: HusText {
                     id: __viewText
                     font {
-                        family: control.themeSource.fontFamily
-                        pixelSize: parseInt(control.themeSource.fontSize) * control.sizeRatio
+                        family: control.tokens.fontFamily
+                        pixelSize: parseInt(control.tokens.fontSize) * control.sizeRatio
                     }
                     text: String(index).padStart(2, '0')
-                    color: control.themeSource.colorTimeText
+                    color: control.tokens.colorTimeText
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                 }
@@ -800,7 +800,7 @@ T.Control {
                         topRightRadius: control.radiusItemBg.topRight
                         bottomLeftRadius: control.radiusItemBg.bottomLeft
                         bottomRightRadius: control.radiusItemBg.bottomRight
-                        color: control.themeSource.colorButtonBgActive
+                        color: control.tokens.colorButtonBgActive
                         opacity: checked ? 1.0 : 0.0
 
                         Behavior on opacity {
@@ -816,7 +816,7 @@ T.Control {
                         topRightRadius: control.radiusItemBg.topRight
                         bottomLeftRadius: control.radiusItemBg.bottomLeft
                         bottomRightRadius: control.radiusItemBg.bottomRight
-                        color: hovered && !checked ? control.themeSource.colorButtonBgHover : 'transparent'
+                        color: hovered && !checked ? control.tokens.colorButtonBgHover : 'transparent'
                         z: -1
 
                         Behavior on color {
@@ -863,7 +863,7 @@ T.Control {
         sizeRatio: control.sizeRatio
         type: HusButton.Type_Link
         iconSize: 16 * control.sizeRatio
-        colorIcon: hovered ? control.themeSource.colorPageIconHover : control.themeSource.colorPageIcon
+        colorIcon: hovered ? control.tokens.colorPageIconHover : control.tokens.colorPageIcon
     }
 
     component PickerHeader: RowLayout {
@@ -920,8 +920,8 @@ T.Control {
 
                 PageButton {
                     text: control.visualYearTitle
-                    colorText: hovered ? control.themeSource.colorPageTextHover :
-                                         control.themeSource.colorPageText
+                    colorText: hovered ? control.tokens.colorPageTextHover :
+                                         control.tokens.colorPageText
                     font.bold: true
                     onClicked: {
                         __pickerHeaderComp.isPickYear = true;
@@ -936,8 +936,8 @@ T.Control {
                              !__pickerHeaderComp.isPickQuarter &&
                              !__pickerHeaderComp.isPickYear
                     text: control.visualMonthTitle
-                    colorText: hovered ? control.themeSource.colorPageTextHover :
-                                         control.themeSource.colorPageText
+                    colorText: hovered ? control.tokens.colorPageTextHover :
+                                         control.tokens.colorPageText
                     font.bold: true
                     onClicked: {
                         __pickerHeaderComp.isPickYear = false;
@@ -992,13 +992,13 @@ T.Control {
         sizeRatio: control.sizeRatio
         effectEnabled: false
         borderBg.color: 'transparent'
-        colorBg: checked ? control.themeSource.colorDayBgCurrent :
-                           hovered ? control.themeSource.colorDayBgHover :
-                                     control.themeSource.colorDayBg
-        colorText: checked ? control.themeSource.colorDayTextCurrent : control.themeSource.colorDayText
+        colorBg: checked ? control.tokens.colorDayBgCurrent :
+                           hovered ? control.tokens.colorDayBgHover :
+                                     control.tokens.colorDayBg
+        colorText: checked ? control.tokens.colorDayTextCurrent : control.tokens.colorDayText
         font {
-            family: control.themeSource.fontFamily
-            pixelSize: parseInt(control.themeSource.fontSize) * sizeRatio
+            family: control.tokens.fontFamily
+            pixelSize: parseInt(control.tokens.fontSize) * sizeRatio
         }
         radiusBg: control.radiusItemBg
     }

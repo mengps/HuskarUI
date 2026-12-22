@@ -36,26 +36,26 @@ T.Switch {
     property string uncheckedText: ''
     property var checkedIconSource: 0 ?? ''
     property var uncheckedIconSource: 0 ?? ''
-    property int iconSize: parseInt(themeSource.fontSize) - 2
+    property int iconSize: parseInt(tokens.fontSize) - 2
     property alias textFont: control.font
-    property color colorText: enabled ? themeSource.colorText : themeSource.colorTextDisabled
-    property color colorHandle: themeSource.colorHandle
+    property color colorText: enabled ? tokens.colorText : tokens.colorTextDisabled
+    property color colorHandle: tokens.colorHandle
     property color colorBg: {
         if (!enabled)
-            return checked ? themeSource.colorBgCheckedDisabled : themeSource.colorBgDisabled;
+            return checked ? tokens.colorBgCheckedDisabled : tokens.colorBgDisabled;
 
         if (checked)
-            return control.down ? themeSource.colorBgCheckedActive :
-                                  control.hovered ? themeSource.colorBgCheckedHover :
-                                                    themeSource.colorBgChecked;
+            return control.down ? tokens.colorBgCheckedActive :
+                                  control.hovered ? tokens.colorBgCheckedHover :
+                                                    tokens.colorBgChecked;
         else
-            return control.down ? themeSource.colorBgActive :
-                                  control.hovered ? themeSource.colorBgHover :
-                                                    themeSource.colorBg;
+            return control.down ? tokens.colorBgActive :
+                                  control.hovered ? tokens.colorBgHover :
+                                                    tokens.colorBg;
     }
     property HusRadius radiusBg: HusRadius { all: control.implicitIndicatorHeight * 0.5 }
     property string contentDescription: ''
-    property var themeSource: HusTheme.HusSwitch
+    property HusSwitchTokens tokens: HusSwitchTokens { defaults: HusTheme.HusSwitch }
 
     property Component handleDelegate: Rectangle {
         radius: height * 0.5
@@ -92,8 +92,8 @@ T.Switch {
                              implicitContentHeight + topPadding + bottomPadding,
                              implicitIndicatorHeight + topPadding + bottomPadding)
     font {
-        family: themeSource.fontFamily
-        pixelSize: parseInt(themeSource.fontSize)
+        family: tokens.fontFamily
+        pixelSize: parseInt(tokens.fontSize)
     }
     spacing: 5
     indicator: Item {
@@ -116,7 +116,7 @@ T.Switch {
             visible: control.effectEnabled
             color: 'transparent'
             border.width: 0
-            border.color: control.enabled ? control.themeSource.colorBgHover : 'transparent'
+            border.color: control.enabled ? control.tokens.colorBgHover : 'transparent'
             opacity: 0.2
 
             ParallelAnimation {

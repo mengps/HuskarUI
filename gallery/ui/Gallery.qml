@@ -65,12 +65,12 @@ HusWindow {
             hoverCursorShape: Qt.PointingHandCursor
             iconSource: HusIcon.ArrowLeftOutlined
             iconSize: 14
-            colorIcon: enabled ? themeSource.colorIcon :
-                                 themeSource.colorIconDisabled
+            colorIcon: enabled ? tokens.colorIcon :
+                                 tokens.colorIconDisabled
             colorBg: {
                 if (enabled) {
-                    return active ? themeSource.colorBgActive :
-                                    hovered ? themeSource.colorBgHover : 'transparent';
+                    return active ? tokens.colorBgActive :
+                                    hovered ? tokens.colorBgHover : 'transparent';
                 } else {
                     return 'transparent';
                 }
@@ -94,12 +94,12 @@ HusWindow {
             hoverCursorShape: Qt.PointingHandCursor
             iconSource: HusIcon.ArrowRightOutlined
             iconSize: 14
-            colorIcon: enabled ? themeSource.colorIcon :
-                                 themeSource.colorIconDisabled
+            colorIcon: enabled ? tokens.colorIcon :
+                                 tokens.colorIconDisabled
             colorBg: {
                 if (enabled) {
-                    return active ? themeSource.colorBgActive :
-                                    hovered ? themeSource.colorBgHover : 'transparent';
+                    return active ? tokens.colorBgActive :
+                                    hovered ? tokens.colorBgHover : 'transparent';
                 } else {
                     return 'transparent';
                 }

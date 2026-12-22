@@ -79,5 +79,7 @@ HusPopover {
     }
 
     objectName: '__HusPopconfirm__'
-    themeSource: HusTheme.HusPopconfirm
+    property HusPopconfirmTokens tokens: HusPopconfirmTokens {
+        defaults: HusTheme.HusPopconfirm
+    }
 }

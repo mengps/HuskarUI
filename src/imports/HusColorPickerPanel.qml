@@ -45,22 +45,22 @@ T.Control {
     property int presetsLayoutDirection: Qt.LeftToRight
     property alias titleFont: control.font
     property font inputFont: Qt.font({
-                                         family: themeSource.fontFamilyInput,
-                                         pixelSize: parseInt(themeSource.fontSizeInput) - 2
+                                         family: tokens.fontFamilyInput,
+                                         pixelSize: parseInt(tokens.fontSizeInput) - 2
                                      })
-    property color colorBg: themeSource.colorBg
-    property color colorTitle: themeSource.colorTitle
-    property color colorInput: themeSource.colorInput
-    property color colorPresetIcon: themeSource.colorPresetIcon
-    property color colorPresetText: themeSource.colorPresetText
-    property HusRadius radiusBg: HusRadius { all: themeSource.radiusBg }
+    property color colorBg: tokens.colorBg
+    property color colorTitle: tokens.colorTitle
+    property color colorInput: tokens.colorInput
+    property color colorPresetIcon: tokens.colorPresetIcon
+    property color colorPresetText: tokens.colorPresetText
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
     property HusBorder borderBg: HusBorder {
         color: enabled ?
-                   active ? themeSource.colorBorderHover :
-                            themeSource.colorBorder : themeSource.colorBorderDisabled
+                   active ? tokens.colorBorderHover :
+                            tokens.colorBorder : tokens.colorBorderDisabled
     }
 
-    property var themeSource: HusTheme.HusColorPicker
+    property HusColorPickerTokens tokens: HusColorPickerTokens { defaults: HusTheme.HusColorPicker }
 
     property Component titleDelegate: HusText {
         text: control.title
@@ -115,8 +115,8 @@ T.Control {
                              implicitContentHeight + topPadding + bottomPadding)
     padding: 12
     font {
-        family: control.themeSource.fontFamilyTitle
-        pixelSize: parseInt(control.themeSource.fontSizeTitle)
+        family: control.tokens.fontFamilyTitle
+        pixelSize: parseInt(control.tokens.fontSizeTitle)
     }
     contentItem: Loader {
         sourceComponent: control.presetsOrientation === Qt.Horizontal ? __horLayout : __verLayout
@@ -240,7 +240,7 @@ T.Control {
                         anchors.verticalCenter: parent.verticalCenter
                         radius: width * 0.5
                         color: HusTheme.isDark ? 'black' : 'white'
-                        border.color: control.themeSource.colorBorderHover
+                        border.color: control.tokens.colorBorderHover
                         border.width: 1
 
                         Rectangle {
@@ -306,7 +306,7 @@ T.Control {
                             anchors.verticalCenter: parent.verticalCenter
                             radius: width * 0.5
                             color: 'transparent'
-                            border.color: control.themeSource.colorBorderHover
+                            border.color: control.tokens.colorBorderHover
                             border.width: 1
 
                             Rectangle {

@@ -29,18 +29,18 @@ import HuskarUI.Basic
 T.GroupBox {
     id: control
 
-    property color colorTitle: enabled ? themeSource.colorTitle :
-                                         themeSource.colorTitleDisabled
+    property color colorTitle: enabled ? tokens.colorTitle :
+                                         tokens.colorTitleDisabled
     property color colorBg: 'transparent'
     property HusRadius radiusBg: HusRadius { all: HusTheme.Primary.radiusPrimary }
     property HusBorder borderBg: HusBorder {
         width: 1 / Screen.devicePixelRatio
-        color: enabled ? themeSource.colorBorder :
-                         themeSource.colorBorderDisabled
+        color: enabled ? tokens.colorBorder :
+                         tokens.colorBorderDisabled
     }
     property string sizeHint: 'normal'
     property real sizeRatio: HusTheme.sizeHint[sizeHint]
-    property var themeSource: HusTheme.HusGroupBox
+    property HusGroupBoxTokens tokens: HusGroupBoxTokens { defaults: HusTheme.HusGroupBox }
 
     objectName: '__HusGroupBox__'
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,
@@ -52,8 +52,8 @@ T.GroupBox {
     padding: 12 * sizeRatio
     topPadding: padding + (implicitLabelWidth > 0 ? implicitLabelHeight * 0.5 : 0)
     font {
-        family: themeSource.fontFamily
-        pixelSize: parseInt(themeSource.fontSize) * sizeRatio
+        family: tokens.fontFamily
+        pixelSize: parseInt(tokens.fontSize) * sizeRatio
     }
     label: HusText {
         x: control.leftPadding

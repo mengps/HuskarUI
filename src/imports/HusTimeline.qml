@@ -43,16 +43,16 @@ T.Control {
     property string defaultTimeFormat: 'yyyy-MM-dd'
     property int defaultContentFormat: Text.AutoText
     property font timeFont: Qt.font({
-                                        family: themeSource.fontFamily,
-                                        pixelSize: parseInt(themeSource.fontSize)
+                                        family: tokens.fontFamily,
+                                        pixelSize: parseInt(tokens.fontSize)
                                     })
     property alias contentFont: control.font
-    property color colorNode: themeSource.colorNode
-    property color colorNodeBg: themeSource.colorNodeBg
-    property color colorLine: themeSource.colorLine
-    property color colorTimeText: themeSource.colorTimeText
-    property color colorContentText: themeSource.colorContentText
-    property var themeSource: HusTheme.HusTimeline
+    property color colorNode: tokens.colorNode
+    property color colorNodeBg: tokens.colorNodeBg
+    property color colorLine: tokens.colorLine
+    property color colorTimeText: tokens.colorTimeText
+    property color colorContentText: tokens.colorContentText
+    property HusTimelineTokens tokens: HusTimelineTokens { defaults: HusTheme.HusTimeline }
 
     property Component nodeDelegate: Item {
         height: __loading.active ? __loading.height : __icon.active ? __icon.height : defaultNodeSize
@@ -202,8 +202,8 @@ T.Control {
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset,
                              implicitContentHeight + topPadding + bottomPadding)
     font {
-        family: themeSource.fontFamily
-        pixelSize: parseInt(themeSource.fontSize)
+        family: tokens.fontFamily
+        pixelSize: parseInt(tokens.fontSize)
     }
     contentItem: ListView {
         id: __listView

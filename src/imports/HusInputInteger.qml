@@ -55,7 +55,7 @@ T.SpinBox {
     property alias inputFont: control.font
     property font labelFont: Qt.font({
                                          family: 'HuskarUI-Icons',
-                                         pixelSize: parseInt(themeSource.fontSize) * sizeRatio
+                                         pixelSize: parseInt(tokens.fontSize) * sizeRatio
                                      })
     property var beforeLabel: '' || []
     property var afterLabel: '' || []
@@ -68,11 +68,11 @@ T.SpinBox {
     property int defaultHandlerWidth: 22
     property alias colorText: __input.colorText
     property alias colorBg: __input.colorBg
-    property color colorShadow: enabled ? themeSource.colorShadow : 'transparent'
-    property HusRadius radiusBg: HusRadius { all: themeSource.radiusBg }
+    property color colorShadow: enabled ? tokens.colorShadow : 'transparent'
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
     property string sizeHint: 'normal'
     property real sizeRatio: HusTheme.sizeHint[sizeHint]
-    property var themeSource: HusTheme.HusInput
+    property HusInputTokens tokens: HusInputTokens { defaults: HusTheme.HusInput }
 
     property alias input: __input
 
@@ -81,8 +81,8 @@ T.SpinBox {
         topLeftRadius: control.radiusBg.topLeft
         bottomLeftRadius: control.radiusBg.bottomLeft
         color: control.colorBg
-        border.color: enabled ? control.themeSource.colorBorder :
-                                control.themeSource.colorBorderDisabled
+        border.color: enabled ? control.tokens.colorBorder :
+                                control.tokens.colorBorderDisabled
 
         Loader {
             id: __beforeCompLoader
@@ -96,8 +96,8 @@ T.SpinBox {
         topRightRadius: control.radiusBg.topRight
         bottomRightRadius: control.radiusBg.bottomRight
         color: control.colorBg
-        border.color: enabled ? control.themeSource.colorBorder :
-                                control.themeSource.colorBorderDisabled
+        border.color: enabled ? control.tokens.colorBorder :
+                                control.tokens.colorBorderDisabled
 
         Loader {
             id: __afterCompLoader
@@ -118,8 +118,8 @@ T.SpinBox {
         property real halfHeight: height * 0.5
         property real hoverHeight: height * 0.6
         property real noHoverHeight: height * 0.4
-        property color colorBorder: enabled ? control.themeSource.colorBorder :
-                                              control.themeSource.colorBorderDisabled
+        property color colorBorder: enabled ? control.tokens.colorBorder :
+                                              control.tokens.colorBorderDisabled
         property color colorHandlerBg: 'transparent'
 
         Behavior on width {
@@ -140,9 +140,9 @@ T.SpinBox {
             sizeRatio: control.sizeRatio
             autoRepeat: true
             colorIcon: control.enabled ?
-                           hovered ? control.themeSource.colorBorderHover :
-                                     control.themeSource.colorBorder : control.themeSource.colorBorderDisabled
-            iconSize: parseInt(control.themeSource.fontSize) - 4
+                           hovered ? control.tokens.colorBorderHover :
+                                     control.tokens.colorBorder : control.tokens.colorBorderDisabled
+            iconSize: parseInt(control.tokens.fontSize) - 4
             iconSource: control.upIcon
             hoverCursorShape: control.value >= control.max ? Qt.ForbiddenCursor : Qt.PointingHandCursor
             background: null
@@ -166,9 +166,9 @@ T.SpinBox {
             sizeRatio: control.sizeRatio
             autoRepeat: true
             colorIcon: control.enabled ?
-                           hovered ? control.themeSource.colorBorderHover :
-                                     control.themeSource.colorBorder : control.themeSource.colorBorderDisabled
-            iconSize: parseInt(control.themeSource.fontSize) - 4
+                           hovered ? control.tokens.colorBorderHover :
+                                     control.tokens.colorBorder : control.tokens.colorBorderDisabled
+            iconSize: parseInt(control.tokens.fontSize) - 4
             iconSource: control.downIcon
             hoverCursorShape: control.value <= control.min ? Qt.ForbiddenCursor : Qt.PointingHandCursor
             background: null
@@ -270,8 +270,8 @@ T.SpinBox {
         top: Math.max(control.from, control.to)
     }
     font {
-        family: themeSource.fontFamily
-        pixelSize: parseInt(themeSource.fontSize) * sizeRatio
+        family: tokens.fontFamily
+        pixelSize: parseInt(tokens.fontSize) * sizeRatio
     }
     contentItem: HusInput {
         id: __input
@@ -283,7 +283,7 @@ T.SpinBox {
         readOnly: !control.editable
         animationEnabled: control.animationEnabled
         sizeRatio: control.sizeRatio
-        themeSource: control.themeSource
+        tokens: control.tokens
         text: control.displayText
         validator: control.validator
         inputMethodHints: control.inputMethodHints
@@ -301,11 +301,11 @@ T.SpinBox {
                               ((control.rightIconPadding > 0 ? 5 : 10) * control.sizeRatio + __handlerLoader.implicitWidth) : 0
             colorIcon: {
                 if (control.enabled) {
-                    return __tapHandler.pressed ? control.themeSource.colorClearIconActive :
-                                                  __hoverHandler.hovered ? control.themeSource.colorClearIconHover :
-                                                                           control.themeSource.colorClearIcon;
+                    return __tapHandler.pressed ? control.tokens.colorClearIconActive :
+                                                  __hoverHandler.hovered ? control.tokens.colorClearIconHover :
+                                                                           control.tokens.colorClearIcon;
                 } else {
-                    return control.themeSource.colorClearIconDisabled;
+                    return control.tokens.colorClearIconDisabled;
                 }
             }
 

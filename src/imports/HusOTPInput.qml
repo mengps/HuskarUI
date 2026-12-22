@@ -45,15 +45,15 @@ T.Control {
     property bool itemPassword: false
     property string itemPasswordCharacter: ''
     property var formatter: (text) => text
-    property color colorItemText: enabled ? themeSource.colorText : themeSource.colorTextDisabled
-    property color colorItemBorder: enabled ? themeSource.colorBorder : themeSource.colorBorderDisabled
-    property color colorItemBorderActive: enabled ? themeSource.colorBorderHover : themeSource.colorBorderDisabled
-    property color colorItemBg: enabled ? themeSource.colorBg : themeSource.colorBgDisabled
-    property color colorShadow: enabled ? themeSource.colorShadow : 'transparent'
-    property HusRadius radiusBg: HusRadius { all: themeSource.radiusBg }
+    property color colorItemText: enabled ? tokens.colorText : tokens.colorTextDisabled
+    property color colorItemBorder: enabled ? tokens.colorBorder : tokens.colorBorderDisabled
+    property color colorItemBorderActive: enabled ? tokens.colorBorderHover : tokens.colorBorderDisabled
+    property color colorItemBg: enabled ? tokens.colorBg : tokens.colorBgDisabled
+    property color colorShadow: enabled ? tokens.colorShadow : 'transparent'
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
     property string sizeHint: 'normal'
     property real sizeRatio: HusTheme.sizeHint[sizeHint]
-    property var themeSource: HusTheme.HusInput
+    property HusInputTokens tokens: HusInputTokens { defaults: HusTheme.HusInput }
 
     property Component dividerDelegate: Item { }
 
@@ -100,8 +100,8 @@ T.Control {
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset,
                              implicitContentHeight + topPadding + bottomPadding)
     font {
-        family: themeSource.fontFamily
-        pixelSize: parseInt(themeSource.fontSize) * sizeRatio
+        family: tokens.fontFamily
+        pixelSize: parseInt(tokens.fontSize) * sizeRatio
     }
     spacing: 8 * sizeRatio
     contentItem: Row {
@@ -130,7 +130,7 @@ T.Control {
             enabled: control.enabled
             animationEnabled: control.animationEnabled
             sizeRatio: control.sizeRatio
-            themeSource: control.themeSource
+            tokens: control.tokens
             showShadow: control.showShadow
             font: control.font
             colorText: control.colorItemText

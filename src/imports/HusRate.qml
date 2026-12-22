@@ -46,13 +46,13 @@ T.Control {
     property var fillIcon: HusIcon.StarFilled || ''
     property var emptyIcon: HusIcon.StarFilled || ''
     property var halfIcon: HusIcon.StarFilled || ''
-    property color colorFill: themeSource.colorFill
-    property color colorEmpty: themeSource.colorEmpty
-    property color colorHalf: themeSource.colorHalf
-    property color colorToolTipShadow: themeSource.colorToolTipShadow
-    property color colorToolTipText: themeSource.colorToolTipText
-    property color colorToolTipBg: HusTheme.isDark ? themeSource.colorToolTipBgDark : themeSource.colorToolTipBg
-    property var themeSource: HusTheme.HusRate
+    property color colorFill: tokens.colorFill
+    property color colorEmpty: tokens.colorEmpty
+    property color colorHalf: tokens.colorHalf
+    property color colorToolTipShadow: tokens.colorToolTipShadow
+    property color colorToolTipText: tokens.colorToolTipText
+    property color colorToolTipBg: HusTheme.isDark ? tokens.colorToolTipBgDark : tokens.colorToolTipBg
+    property HusRateTokens tokens: HusRateTokens { defaults: HusTheme.HusRate }
 
     property Component fillDelegate: HusIconText {
         colorIcon: control.colorFill
@@ -131,7 +131,7 @@ T.Control {
                 anchors.bottomMargin: -1
                 anchors.horizontalCenter: parent.horizontalCenter
                 color: control.colorToolTipBg
-                radius: control.themeSource.radiusToolTipBg
+                radius: control.tokens.radiusToolTipBg
 
                 HusText {
                     id: __toolTipText
@@ -179,8 +179,8 @@ T.Control {
                              implicitContentHeight + topPadding + bottomPadding)
     spacing: 4
     font {
-        family: control.themeSource.fontFamily
-        pixelSize: parseInt(control.themeSource.fontSize)
+        family: control.tokens.fontFamily
+        pixelSize: parseInt(control.tokens.fontSize)
     }
     contentItem: MouseArea {
         implicitWidth: __row.implicitWidth

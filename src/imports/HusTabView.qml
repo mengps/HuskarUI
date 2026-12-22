@@ -71,7 +71,7 @@ T.Control {
     property bool tabCentered: false
     property bool tabCardMovable: true
     property int defaultTabWidth: 80
-    property int defaultTabHeight: parseInt(themeSource.fontSize) + 16
+    property int defaultTabHeight: parseInt(tokens.fontSize) + 16
     property alias defaultTabSpacing: control.spacing
     property int defaultTabIconSpacing: 2
     property int defaultTabLeftPadding: 8
@@ -86,21 +86,21 @@ T.Control {
         (index, data) => {
             remove(index);
         }
-    property color colorTabCardBg: themeSource.colorTabCardBg
-    property color colorTabCardBgActive: themeSource.colorTabCardBgActive
-    property color colorTabCardBorder: themeSource.colorTabCardBorder
-    property color colorTabCardBorderActive: themeSource.colorTabCardBorderActive
-    property HusRadius radiusTabBg: HusRadius { all: themeSource.radiusTabBg }
-    property var themeSource: HusTheme.HusTabView
+    property color colorTabCardBg: tokens.colorTabCardBg
+    property color colorTabCardBgActive: tokens.colorTabCardBgActive
+    property color colorTabCardBorder: tokens.colorTabCardBorder
+    property color colorTabCardBorderActive: tokens.colorTabCardBorderActive
+    property HusRadius radiusTabBg: HusRadius { all: tokens.radiusTabBg }
+    property HusTabViewTokens tokens: HusTabViewTokens { defaults: HusTheme.HusTabView }
 
     property Component addButtonDelegate: HusCaptionButton {
         id: __addButton
         animationEnabled: control.animationEnabled
-        iconSize: parseInt(control.themeSource.fontSize)
+        iconSize: parseInt(control.tokens.fontSize)
         iconSource: HusIcon.PlusOutlined
-        colorIcon: control.themeSource.colorTabCloseHover
+        colorIcon: control.tokens.colorTabCloseHover
         hoverCursorShape: Qt.PointingHandCursor
-        radiusBg.all: control.themeSource.radiusButton
+        radiusBg.all: control.tokens.radiusButton
         onClicked: addTabCallback();
     }
     property Component tabDelegate: tabType == HusTabView.Type_Default ? __defaultTabDelegate : __cardTabDelegate
@@ -167,7 +167,7 @@ T.Control {
             ]
             active: control.tabType === HusTabView.Type_Default
             sourceComponent: Rectangle {
-                color: HusTheme.isDark ? control.themeSource.colorHightlightDark : control.themeSource.colorHightlight
+                color: HusTheme.isDark ? control.tokens.colorHightlightDark : control.tokens.colorHightlight
             }
         }
     }
@@ -255,8 +255,8 @@ T.Control {
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset,
                              implicitContentHeight + topPadding + bottomPadding)
     font {
-        family: control.themeSource.fontFamily
-        pixelSize: parseInt(control.themeSource.fontSize)
+        family: control.tokens.fontFamily
+        pixelSize: parseInt(control.tokens.fontSize)
     }
     spacing: 2
     contentItem: Item {
@@ -519,16 +519,16 @@ T.Control {
             borderBg.color: 'transparent'
             colorText: {
                 if (isCurrent) {
-                    return HusTheme.isDark ? control.themeSource.colorHightlightDark : control.themeSource.colorHightlight;
+                    return HusTheme.isDark ? control.tokens.colorHightlightDark : control.tokens.colorHightlight;
                 } else {
-                    return down ? control.themeSource.colorTabActive :
-                                  hovered ? control.themeSource.colorTabHover :
-                                            control.themeSource.colorTab;
+                    return down ? control.tokens.colorTabActive :
+                                  hovered ? control.tokens.colorTabHover :
+                                            control.tokens.colorTab;
                 }
             }
             font {
-                family: control.themeSource.fontFamily
-                pixelSize: parseInt(control.themeSource.fontSize)
+                family: control.tokens.fontFamily
+                pixelSize: parseInt(control.tokens.fontSize)
             }
             contentItem: Item {
                 implicitWidth: control.tabSize == HusTabView.Size_Auto ? (__text.width + calcIconWidth) : __tabItem.tabFixedWidth
@@ -583,7 +583,7 @@ T.Control {
             property bool isCurrent: __tabView.currentIndex === index
             property string tabKey: model.key || ''
             property var tabIcon: model.iconSource || 0
-            property int tabIconSize: model.iconSize || parseInt(control.themeSource.fontSize)
+            property int tabIconSize: model.iconSize || parseInt(control.tokens.fontSize)
             property int tabIconSpacing: model.iconSpacing || control.defaultTabIconSpacing
             property string tabTitle: model.title || ''
             property int tabFixedWidth: model.tabWidth || control.defaultTabWidth
@@ -607,7 +607,7 @@ T.Control {
             property bool isCurrent: __tabView.currentIndex === index
             property string tabKey: model.key || ''
             property var tabIcon: model.iconSource || 0
-            property int tabIconSize: model.iconSize || parseInt(control.themeSource.fontSize)
+            property int tabIconSize: model.iconSize || parseInt(control.tokens.fontSize)
             property int tabIconSpacing: model.iconSpacing || control.defaultTabIconSpacing
             property string tabTitle: model.title || ''
             property int tabFixedWidth: model.tabWidth || control.defaultTabWidth
@@ -649,11 +649,11 @@ T.Control {
                 property real calcHeight: Math.max(__icon.implicitHeight, __text.implicitHeight, __close.height)
                 property color colorText: {
                     if (isCurrent) {
-                        return HusTheme.isDark ? control.themeSource.colorHightlightDark : control.themeSource.colorHightlight;
+                        return HusTheme.isDark ? control.tokens.colorHightlightDark : control.tokens.colorHightlight;
                     } else {
-                        return down ? control.themeSource.colorTabActive :
-                                      hovered ? control.themeSource.colorTabHover :
-                                                control.themeSource.colorTab;
+                        return down ? control.tokens.colorTabActive :
+                                      hovered ? control.tokens.colorTabHover :
+                                                control.tokens.colorTab;
                     }
                 }
 
@@ -737,8 +737,8 @@ T.Control {
                     anchors.verticalCenter: parent.verticalCenter
                     text: tabTitle
                     font {
-                        family: control.themeSource.fontFamily
-                        pixelSize: parseInt(control.themeSource.fontSize)
+                        family: control.tokens.fontFamily
+                        pixelSize: parseInt(control.tokens.fontSize)
                     }
                     horizontalAlignment: {
                         switch (control.tabAlign) {
@@ -769,7 +769,7 @@ T.Control {
                     hoverCursorShape: Qt.PointingHandCursor
                     iconSize: tabIconSize
                     iconSource: HusIcon.CloseOutlined
-                    colorIcon: hovered ? control.themeSource.colorTabCloseHover : control.themeSource.colorTabClose
+                    colorIcon: hovered ? control.tokens.colorTabCloseHover : control.tokens.colorTabClose
                     onClicked: {
                         control.closeTabCallback(__tabContainer.index, __tabContainer.model);
                     }

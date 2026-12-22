@@ -54,25 +54,25 @@ T.Button {
             switch(control.type)
             {
             case HusButton.Type_Default:
-                return control.active ? themeSource.colorTextActive :
-                                        control.hovered ? themeSource.colorTextHover :
-                                                          themeSource.colorTextDefault;
+                return control.active ? tokens.colorTextActive :
+                                        control.hovered ? tokens.colorTextHover :
+                                                          tokens.colorTextDefault;
             case HusButton.Type_Outlined:
             case HusButton.Type_Dashed:
-                return control.active ? themeSource.colorTextActive :
-                                        control.hovered ? themeSource.colorTextHover :
-                                                          themeSource.colorText;
+                return control.active ? tokens.colorTextActive :
+                                        control.hovered ? tokens.colorTextHover :
+                                                          tokens.colorText;
             case HusButton.Type_Primary: return 'white';
             case HusButton.Type_Filled:
             case HusButton.Type_Text:
             case HusButton.Type_Link:
-                return control.active ? themeSource.colorTextActive :
-                                        control.hovered ? themeSource.colorTextHover :
-                                                          themeSource.colorText;
-            default: return themeSource.colorText;
+                return control.active ? tokens.colorTextActive :
+                                        control.hovered ? tokens.colorTextHover :
+                                                          tokens.colorText;
+            default: return tokens.colorText;
             }
         } else {
-            return themeSource.colorTextDisabled;
+            return tokens.colorTextDisabled;
         }
     }
     property color colorBg: {
@@ -83,40 +83,40 @@ T.Button {
             case HusButton.Type_Default:
             case HusButton.Type_Outlined:
             case HusButton.Type_Dashed:
-                return control.active ? themeSource.colorBgActive :
-                                        control.hovered ? themeSource.colorBgHover :
-                                                          themeSource.colorBg;
+                return control.active ? tokens.colorBgActive :
+                                        control.hovered ? tokens.colorBgHover :
+                                                          tokens.colorBg;
             case HusButton.Type_Primary:
-                return control.active ? control.themeSource.colorPrimaryBgActive:
-                                        control.hovered ? themeSource.colorPrimaryBgHover :
-                                                          themeSource.colorPrimaryBg;
+                return control.active ? control.tokens.colorPrimaryBgActive:
+                                        control.hovered ? tokens.colorPrimaryBgHover :
+                                                          tokens.colorPrimaryBg;
             case HusButton.Type_Filled:
                 if (HusTheme.isDark) {
-                    return control.active ? themeSource.colorFillBgDarkActive:
-                                            control.hovered ? themeSource.colorFillBgDarkHover :
-                                                              themeSource.colorFillBgDark;
+                    return control.active ? tokens.colorFillBgDarkActive:
+                                            control.hovered ? tokens.colorFillBgDarkHover :
+                                                              tokens.colorFillBgDark;
                 } else {
-                    return control.active ? themeSource.colorFillBgActive:
-                                            control.hovered ? themeSource.colorFillBgHover :
-                                                              themeSource.colorFillBg;
+                    return control.active ? tokens.colorFillBgActive:
+                                            control.hovered ? tokens.colorFillBgHover :
+                                                              tokens.colorFillBg;
                 }
             case HusButton.Type_Text:
                 if (HusTheme.isDark) {
-                    return control.active ? themeSource.colorFillBgDarkActive:
-                                            control.hovered ? themeSource.colorFillBgDarkHover :
-                                                              themeSource.colorTextBg;
+                    return control.active ? tokens.colorFillBgDarkActive:
+                                            control.hovered ? tokens.colorFillBgDarkHover :
+                                                              tokens.colorTextBg;
                 } else {
-                    return control.active ? themeSource.colorTextBgActive:
-                                            control.hovered ? themeSource.colorTextBgHover :
-                                                              themeSource.colorTextBg;
+                    return control.active ? tokens.colorTextBgActive:
+                                            control.hovered ? tokens.colorTextBgHover :
+                                                              tokens.colorTextBg;
                 }
-            default: return themeSource.colorBg;
+            default: return tokens.colorBg;
             }
         } else {
-            return themeSource.colorBgDisabled;
+            return tokens.colorBgDisabled;
         }
     }
-    property HusRadius radiusBg: HusRadius { all: control.themeSource.radiusBg }
+    property HusRadius radiusBg: HusRadius { all: control.tokens.radiusBg }
     property HusBorder borderBg: HusBorder {
         color: {
             if (type == HusButton.Type_Link) return 'transparent';
@@ -124,23 +124,25 @@ T.Button {
                 switch(control.type)
                 {
                 case HusButton.Type_Default:
-                    return (control.active || control.visualFocus) ? themeSource.colorBorderActive :
-                                                                     control.hovered ? themeSource.colorBorderHover :
-                                                                                       themeSource.colorDefaultBorder;
+                    return (control.active || control.visualFocus) ? tokens.colorBorderActive :
+                                                                     control.hovered ? tokens.colorBorderHover :
+                                                                                       tokens.colorDefaultBorder;
                 default:
-                    return (control.active || control.visualFocus) ? themeSource.colorBorderActive :
-                                                                     control.hovered ? themeSource.colorBorderHover :
-                                                                                       themeSource.colorBorder;
+                    return (control.active || control.visualFocus) ? tokens.colorBorderActive :
+                                                                     control.hovered ? tokens.colorBorderHover :
+                                                                                       tokens.colorBorder;
                 }
             } else {
-                return themeSource.colorBorderDisabled;
+                return tokens.colorBorderDisabled;
             }
         }
     }
     property string sizeHint: 'normal'
     property real sizeRatio: HusTheme.sizeHint[sizeHint]
     property string contentDescription: text
-    property var themeSource: HusTheme.HusButton
+    property HusButtonTokens tokens: HusButtonTokens {
+        defaults: HusTheme.HusButton
+    }
 
     objectName: '__HusButton__'
     implicitWidth: implicitContentWidth + leftPadding + rightPadding
@@ -149,13 +151,13 @@ T.Button {
     topPadding: 6 * control.sizeRatio
     bottomPadding: 6 * control.sizeRatio
     font {
-        family: control.themeSource.fontFamily
-        pixelSize: parseInt(control.themeSource.fontSize) * control.sizeRatio
+        family: control.tokens.fontFamily
+        pixelSize: parseInt(control.tokens.fontSize) * control.sizeRatio
     }
     contentItem: Text {
         text: control.text
         font: control.font
-        lineHeight: control.themeSource.fontLineHeight
+        lineHeight: control.tokens.fontLineHeight
         color: control.colorText
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
@@ -177,7 +179,7 @@ T.Button {
             visible: control.effectEnabled && control.type != HusButton.Type_Link
             color: 'transparent'
             border.width: 0
-            border.color: control.enabled ? control.themeSource.colorBorderHover : 'transparent'
+            border.color: control.enabled ? control.tokens.colorBorderHover : 'transparent'
             opacity: 0.2
 
             ParallelAnimation {

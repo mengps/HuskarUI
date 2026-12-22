@@ -42,32 +42,32 @@ T.Control {
     property string bodyTitle: ''
     property string bodyDescription: ''
     property font titleFont: Qt.font({
-                                         family: themeSource.fontFamily,
-                                         pixelSize: parseInt(themeSource.fontSizeTitle),
+                                         family: tokens.fontFamily,
+                                         pixelSize: parseInt(tokens.fontSizeTitle),
                                          weight: Font.DemiBold,
                                      })
     property font bodyTitleFont: Qt.font({
-                                             family: themeSource.fontFamily,
-                                             pixelSize: parseInt(themeSource.fontSizeBodyTitle),
+                                             family: tokens.fontFamily,
+                                             pixelSize: parseInt(tokens.fontSizeBodyTitle),
                                              weight: Font.DemiBold,
                                          })
     property font bodyDescriptionFont: Qt.font({
-                                                   family: themeSource.fontFamily,
-                                                   pixelSize: parseInt(themeSource.fontSizeBodyDescription),
+                                                   family: tokens.fontFamily,
+                                                   pixelSize: parseInt(tokens.fontSizeBodyDescription),
                                                })
-    property color colorTitle: themeSource.colorTitle
-    property color colorBg: themeSource.colorBg
-    property color colorShadow: themeSource.colorShadow
-    property color colorBodyAvatar: themeSource.colorBodyAvatar
+    property color colorTitle: tokens.colorTitle
+    property color colorBg: tokens.colorBg
+    property color colorShadow: tokens.colorShadow
+    property color colorBodyAvatar: tokens.colorBodyAvatar
     property color colorBodyAvatarBg: 'transparent'
-    property color colorBodyTitle: themeSource.colorBodyTitle
-    property color colorBodyDescription: themeSource.colorBodyDescription
-    property HusRadius radiusBg: HusRadius { all: themeSource.radiusBg }
+    property color colorBodyTitle: tokens.colorBodyTitle
+    property color colorBodyDescription: tokens.colorBodyDescription
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
     property HusBorder borderBg: HusBorder {
         width: 1
-        color: themeSource.colorBorder
+        color: tokens.colorBorder
     }
-    property var themeSource: HusTheme.HusCard
+    property HusCardTokens tokens: HusCardTokens { defaults: HusTheme.HusCard }
 
     property Component titleDelegate: Item {
         implicitHeight: 60

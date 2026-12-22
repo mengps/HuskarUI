@@ -70,7 +70,7 @@ colorPrimary | color | - | 步骤条主色
 colorError | color | - | 步骤条错误色
 colorText | color | - | 步骤条正文色
 colorLine | color | - | 步骤条连线色
-themeSource | var | HusTheme.HusSteps | 步骤条的主题令牌
+tokens | HusStepsTokens | HusStepsTokens | 步骤条的主题令牌
 \n<br/>
 \n### {items}支持的属性：\n
 属性名 | 类型 | 可选/必选 | 描述

@@ -50,18 +50,18 @@ HusPopup {
     property string description: ''
     property string confirmText: ''
     property string cancelText: ''
-    property color colorOverlay: control.themeSource.colorOverlay
-    property color colorIcon: control.themeSource.colorIcon
-    property color colorTitle: control.themeSource.colorTitle
-    property color colorDescription: control.themeSource.colorDescription
+    property color colorOverlay: control.tokens.colorOverlay
+    property color colorIcon: control.tokens.colorIcon
+    property color colorTitle: control.tokens.colorTitle
+    property color colorDescription: control.tokens.colorDescription
     property font titleFont: Qt.font({
-                                         family: control.themeSource.fontFamily,
+                                         family: control.tokens.fontFamily,
                                          bold: true,
-                                         pixelSize: parseInt(control.themeSource.fontSizeTitle)
+                                         pixelSize: parseInt(control.tokens.fontSizeTitle)
                                      })
     property font descriptionFont: Qt.font({
-                                               family: control.themeSource.fontFamily,
-                                               pixelSize: parseInt(control.themeSource.fontSizeDescription)
+                                               family: control.tokens.fontFamily,
+                                               pixelSize: parseInt(control.tokens.fontSizeDescription)
                                            })
     property Component iconDelegate: HusIconText {
         color: control.colorIcon
@@ -88,7 +88,7 @@ HusPopup {
         rightPadding: 8
         hoverCursorShape: Qt.PointingHandCursor
         iconSource: HusIcon.CloseOutlined
-        radiusBg.all: control.themeSource.radiusCloseBg
+        radiusBg.all: control.tokens.radiusCloseBg
         onClicked: control.close();
     }
     property Component titleDelegate: HusText {
@@ -104,7 +104,7 @@ HusPopup {
         font: control.descriptionFont
         color: control.colorDescription
         text: control.description
-        lineHeight: control.themeSource.fontLineHeightDescription
+        lineHeight: control.tokens.fontLineHeightDescription
         horizontalAlignment: Text.AlignLeft
         wrapMode: Text.WrapAnywhere
     }
@@ -221,7 +221,9 @@ HusPopup {
     }
 
     objectName: '__HusModal__'
-    themeSource: HusTheme.HusModal
+    property HusModalTokens tokens: HusModalTokens {
+        defaults: HusTheme.HusModal
+    }
     parent: T.Overlay.overlay
     x: {
         switch (control.position) {

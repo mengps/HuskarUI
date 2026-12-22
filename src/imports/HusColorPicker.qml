@@ -56,19 +56,19 @@ T.AbstractButton {
     property alias titleFont: __colorPickerPanel.titleFont
     property alias inputFont: __colorPickerPanel.inputFont
     property alias colorBg: __colorPickerPanel.colorBg
-    property color colorText: enabled ? themeSource.colorText : themeSource.colorTextDisabled
+    property color colorText: enabled ? tokens.colorText : tokens.colorTextDisabled
     property alias colorInput: __colorPickerPanel.colorInput
     property alias colorTitle: __colorPickerPanel.colorTitle
     property alias colorPresetIcon: __colorPickerPanel.colorPresetIcon
     property alias colorPresetText: __colorPickerPanel.colorPresetText
     property alias borderBg: __colorPickerPanel.borderBg
-    property HusRadius radiusBg: HusRadius { all: themeSource.radiusBg }
-    property HusRadius radiusTriggerBg: HusRadius { all: themeSource.radiusTriggerBg }
-    property HusRadius radiusPopupBg: HusRadius { all: themeSource.radiusPopupBg }
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
+    property HusRadius radiusTriggerBg: HusRadius { all: tokens.radiusTriggerBg }
+    property HusRadius radiusPopupBg: HusRadius { all: tokens.radiusPopupBg }
 
     property string sizeHint: 'normal'
     property real sizeRatio: HusTheme.sizeHint[sizeHint]
-    property var themeSource: HusTheme.HusColorPicker
+    property HusColorPickerTokens tokens: HusColorPickerTokens { defaults: HusTheme.HusColorPicker }
 
     property alias popup: __popup
     property alias panel: __colorPickerPanel
@@ -102,8 +102,8 @@ T.AbstractButton {
                              implicitContentHeight + topPadding + bottomPadding)
     padding: 4
     font {
-        family: control.themeSource.fontFamily
-        pixelSize: parseInt(control.themeSource.fontSize)
+        family: control.tokens.fontFamily
+        pixelSize: parseInt(control.tokens.fontSize)
     }
     contentItem: RowLayout {
         spacing: 4
@@ -128,7 +128,7 @@ T.AbstractButton {
                 bottomLeftRadius: control.radiusTriggerBg.bottomLeft
                 bottomRightRadius: control.radiusTriggerBg.bottomRight
                 color: control.value
-                border.color: control.themeSource.colorBorder
+                border.color: control.tokens.colorBorder
             }
         }
 
@@ -209,7 +209,7 @@ T.AbstractButton {
             HusColorPickerPanel {
                 id: __colorPickerPanel
                 animationEnabled: control.animationEnabled
-                themeSource: control.themeSource
+                tokens: control.tokens
                 active: control.active
                 locale: control.locale
                 background: Item { }

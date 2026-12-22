@@ -70,22 +70,22 @@ T.Control {
         }
     property color colorBar: {
         switch (control.status) {
-        case HusProgress.Status_Success: return themeSource.colorBarSuccess;
-        case HusProgress.Status_Exception: return themeSource.colorBarException;
-        case HusProgress.Status_Normal: return themeSource.colorBarNormal;
-        case HusProgress.Status_Active : return themeSource.colorBarNormal;
-        default: return themeSource.colorBarNormal;
+        case HusProgress.Status_Success: return tokens.colorBarSuccess;
+        case HusProgress.Status_Exception: return tokens.colorBarException;
+        case HusProgress.Status_Normal: return tokens.colorBarNormal;
+        case HusProgress.Status_Active : return tokens.colorBarNormal;
+        default: return tokens.colorBarNormal;
         }
     }
-    property color colorTrack: themeSource.colorTrack
+    property color colorTrack: tokens.colorTrack
     property color colorInfo: {
         switch (control.status) {
-        case HusProgress.Status_Success: return themeSource.colorInfoSuccess;
-        case HusProgress.Status_Exception: return themeSource.colorInfoException;
-        default: return themeSource.colorInfoNormal;
+        case HusProgress.Status_Success: return tokens.colorInfoSuccess;
+        case HusProgress.Status_Exception: return tokens.colorInfoException;
+        default: return tokens.colorInfoNormal;
         }
     }
-    property var themeSource: HusTheme.HusProgress
+    property HusProgressTokens tokens: HusProgressTokens { defaults: HusTheme.HusProgress }
 
     property Component infoDelegate: HusIconText {
         color: control.colorInfo
@@ -122,8 +122,8 @@ T.Control {
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset,
                              implicitContentHeight + topPadding + bottomPadding)
     font {
-        family: control.themeSource.fontFamily
-        pixelSize: parseInt(control.themeSource.fontSize)
+        family: control.tokens.fontFamily
+        pixelSize: parseInt(control.tokens.fontSize)
     }
     contentItem: Item {
         implicitHeight: 16

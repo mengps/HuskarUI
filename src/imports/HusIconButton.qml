@@ -35,7 +35,7 @@ import HuskarUI.Basic
 
     property bool loading: false
     property var iconSource: 0 ?? ''
-    property int iconSize: parseInt(themeSource.fontSize) * sizeRatio
+    property int iconSize: parseInt(tokens.fontSize) * sizeRatio
     property int iconSpacing: 5 * sizeRatio
     property int iconPosition: HusIconButton.Position_Start
     property int orientation: Qt.Horizontal
@@ -98,7 +98,7 @@ import HuskarUI.Basic
                     anchors.verticalCenter: parent.verticalCenter
                     text: control.text
                     font: control.font
-                    lineHeight: control.themeSource.fontLineHeight
+                    lineHeight: control.tokens.fontLineHeight
                     color: control.colorText
                     elide: Text.ElideRight
                     visible: text !== ''
@@ -136,7 +136,7 @@ import HuskarUI.Basic
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: control.text
                     font: control.font
-                    lineHeight: control.themeSource.fontLineHeight
+                    lineHeight: control.tokens.fontLineHeight
                     color: control.colorText
                     elide: Text.ElideRight
                     visible: text !== ''

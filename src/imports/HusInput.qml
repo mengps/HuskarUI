@@ -50,41 +50,41 @@ T.TextField {
     property int type: HusInput.Type_Outlined
     property bool showShadow: false
     property var iconSource: 0 ?? ''
-    property int iconSize: parseInt(themeSource.fontSizeIcon) * sizeRatio
+    property int iconSize: parseInt(tokens.fontSizeIcon) * sizeRatio
     property int iconPosition: HusInput.Position_Left
     property var clearEnabled: false ?? ''
     property var clearIconSource: HusIcon.CloseCircleFilled ?? ''
-    property int clearIconSize: parseInt(themeSource.fontSizeClearIcon) * sizeRatio
+    property int clearIconSize: parseInt(tokens.fontSizeClearIcon) * sizeRatio
     property int clearIconPosition: HusInput.Position_Right
     readonly property int leftIconPadding: iconPosition === HusInput.Position_Left ? __private.iconSize : 0
     readonly property int rightIconPadding: iconPosition === HusInput.Position_Right ? __private.iconSize : 0
     readonly property int leftClearIconPadding: clearIconPosition === HusInput.Position_Left ? __private.clearIconSize : 0
     readonly property int rightClearIconPadding: clearIconPosition === HusInput.Position_Right ? __private.clearIconSize : 0
-    property color colorIcon: enabled ? themeSource.colorIcon : themeSource.colorIconDisabled
+    property color colorIcon: enabled ? tokens.colorIcon : tokens.colorIconDisabled
     property alias colorText: control.color
     property color colorBg: {
         if (enabled) {
             if (type === HusInput.Type_Borderless || type === HusInput.Type_Underlined) {
                 return 'transparent';
             } else if (type === HusInput.Type_Filled) {
-                return themeSource.colorBgFilled;
+                return tokens.colorBgFilled;
             } else {
-                return themeSource.colorBg;
+                return tokens.colorBg;
             }
         } else {
-            return themeSource.colorBgDisabled;
+            return tokens.colorBgDisabled;
         }
     }
-    property color colorShadow: enabled ? themeSource.colorShadow : 'transparent'
-    property HusRadius radiusBg: HusRadius { all: themeSource.radiusBg }
+    property color colorShadow: enabled ? tokens.colorShadow : 'transparent'
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
     property HusBorder borderBg: HusBorder {
-        color: enabled ? active ? themeSource.colorBorderHover :
-                                  themeSource.colorBorder : themeSource.colorBorderDisabled
+        color: enabled ? active ? tokens.colorBorderHover :
+                                  tokens.colorBorder : tokens.colorBorderDisabled
     }
     property string sizeHint: 'normal'
     property real sizeRatio: HusTheme.sizeHint[sizeHint]
     property string contentDescription: ''
-    property var themeSource: HusTheme.HusInput
+    property HusInputTokens tokens: HusInputTokens { defaults: HusTheme.HusInput }
 
     property Component iconDelegate: HusIconText {
         leftPadding: control.iconPosition === HusInput.Position_Left ? 10 * sizeRatio: 0
@@ -100,11 +100,11 @@ T.TextField {
         iconSize: control.clearIconSize
         colorIcon: {
             if (control.enabled) {
-                return __tapHandler.pressed ? control.themeSource.colorClearIconActive :
-                                              __hoverHandler.hovered ? control.themeSource.colorClearIconHover :
-                                                                       control.themeSource.colorClearIcon;
+                return __tapHandler.pressed ? control.tokens.colorClearIconActive :
+                                              __hoverHandler.hovered ? control.tokens.colorClearIconHover :
+                                                                       control.tokens.colorClearIcon;
             } else {
-                return control.themeSource.colorClearIconDisabled;
+                return control.tokens.colorClearIconDisabled;
             }
         }
 
@@ -182,13 +182,13 @@ T.TextField {
     padding: 6 * sizeRatio
     leftPadding: (__private.leftHasIcons ? 5 : 10) * sizeRatio + leftIconPadding + leftClearIconPadding
     rightPadding: (__private.rightHasIcons ? 5 : 10) * sizeRatio + rightIconPadding + rightClearIconPadding
-    color: enabled ? themeSource.colorText : themeSource.colorTextDisabled
-    placeholderTextColor: enabled ? themeSource.colorPlaceholderText : themeSource.colorPlaceholderTextDisabled
-    selectedTextColor: themeSource.colorTextSelected
-    selectionColor: themeSource.colorSelection
+    color: enabled ? tokens.colorText : tokens.colorTextDisabled
+    placeholderTextColor: enabled ? tokens.colorPlaceholderText : tokens.colorPlaceholderTextDisabled
+    selectedTextColor: tokens.colorTextSelected
+    selectionColor: tokens.colorSelection
     font {
-        family: themeSource.fontFamily
-        pixelSize: parseInt(themeSource.fontSize) * sizeRatio
+        family: tokens.fontFamily
+        pixelSize: parseInt(tokens.fontSize) * sizeRatio
     }
     background: Item {
         Loader {

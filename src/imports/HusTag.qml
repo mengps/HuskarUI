@@ -47,14 +47,14 @@ T.Control {
     property var closeIconSource: 0 ?? ''
     property int closeIconSize: parseInt(HusTheme.HusButton.fontSize)
     property string presetColor: ''
-    property color colorText: presetColor == '' ? themeSource.colorDefaultText : __private.isCustom ? '#fff' : __private.colorArray[5]
-    property color colorBg: presetColor == '' ? themeSource.colorDefaultBg : __private.isCustom ? presetColor : __private.colorArray[0]
+    property color colorText: presetColor == '' ? tokens.colorDefaultText : __private.isCustom ? '#fff' : __private.colorArray[5]
+    property color colorBg: presetColor == '' ? tokens.colorDefaultBg : __private.isCustom ? presetColor : __private.colorArray[0]
     property color colorIcon: colorText
-    property HusRadius radiusBg: HusRadius { all: themeSource.radiusBg }
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
     property HusBorder borderBg: HusBorder {
-        color: presetColor === '' ? themeSource.colorDefaultBorder : __private.isCustom ? 'transparent' : __private.colorArray[2]
+        color: presetColor === '' ? tokens.colorDefaultBorder : __private.isCustom ? 'transparent' : __private.colorArray[2]
     }
-    property var themeSource: HusTheme.HusTag
+    property HusTagTokens tokens: HusTagTokens { defaults: HusTheme.HusTag }
 
     onTagStateChanged: {
         switch (tagState) {
@@ -103,8 +103,8 @@ T.Control {
     rightPadding: 8
     spacing: 5
     font {
-        family: control.themeSource.fontFamily
-        pixelSize: parseInt(control.themeSource.fontSize) - 2
+        family: control.tokens.fontFamily
+        pixelSize: parseInt(control.tokens.fontSize) - 2
     }
     contentItem: Row {
         height: Math.max(__icon.implicitHeight, __text.implicitHeight, __closeIcon.implicitHeight)
@@ -144,7 +144,7 @@ T.Control {
         HusIconText {
             id: __closeIcon
             anchors.verticalCenter: parent.verticalCenter
-            color: hovered ? control.themeSource.colorCloseIconHover : control.themeSource.colorCloseIcon
+            color: hovered ? control.tokens.colorCloseIconHover : control.tokens.colorCloseIcon
             iconSize: control.closeIconSize
             iconSource: control.closeIconSource
             verticalAlignment: Text.AlignVCenter

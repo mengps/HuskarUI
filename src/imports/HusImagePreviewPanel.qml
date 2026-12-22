@@ -44,10 +44,10 @@ T.Control {
     property alias currentIndex: __listView.currentIndex
     readonly property alias count: __listView.count
     property real minViewHeight: height
-    property color colorBg: enabled ? themeSource.colorBg : themeSource.colorBgDisabled
-    property HusRadius radiusBg: HusRadius { all: themeSource.radiusBg }
-    property HusBorder borderBg: HusBorder { color: themeSource.colorBorder }
-    property var themeSource: HusTheme.HusImagePreviewPanel
+    property color colorBg: enabled ? tokens.colorBg : tokens.colorBgDisabled
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
+    property HusBorder borderBg: HusBorder { color: tokens.colorBorder }
+    property HusImagePreviewPanelTokens tokens: HusImagePreviewPanelTokens { defaults: HusTheme.HusImagePreviewPanel }
 
     property Component sourceDelegate: Image {
         source: sourceUrl
@@ -67,11 +67,11 @@ T.Control {
         shape: HusButton.Shape_Circle
         type: HusButton.Type_Default
         hoverCursorShape: control.currentIndex <= 0 ? Qt.ForbiddenCursor : Qt.PointingHandCursor
-        colorIcon: control.currentIndex <= 0 ? control.themeSource.colorButtonText :
-                                               control.themeSource.colorButtonTextHover
+        colorIcon: control.currentIndex <= 0 ? control.tokens.colorButtonText :
+                                               control.tokens.colorButtonTextHover
         colorBg: control.currentIndex <= 0 ?
-                     'transparent' : hovered ? control.themeSource.colorButtonBgHover :
-                                               control.themeSource.colorButtonBg
+                     'transparent' : hovered ? control.tokens.colorButtonBgHover :
+                                               control.tokens.colorButtonBg
         borderBg.color: 'transparent'
         onClicked: control.decrementCurrentIndex();
     }
@@ -85,20 +85,20 @@ T.Control {
         shape: HusButton.Shape_Circle
         type: HusButton.Type_Default
         hoverCursorShape: control.currentIndex >= (control.count - 1) ? Qt.ForbiddenCursor : Qt.PointingHandCursor
-        colorIcon: control.currentIndex >= (control.count - 1) ? control.themeSource.colorButtonText :
-                                                                 control.themeSource.colorButtonTextHover
+        colorIcon: control.currentIndex >= (control.count - 1) ? control.tokens.colorButtonText :
+                                                                 control.tokens.colorButtonTextHover
         colorBg: control.currentIndex >= (control.count - 1) ?
-                     'transparent' : hovered ? control.themeSource.colorButtonBgHover :
-                                               control.themeSource.colorButtonBg
+                     'transparent' : hovered ? control.tokens.colorButtonBgHover :
+                                               control.tokens.colorButtonBg
         borderBg.color: 'transparent'
         onClicked: control.incrementCurrentIndex();
     }
     property Component indicatorDelegate: HusText {
-        color: control.themeSource.colorIndicatorText
+        color: control.tokens.colorIndicatorText
         text: `${control.currentIndex + 1} / ${control.count}`
         font {
-            family: control.themeSource.fontFamily
-            pixelSize: parseInt(control.themeSource.fontSize) + 1
+            family: control.tokens.fontFamily
+            pixelSize: parseInt(control.tokens.fontSize) + 1
         }
     }
     property Component operationDelegate: MouseArea {
@@ -110,7 +110,7 @@ T.Control {
             id: __operations
             anchors.fill: parent
             radius: height * 0.5
-            color: control.themeSource.colorOperationBg
+            color: control.tokens.colorOperationBg
 
             Row {
                 anchors.centerIn: parent
@@ -119,7 +119,7 @@ T.Control {
                     animationEnabled: control.animationEnabled
                     type: HusButton.Type_Link
                     iconSource: HusIcon.SwapOutlined
-                    colorIcon: hovered ? control.themeSource.colorButtonTextHover : control.themeSource.colorButtonText
+                    colorIcon: hovered ? control.tokens.colorButtonTextHover : control.tokens.colorButtonText
                     iconSize: 20
                     contentItem: HusIconText {
                         color: parent.colorIcon
@@ -140,7 +140,7 @@ T.Control {
                     animationEnabled: control.animationEnabled
                     type: HusButton.Type_Link
                     iconSource: HusIcon.SwapOutlined
-                    colorIcon: hovered ? control.themeSource.colorButtonTextHover : control.themeSource.colorButtonText
+                    colorIcon: hovered ? control.tokens.colorButtonTextHover : control.tokens.colorButtonText
                     iconSize: 20
                     onClicked: control.flipX();
 
@@ -155,7 +155,7 @@ T.Control {
                     animationEnabled: control.animationEnabled
                     type: HusButton.Type_Link
                     iconSource: HusIcon.RotateLeftOutlined
-                    colorIcon: hovered ? control.themeSource.colorButtonTextHover : control.themeSource.colorButtonText
+                    colorIcon: hovered ? control.tokens.colorButtonTextHover : control.tokens.colorButtonText
                     iconSize: 20
                     onClicked: control.rotate(-90);
 
@@ -170,7 +170,7 @@ T.Control {
                     animationEnabled: control.animationEnabled
                     type: HusButton.Type_Link
                     iconSource: HusIcon.RotateRightOutlined
-                    colorIcon: hovered ? control.themeSource.colorButtonTextHover : control.themeSource.colorButtonText
+                    colorIcon: hovered ? control.tokens.colorButtonTextHover : control.tokens.colorButtonText
                     iconSize: 20
                     onClicked: control.rotate(90);
 
@@ -187,8 +187,8 @@ T.Control {
                     iconSource: HusIcon.ZoomOutOutlined
                     hoverCursorShape: control.currentScale > control.scaleMin ? Qt.PointingHandCursor : Qt.ForbiddenCursor
                     colorIcon: control.currentScale > control.scaleMin ?
-                                   hovered ? control.themeSource.colorButtonTextHover :
-                                             control.themeSource.colorButtonText : control.themeSource.colorButtonTextDisabled
+                                   hovered ? control.tokens.colorButtonTextHover :
+                                             control.tokens.colorButtonText : control.tokens.colorButtonTextDisabled
                     iconSize: 20
                     onClicked: control.zoomOut();
 
@@ -205,8 +205,8 @@ T.Control {
                     iconSource: HusIcon.ZoomInOutlined
                     hoverCursorShape: control.currentScale < control.scaleMax ? Qt.PointingHandCursor : Qt.ForbiddenCursor
                     colorIcon: control.currentScale < control.scaleMax ?
-                                   hovered ? control.themeSource.colorButtonTextHover :
-                                             control.themeSource.colorButtonText : control.themeSource.colorButtonTextDisabled
+                                   hovered ? control.tokens.colorButtonTextHover :
+                                             control.tokens.colorButtonText : control.tokens.colorButtonTextDisabled
                     iconSize: 20
                     onClicked: control.zoomIn();
 

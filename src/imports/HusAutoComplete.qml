@@ -42,20 +42,20 @@ HusInput {
 
     property Component labelDelegate: HusText {
         text: textData
-        color: control.themeSource.colorItemText
+        color: control.tokens.colorItemText
         font {
-            family: control.themeSource.fontFamily
-            pixelSize: parseInt(control.themeSource.fontSize)
+            family: control.tokens.fontFamily
+            pixelSize: parseInt(control.tokens.fontSize)
             weight: highlighted ? Font.DemiBold : Font.Normal
         }
         elide: Text.ElideRight
         verticalAlignment: Text.AlignVCenter
     }
     property Component labelBgDelegate: Rectangle {
-        radius: control.themeSource.radiusLabelBg
-        color: highlighted ? control.themeSource.colorItemBgActive :
-                             (hovered || selected) ? control.themeSource.colorItemBgHover :
-                                                     control.themeSource.colorItemBg;
+        radius: control.tokens.radiusLabelBg
+        color: highlighted ? control.tokens.colorItemBgActive :
+                             (hovered || selected) ? control.tokens.colorItemBgHover :
+                                                     control.tokens.colorItemBg;
 
         Behavior on color { enabled: control.animationEnabled; ColorAnimation { duration: HusTheme.Primary.durationMid } }
     }
@@ -127,7 +127,9 @@ HusInput {
     }
 
     objectName: '__HusAutoComplete__'
-    themeSource: HusTheme.HusAutoComplete
+    property HusAutoCompleteTokens tokens: HusAutoCompleteTokens {
+        defaults: HusTheme.HusAutoComplete
+    }
     iconPosition: HusInput.Position_Right
     clearEnabled: 'active'
 

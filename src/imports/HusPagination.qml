@@ -43,7 +43,7 @@ T.Control {
     property string nextButtonToolTip: qsTr('下一页')
     property string sizeHint: 'normal'
     property real sizeRatio: HusTheme.sizeHint[sizeHint]
-    property var themeSource: HusTheme.HusPagination
+    property HusPaginationTokens tokens: HusPaginationTokens { defaults: HusTheme.HusPagination }
 
     property Component prevButtonDelegate: ActionButton {
         iconSource: HusIcon.LeftOutlined
@@ -143,8 +143,8 @@ T.Control {
                              implicitContentHeight + topPadding + bottomPadding)
     spacing: 8 * sizeRatio
     font {
-        family: themeSource.fontFamily
-        pixelSize: parseInt(themeSource.fontSize) * sizeRatio
+        family: tokens.fontFamily
+        pixelSize: parseInt(tokens.fontSize) * sizeRatio
     }
     contentItem: Row {
         id: __row
@@ -248,23 +248,23 @@ T.Control {
         }
         colorText: {
             if (enabled)
-                return checked ? control.themeSource.colorButtonTextActive : control.themeSource.colorButtonText;
+                return checked ? control.tokens.colorButtonTextActive : control.tokens.colorButtonText;
             else
-                return control.themeSource.colorButtonTextDisabled;
+                return control.tokens.colorButtonTextDisabled;
         }
         colorBg: {
             if (enabled) {
                 if (checked)
-                    return control.themeSource.colorButtonBg;
+                    return control.tokens.colorButtonBg;
                 else
-                    return down ? control.themeSource.colorButtonBgActive :
-                                  hovered ? control.themeSource.colorButtonBgHover :
-                                            control.themeSource.colorButtonBg;
+                    return down ? control.tokens.colorButtonBgActive :
+                                  hovered ? control.tokens.colorButtonBgHover :
+                                            control.tokens.colorButtonBg;
             } else {
-                return checked ? control.themeSource.colorButtonBgDisabled : 'transparent';
+                return checked ? control.tokens.colorButtonBgDisabled : 'transparent';
             }
         }
-        borderBg.color: checked ? control.themeSource.colorBorderActive : 'transparent'
+        borderBg.color: checked ? control.tokens.colorBorderActive : 'transparent'
         onClicked: {
             control.currentPageIndex = pageIndex;
         }
@@ -353,9 +353,9 @@ T.Control {
             sizeRatio: control.sizeRatio
             iconSize: control.font.pixelSize
             borderBg.color: 'transparent'
-            colorBg: enabled ? (down ? control.themeSource.colorActionBgActive :
-                                       hovered ? control.themeSource.colorActionBgHover :
-                                                 control.themeSource.colorActionBg) : control.themeSource.colorActionBg
+            colorBg: enabled ? (down ? control.tokens.colorActionBgActive :
+                                       hovered ? control.tokens.colorActionBgHover :
+                                                 control.tokens.colorActionBg) : control.tokens.colorActionBg
             onClicked: __actionRoot.clicked();
 
             HusToolTip {

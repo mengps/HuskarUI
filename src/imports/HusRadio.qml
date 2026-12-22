@@ -31,22 +31,22 @@ T.RadioButton {
     property bool animationEnabled: HusTheme.animationEnabled
     property bool effectEnabled: true
     property int hoverCursorShape: Qt.PointingHandCursor
-    property color colorText: enabled ? themeSource.colorText : themeSource.colorTextDisabled
+    property color colorText: enabled ? tokens.colorText : tokens.colorTextDisabled
     property color colorIndicator: enabled ?
-                                       checked ? themeSource.colorIndicatorChecked :
-                                                 themeSource.colorIndicator : themeSource.colorIndicatorDisabled
-    property color colorIndicatorBorder: (enabled && (hovered || checked)) ? themeSource.colorIndicatorBorderChecked :
-                                                                             themeSource.colorIndicatorBorder
-    property HusRadius radiusIndicator: HusRadius { all: themeSource.radiusIndicator }
+                                       checked ? tokens.colorIndicatorChecked :
+                                                 tokens.colorIndicator : tokens.colorIndicatorDisabled
+    property color colorIndicatorBorder: (enabled && (hovered || checked)) ? tokens.colorIndicatorBorderChecked :
+                                                                             tokens.colorIndicatorBorder
+    property HusRadius radiusIndicator: HusRadius { all: tokens.radiusIndicator }
     property string contentDescription: ''
-    property var themeSource: HusTheme.HusRadio
+    property HusRadioTokens tokens: HusRadioTokens { defaults: HusTheme.HusRadio }
 
     objectName: '__HusRadio__'
     implicitWidth: implicitContentWidth + leftPadding + rightPadding
     implicitHeight: Math.max(implicitContentHeight, implicitIndicatorHeight) + topPadding + bottomPadding
     font {
-        family: themeSource.fontFamily
-        pixelSize: parseInt(themeSource.fontSize)
+        family: tokens.fontFamily
+        pixelSize: parseInt(tokens.fontSize)
     }
     spacing: 8
     indicator: Item {
@@ -64,7 +64,7 @@ T.RadioButton {
             visible: control.effectEnabled
             color: 'transparent'
             border.width: 0
-            border.color: control.enabled ? control.themeSource.colorEffectBg : 'transparent'
+            border.color: control.enabled ? control.tokens.colorEffectBg : 'transparent'
             opacity: 0.2
 
             ParallelAnimation {

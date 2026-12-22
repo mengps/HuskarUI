@@ -33,8 +33,8 @@ T.SplitView {
     property var showCollapsibleIcon: false ?? ''
     property real handleSize: 2
     property real handleTriggerSize: 6
-    property HusRadius radiusCollapseBar: HusRadius { all: parseInt(themeSource.radiusCollapseBar) - 2 }
-    property var themeSource: HusTheme.HusSplitView
+    property HusRadius radiusCollapseBar: HusRadius { all: parseInt(tokens.radiusCollapseBar) - 2 }
+    property HusSplitViewTokens tokens: HusSplitViewTokens { defaults: HusTheme.HusSplitView }
 
     property Component collapseBarStart: HusIconButton {
         implicitWidth: control.orientation === Qt.Horizontal ? 12 : 30
@@ -44,9 +44,9 @@ T.SplitView {
         iconSource: control.orientation === Qt.Horizontal ? HusIcon.LeftOutlined : HusIcon.UpOutlined
         leftPadding: 0
         rightPadding: 0
-        colorBg: pressed ? control.themeSource.colorHandleActive :
-                           hovered ? control.themeSource.colorHandleHover :
-                                     control.themeSource.colorHandle
+        colorBg: pressed ? control.tokens.colorHandleActive :
+                           hovered ? control.tokens.colorHandleHover :
+                                     control.tokens.colorHandle
         borderBg.color: 'transparent'
         radiusBg: control.radiusCollapseBar
         onClicked: {
@@ -68,9 +68,9 @@ T.SplitView {
         iconSource: control.orientation === Qt.Horizontal ? HusIcon.RightOutlined : HusIcon.DownOutlined
         leftPadding: 0
         rightPadding: 0
-        colorBg: pressed ? control.themeSource.colorHandleActive :
-                           hovered ? control.themeSource.colorHandleHover :
-                                     control.themeSource.colorHandle
+        colorBg: pressed ? control.tokens.colorHandleActive :
+                           hovered ? control.tokens.colorHandleHover :
+                                     control.tokens.colorHandle
         borderBg.color: 'transparent'
         radiusBg: control.radiusCollapseBar
         onClicked: {
@@ -134,11 +134,11 @@ T.SplitView {
         enabled: control.resizable
         color: {
             if (control.resizable) {
-                return T.SplitHandle.pressed ? control.themeSource.colorHandleActive
-                                             : T.SplitHandle.hovered ? control.themeSource.colorHandleHover :
-                                                                       control.themeSource.colorHandle;
+                return T.SplitHandle.pressed ? control.tokens.colorHandleActive
+                                             : T.SplitHandle.hovered ? control.tokens.colorHandleHover :
+                                                                       control.tokens.colorHandle;
             } else {
-                return control.themeSource.colorHandle;
+                return control.tokens.colorHandle;
             }
         }
         containmentMask: Item {
@@ -173,7 +173,7 @@ T.SplitView {
             implicitWidth: control.orientation === Qt.Horizontal ? parent.width : 20
             implicitHeight: control.orientation === Qt.Horizontal ? 20 : parent.height
             anchors.centerIn: parent
-            color: control.themeSource.colorPointer
+            color: control.tokens.colorPointer
             visible: control.resizable && control.enabled
 
             Connections {

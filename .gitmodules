@@ -4,3 +4,6 @@
 [submodule "3rdparty/QR-Code-generator"]
 	path = 3rdparty/QR-Code-generator
 	url = https://github.com/nayuki/QR-Code-generator.git
+[submodule "3rdparty/qthemekit"]
+	path = 3rdparty/qthemekit
+	url = https://github.com/mengps/qthemekit.git

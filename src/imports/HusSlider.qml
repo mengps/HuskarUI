@@ -56,19 +56,19 @@ T.Control {
     property bool range: false
     property int snapMode: HusSlider.NoSnap
     property int orientation: Qt.Horizontal
-    property color colorBg: (enabled && hovered) ? themeSource.colorBgHover : themeSource.colorBg
-    property color colorHandle: themeSource.colorHandle
+    property color colorBg: (enabled && hovered) ? tokens.colorBgHover : tokens.colorBg
+    property color colorHandle: tokens.colorHandle
     property color colorTrack: {
-        if (!enabled) return themeSource.colorTrackDisabled;
+        if (!enabled) return tokens.colorTrackDisabled;
 
         if (HusTheme.isDark)
-            return hovered ? themeSource.colorTrackHoverDark : themeSource.colorTrackDark;
+            return hovered ? tokens.colorTrackHoverDark : tokens.colorTrackDark;
         else
-            return hovered ? themeSource.colorTrackHover : themeSource.colorTrack;
+            return hovered ? tokens.colorTrackHover : tokens.colorTrack;
     }
-    property HusRadius radiusBg: HusRadius { all: themeSource.radiusBg }
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
     property string contentDescription: ''
-    property var themeSource: HusTheme.HusSlider
+    property HusSliderTokens tokens: HusSliderTokens { defaults: HusTheme.HusSlider }
 
     property Component handleToolTipDelegate: Item { }
     property Component handleDelegate: Rectangle {
@@ -94,11 +94,11 @@ T.Control {
         border.color: {
             if (control.enabled) {
                 if (HusTheme.isDark)
-                    return active ? control.themeSource.colorHandleBorderHoverDark : control.themeSource.colorHandleBorderDark;
+                    return active ? control.tokens.colorHandleBorderHoverDark : control.tokens.colorHandleBorderDark;
                 else
-                    return active ? control.themeSource.colorHandleBorderHover : control.themeSource.colorHandleBorder;
+                    return active ? control.tokens.colorHandleBorderHover : control.tokens.colorHandleBorder;
             } else {
-                return control.themeSource.colorHandleBorderDisabled;
+                return control.tokens.colorHandleBorderDisabled;
             }
         }
         border.width: active ? 4 : 2

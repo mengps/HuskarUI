@@ -47,20 +47,20 @@ HusSelect {
     property real itemWidth: 120 * sizeRatio
     property real itemHeight: 30 * sizeRatio
     property real defaultPopupWidth: width
-    property color colorTagText: enabled ? themeSource.colorTagText :
-                                           themeSource.colorTagTextDisabled
-    property color colorTagBg: themeSource.colorTagBg
-    property HusRadius radiusTagBg: HusRadius { all: themeSource.radiusTagBg }
+    property color colorTagText: enabled ? tokens.colorTagText :
+                                           tokens.colorTagTextDisabled
+    property color colorTagBg: tokens.colorTagBg
+    property HusRadius radiusTagBg: HusRadius { all: tokens.radiusTagBg }
 
     property Component prefixDelegate: HusText {
         font: control.font
         text: control.prefix
-        color: control.themeSource.colorText
+        color: control.tokens.colorText
     }
     property Component suffixDelegate: HusText {
         font: control.font
         text: control.suffix
-        color: control.themeSource.colorText
+        color: control.tokens.colorText
     }
     property Component tagDelegate: HusRectangleInternal {
         id: __tag
@@ -99,8 +99,8 @@ HusSelect {
             HusIconText {
                 id: __closeIcon
                 anchors.verticalCenter: parent.verticalCenter
-                colorIcon: __hoverHander.hovered ? control.themeSource.colorTagCloseHover : control.themeSource.colorTagClose
-                iconSize: (parseInt(control.themeSource.fontSize) - 2) * control.sizeRatio
+                colorIcon: __hoverHander.hovered ? control.tokens.colorTagCloseHover : control.tokens.colorTagClose
+                iconSize: (parseInt(control.tokens.fontSize) - 2) * control.sizeRatio
                 iconSource: HusIcon.CloseOutlined
                 verticalAlignment: Text.AlignVCenter
 
@@ -201,10 +201,12 @@ HusSelect {
     Behavior on colorTagBg { enabled: control.animationEnabled; ColorAnimation { duration: HusTheme.Primary.durationFast } }
 
     objectName: '__HusMultiCheckBox__'
-    themeSource: HusTheme.HusMultiCheckBox
+    property HusMultiCheckBoxTokens tokens: HusMultiCheckBoxTokens {
+        defaults: HusTheme.HusMultiCheckBox
+    }
     font {
-        family: themeSource.fontFamily
-        pixelSize: parseInt(themeSource.fontSize) * sizeRatio
+        family: tokens.fontFamily
+        pixelSize: parseInt(tokens.fontSize) * sizeRatio
     }
     active: hovered || visualFocus || __input.hovered || __input.activeFocus
     editable: true
@@ -245,8 +247,8 @@ HusSelect {
             background: Item { }
             animationEnabled: control.animationEnabled
             sizeRatio: control.sizeRatio
-            colorText: control.themeSource.colorText
-            placeholderTextColor: control.themeSource.colorTextDisabled
+            colorText: control.tokens.colorText
+            placeholderTextColor: control.tokens.colorTextDisabled
             placeholderText: (__tagListModel.count > 0 || length > 0) ? '' : control.placeholderText
             font: control.font
             readOnly: !control.searchEnabled
@@ -310,7 +312,7 @@ HusSelect {
         bottomPadding: 6 * control.sizeRatio
         animationEnabled: control.animationEnabled
         radiusBg: control.radiusPopupBg
-        colorBg: HusTheme.isDark ? control.themeSource.colorPopupBgDark : control.themeSource.colorPopupBg
+        colorBg: HusTheme.isDark ? control.tokens.colorPopupBgDark : control.tokens.colorPopupBg
         transformOrigin: isTop ? Item.Bottom : Item.Top
         enter: Transition {
             NumberAnimation {
@@ -371,11 +373,11 @@ HusSelect {
                 checked: selected
                 enabled: (model.enabled ?? true) && ((!selected && control.maxTagCount >= 0) ? (__tagListModel.count < control.maxTagCount) : true)
                 text: __popupDelegate.model[control.textRole]
-                colorText: __popupDelegate.enabled ? control.themeSource.colorItemText :
-                                                     control.themeSource.colorItemTextDisabled
+                colorText: __popupDelegate.enabled ? control.tokens.colorItemText :
+                                                     control.tokens.colorItemTextDisabled
                 font {
-                    family: control.themeSource.fontFamily
-                    pixelSize: parseInt(control.themeSource.fontSize) * control.sizeRatio
+                    family: control.tokens.fontFamily
+                    pixelSize: parseInt(control.tokens.fontSize) * control.sizeRatio
                     weight: selected ? Font.DemiBold : Font.Normal
                 }
                 elide: Text.ElideRight

@@ -34,23 +34,23 @@ T.CheckBox {
     property bool readOnly: false
     property int indicatorSize: 18 * sizeRatio
     property int elide: Text.ElideNone
-    property color colorText: enabled ? themeSource.colorText : themeSource.colorTextDisabled
+    property color colorText: enabled ? tokens.colorText : tokens.colorTextDisabled
     property color colorIndicator: {
         if (enabled) {
-            return (checkState !== Qt.Unchecked) ? hovered ? themeSource.colorIndicatorCheckedHover :
-                                                             themeSource.colorIndicatorChecked : themeSource.colorIndicator
+            return (checkState !== Qt.Unchecked) ? hovered ? tokens.colorIndicatorCheckedHover :
+                                                             tokens.colorIndicatorChecked : tokens.colorIndicator
         } else {
-            return themeSource.colorIndicatorDisabled;
+            return tokens.colorIndicatorDisabled;
         }
     }
     property color colorIndicatorBorder: enabled ?
-                                             (hovered || checked) ? themeSource.colorIndicatorBorderChecked :
-                                                                    themeSource.colorIndicatorBorder : themeSource.colorIndicatorDisabled
-    property HusRadius radiusIndicator: HusRadius { all: themeSource.radiusIndicator }
+                                             (hovered || checked) ? tokens.colorIndicatorBorderChecked :
+                                                                    tokens.colorIndicatorBorder : tokens.colorIndicatorDisabled
+    property HusRadius radiusIndicator: HusRadius { all: tokens.radiusIndicator }
     property string contentDescription: ''
     property string sizeHint: 'normal'
     property real sizeRatio: HusTheme.sizeHint[sizeHint]
-    property var themeSource: HusTheme.HusCheckBox
+    property HusCheckBoxTokens tokens: HusCheckBoxTokens { defaults: HusTheme.HusCheckBox }
 
     Behavior on colorText { enabled: control.animationEnabled; ColorAnimation { duration: HusTheme.Primary.durationFast } }
     Behavior on colorIndicator { enabled: control.animationEnabled; ColorAnimation { duration: HusTheme.Primary.durationFast } }
@@ -60,8 +60,8 @@ T.CheckBox {
     implicitWidth: implicitContentWidth + leftPadding + rightPadding
     implicitHeight: Math.max(implicitContentHeight, implicitIndicatorHeight) + topPadding + bottomPadding
     font {
-        family: themeSource.fontFamily
-        pixelSize: parseInt(themeSource.fontSize) * sizeRatio
+        family: tokens.fontFamily
+        pixelSize: parseInt(tokens.fontSize) * sizeRatio
     }
     spacing: 6 * sizeRatio
     checkable: !readOnly
@@ -85,7 +85,7 @@ T.CheckBox {
             bottomRightRadius: __bg.bottomRightRadius
             color: 'transparent'
             border.width: 0
-            border.color: control.enabled ? control.themeSource.colorEffectBg : 'transparent'
+            border.color: control.enabled ? control.tokens.colorEffectBg : 'transparent'
             opacity: 0.2
 
             ParallelAnimation {
@@ -179,7 +179,7 @@ T.CheckBox {
                     property bool animationEnabled: false
                     property real animationProgress: control.checkState === Qt.Checked ? 1 : 0
                     property real lineWidth: 2
-                    property color checkColor: control.enabled ? '#fff' : control.themeSource.colorIndicatorDisabled
+                    property color checkColor: control.enabled ? '#fff' : control.tokens.colorIndicatorDisabled
 
                     onAnimationProgressChanged: requestPaint();
                     onCheckColorChanged: requestPaint();

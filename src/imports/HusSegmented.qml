@@ -41,13 +41,13 @@ T.Control {
                                         family: 'HuskarUI-Icons',
                                         pixelSize: control.font.pixelSize
                                     })
-    property color colorBg: HusTheme.isDark ? themeSource.colorBgDark : themeSource.colorBg
-    property color colorIndicatorBg: themeSource.colorIndicatorBg
-    property HusRadius radiusBg: HusRadius { all: themeSource.radiusBg }
-    property HusBorder borderBg: HusBorder { color: themeSource.colorBorder }
+    property color colorBg: HusTheme.isDark ? tokens.colorBgDark : tokens.colorBg
+    property color colorIndicatorBg: tokens.colorIndicatorBg
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
+    property HusBorder borderBg: HusBorder { color: tokens.colorBorder }
     property string sizeHint: 'normal'
     property real sizeRatio: HusTheme.sizeHint[sizeHint]
-    property var themeSource: HusTheme.HusSegmented
+    property HusSegmentedTokens tokens: HusSegmentedTokens { defaults: HusTheme.HusSegmented }
 
     property Component indicatorDelegate: HusRectangleInternal {
         id: __indicator
@@ -92,10 +92,10 @@ T.Control {
                 font: control.font
                 color: {
                     if (enabled ) {
-                        return (hovered || isCurrent) ? control.themeSource.colorTextSelected :
-                                                        control.themeSource.colorText;
+                        return (hovered || isCurrent) ? control.tokens.colorTextSelected :
+                                                        control.tokens.colorText;
                     } else {
-                        return control.themeSource.colorTextDisabled;
+                        return control.tokens.colorTextDisabled;
                     }
                 }
             }
@@ -105,10 +105,10 @@ T.Control {
         font: control.iconFont
         colorIcon: {
             if (enabled ) {
-                return (hovered || isCurrent) ? control.themeSource.colorTextSelected :
-                                                control.themeSource.colorText;
+                return (hovered || isCurrent) ? control.tokens.colorTextSelected :
+                                                control.tokens.colorText;
             } else {
-                return control.themeSource.colorTextDisabled;
+                return control.tokens.colorTextDisabled;
             }
         }
         iconSource: model ? model.iconSource : 0
@@ -168,8 +168,8 @@ T.Control {
                              implicitContentHeight + topPadding + bottomPadding)
     padding: 2 * sizeRatio
     font {
-        family: themeSource.fontFamily
-        pixelSize: parseInt(themeSource.fontSize) * sizeRatio
+        family: tokens.fontFamily
+        pixelSize: parseInt(tokens.fontSize) * sizeRatio
     }
     background: HusRectangleInternal {
         color: control.colorBg
@@ -233,9 +233,9 @@ T.Control {
                 bottomRightRadius: index === (__listModel.count - 1) ? control.radiusBg.bottomRight : control.radiusBg.all
                 color: {
                     if (enabled && !isCurrent) {
-                        return pressed ? control.themeSource.colorItemBgActive :
-                                         hovered ? control.themeSource.colorItemBgHover :
-                                                   control.themeSource.colorItemBg;
+                        return pressed ? control.tokens.colorItemBgActive :
+                                         hovered ? control.tokens.colorItemBgHover :
+                                                   control.tokens.colorItemBg;
                     } else {
                         return 'transparent';
                     }

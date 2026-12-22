@@ -51,15 +51,15 @@ T.Control {
     property var pagination: false ?? {}
     property bool oneWay: false
     property font titleFont: Qt.font({
-                                         family: themeSource.fontFamilyTitle,
-                                         pixelSize: parseInt(themeSource.fontSizeTitle)
+                                         family: tokens.fontFamilyTitle,
+                                         pixelSize: parseInt(tokens.fontSizeTitle)
                                      })
-    property color colorTitle: themeSource.colorColumnTitle
-    property color colorText: themeSource.colorText
-    property color colorBg: themeSource.colorBg
-    property HusRadius radiusBg: HusRadius { all: themeSource.radiusBg }
-    property HusBorder borderBg: HusBorder { color: themeSource.colorBorder }
-    property var themeSource: HusTheme.HusTransfer
+    property color colorTitle: tokens.colorColumnTitle
+    property color colorText: tokens.colorText
+    property color colorBg: tokens.colorBg
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
+    property HusBorder borderBg: HusBorder { color: tokens.colorBorder }
+    property HusTransferTokens tokens: HusTransferTokens { defaults: HusTheme.HusTransfer }
 
     property alias sourceTableView: __sourceList.view
     property alias targetTableView: __targetList.view
@@ -152,8 +152,8 @@ T.Control {
                              implicitContentHeight + topPadding + bottomPadding)
     spacing: 4
     font {
-        family: themeSource.fontFamily
-        pixelSize: parseInt(themeSource.fontSize)
+        family: tokens.fontFamily
+        pixelSize: parseInt(tokens.fontSize)
     }
     contentItem: RowLayout {
         spacing: control.spacing
@@ -275,7 +275,9 @@ T.Control {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 animationEnabled: control.animationEnabled
-                themeSource: control.themeSource
+                tokens: HusTableViewTokens {
+                    defaults: control.tokens.values
+                }
                 color: control.colorBg
                 colorColumnHeaderBg: 'transparent'
                 columnResizable: false
@@ -310,7 +312,7 @@ T.Control {
                         leftPadding: 8
                         font: control.font
                         text: cellData
-                        color: enabled ? control.colorText : control.themeSource.colorTextDisabled
+                        color: enabled ? control.colorText : control.tokens.colorTextDisabled
                         verticalAlignment: Text.AlignVCenter
                         elide: Text.ElideRight
 

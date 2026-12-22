@@ -39,22 +39,22 @@ T.Control {
     property var defaultActiveKey: []
     property var expandIcon: HusIcon.RightOutlined || ''
     property font titleFont: Qt.font({
-                                         family: themeSource.fontFamily,
-                                         pixelSize: parseInt(themeSource.fontSizeTitle)
+                                         family: tokens.fontFamily,
+                                         pixelSize: parseInt(tokens.fontSizeTitle)
                                      })
     property font contentFont: Qt.font({
-                                           family: themeSource.fontFamily,
-                                           pixelSize: parseInt(themeSource.fontSizeContent)
+                                           family: tokens.fontFamily,
+                                           pixelSize: parseInt(tokens.fontSizeContent)
                                        })
-    property color colorBg: enabled ? themeSource.colorBg : themeSource.colorBgDisabled
-    property color colorIcon: enabled ? themeSource.colorIcon : themeSource.colorIconDisabled
-    property color colorTitle: enabled ? themeSource.colorTitle : themeSource.colorTitleDisabled
-    property color colorTitleBg: enabled ? themeSource.colorTitleBg : themeSource.colorTitleBgDisabled
-    property color colorContent: enabled ? themeSource.colorContent : themeSource.colorContentDisabled
-    property color colorContentBg: enabled ? themeSource.colorContentBg : themeSource.colorContentBgDisabled
-    property HusRadius radiusBg: HusRadius { all: themeSource.radiusBg }
-    property HusBorder borderBg: HusBorder { color: enabled ? themeSource.colorBorder : themeSource.colorBorderDisabled }
-    property var themeSource: HusTheme.HusCollapse
+    property color colorBg: enabled ? tokens.colorBg : tokens.colorBgDisabled
+    property color colorIcon: enabled ? tokens.colorIcon : tokens.colorIconDisabled
+    property color colorTitle: enabled ? tokens.colorTitle : tokens.colorTitleDisabled
+    property color colorTitleBg: enabled ? tokens.colorTitleBg : tokens.colorTitleBgDisabled
+    property color colorContent: enabled ? tokens.colorContent : tokens.colorContentDisabled
+    property color colorContentBg: enabled ? tokens.colorContentBg : tokens.colorContentBgDisabled
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
+    property HusBorder borderBg: HusBorder { color: enabled ? tokens.colorBorder : tokens.colorBorderDisabled }
+    property HusCollapseTokens tokens: HusCollapseTokens { defaults: HusTheme.HusCollapse }
 
     property Component titleDelegate: Row {
         leftPadding: 16

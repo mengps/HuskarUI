@@ -51,8 +51,8 @@ HusPopup {
         iconSize: 20
         shape: HusButton.Shape_Circle
         type: HusButton.Type_Default
-        colorIcon: control.themeSource.colorButtonTextHover
-        colorBg: hovered ? control.themeSource.colorButtonBgHover : control.themeSource.colorButtonBg
+        colorIcon: control.tokens.colorButtonTextHover
+        colorBg: hovered ? control.tokens.colorButtonBgHover : control.tokens.colorButtonBg
         borderBg.color: colorBg
         onClicked: control.close();
     }
@@ -132,7 +132,9 @@ HusPopup {
     }
 
     objectName: '__HusImagePreview__'
-    themeSource: HusTheme.HusImagePreview
+    property HusImagePreviewTokens tokens: HusImagePreviewTokens {
+        defaults: HusTheme.HusImagePreview
+    }
     width: parent.width
     height: parent.height
     closePolicy: T.Popup.NoAutoClose
@@ -150,7 +152,9 @@ HusPopup {
     contentItem: HusImagePreviewPanel {
         id: __panel
         animationEnabled: control.animationEnabled
-        themeSource: control.themeSource
+        tokens: HusImagePreviewPanelTokens {
+            defaults: control.tokens.values
+        }
         minViewHeight: height - 200
         onClicked:
             inImage => {

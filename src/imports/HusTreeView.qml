@@ -64,12 +64,12 @@ T.Control {
                                             family: 'HuskarUI-Icons',
                                             pixelSize: defaultNodeIconSize
                                         })
-    property color colorLine: themeSource.colorLine
-    property color colorNodeIcon: themeSource.colorNodeIcon
-    property HusRadius radiusSwitcherBg: HusRadius { all: themeSource.radiusSwitcherBg }
-    property HusRadius radiusTitleBg: HusRadius { all: themeSource.radiusTitleBg }
+    property color colorLine: tokens.colorLine
+    property color colorNodeIcon: tokens.colorNodeIcon
+    property HusRadius radiusSwitcherBg: HusRadius { all: tokens.radiusSwitcherBg }
+    property HusRadius radiusTitleBg: HusRadius { all: tokens.radiusTitleBg }
     property string contentDescription: ''
-    property var themeSource: HusTheme.HusTreeView
+    property HusTreeViewTokens tokens: HusTreeViewTokens { defaults: HusTheme.HusTreeView }
 
     property alias verScrollBar: __vScrollBar
     property alias horScrollBar: __hScrollBar
@@ -83,8 +83,8 @@ T.Control {
         bottomLeftRadius: control.radiusSwitcherBg.bottomLeft
         bottomRightRadius: control.radiusSwitcherBg.bottomRight
         color: enabled ? __expandHover.hovered ?
-                             control.themeSource.colorBgHover :
-                             control.themeSource.colorBg : control.themeSource.colorBgDisabled
+                             control.tokens.colorBgHover :
+                             control.tokens.colorBg : control.tokens.colorBgDisabled
 
         Behavior on color { enabled: control.animationEnabled; ColorAnimation { duration: HusTheme.Primary.durationMid } }
 
@@ -129,11 +129,11 @@ T.Control {
             bottomRightRadius: control.radiusTitleBg.bottomRight
             color: {
                 if (isSelected) {
-                    return HusTheme.isDark ? control.themeSource.colorSelectionDark :
-                                             control.themeSource.colorSelection;
+                    return HusTheme.isDark ? control.tokens.colorSelectionDark :
+                                             control.tokens.colorSelection;
                 } else {
-                    return __selectHover.hovered ? control.themeSource.colorBgHover :
-                                                   control.themeSource.colorBg;
+                    return __selectHover.hovered ? control.tokens.colorBgHover :
+                                                   control.tokens.colorBg;
                 }
             }
         }
@@ -164,7 +164,7 @@ T.Control {
                 padding: 2
                 font: control.font
                 text: treeData?.title ?? ''
-                color: enabled ? control.themeSource.colorTitle : control.themeSource.colorTitleDisabled
+                color: enabled ? control.tokens.colorTitle : control.tokens.colorTitleDisabled
                 verticalAlignment: Text.AlignVCenter
             }
         }
@@ -258,8 +258,8 @@ T.Control {
     padding: 4
     spacing: 4
     font {
-        family: themeSource.fontFamily
-        pixelSize: parseInt(themeSource.fontSize)
+        family: tokens.fontFamily
+        pixelSize: parseInt(tokens.fontSize)
     }
     background: Item { }
     contentItem: TreeView {

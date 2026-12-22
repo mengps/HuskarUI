@@ -136,7 +136,9 @@ HusInput {
 
     objectName: '__HusDateTimePicker__'
     width: (showDate && showTime ? 210 : 160) * control.sizeRatio
-    themeSource: HusTheme.HusDateTimePicker
+    property HusDateTimePickerTokens tokens: HusDateTimePickerTokens {
+        defaults: HusTheme.HusDateTimePicker
+    }
     iconSource: (__private.interactive && control.hovered && control.length !== 0) ?
                     HusIcon.CloseCircleFilled : control.showDate ? HusIcon.CalendarOutlined :
                                                                    HusIcon.ClockCircleOutlined
@@ -147,8 +149,8 @@ HusInput {
         iconSource: control.iconSource
         iconSize: control.iconSize
         colorIcon: control.enabled ?
-                       __iconMouse.hovered ? control.themeSource.colorIconHover :
-                                             control.themeSource.colorIcon : control.themeSource.colorIconDisabled
+                       __iconMouse.hovered ? control.tokens.colorIconHover :
+                                             control.tokens.colorIcon : control.tokens.colorIconDisabled
 
         Behavior on colorIcon { enabled: control.animationEnabled; ColorAnimation { duration: HusTheme.Primary.durationFast } }
 
@@ -203,8 +205,8 @@ HusInput {
         implicitWidth: implicitContentWidth + leftPadding + rightPadding
         implicitHeight: implicitContentHeight + topPadding + bottomPadding
         animationEnabled: control.animationEnabled
-        colorBg: HusTheme.isDark ? control.themeSource.colorPopupBgDark : control.themeSource.colorPopupBg
-        radiusBg.all: control.themeSource.radiusPopupBg
+        colorBg: HusTheme.isDark ? control.tokens.colorPopupBgDark : control.tokens.colorPopupBg
+        radiusBg.all: control.tokens.radiusPopupBg
         closePolicy: T.Popup.CloseOnEscape | T.Popup.CloseOnPressOutsideParent
         transformOrigin: isTop ? Item.Bottom : Item.Top
         enter: Transition {
@@ -242,7 +244,7 @@ HusInput {
         contentItem: HusDateTimePickerPanel {
             id: __dateTimePickerPanel
             animationEnabled: control.animationEnabled
-            themeSource: control.themeSource
+            tokens: control.tokens
             sizeRatio: control.sizeRatio
             showNow: true
             borderBg.color: 'transparent'

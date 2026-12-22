@@ -36,10 +36,10 @@ T.Control {
     readonly property int count: __listModel.count
     property string separator: '/'
     property alias titleFont: control.font
-    property int defaultIconSize: themeSource.fontSize + 2
+    property int defaultIconSize: tokens.fontSize + 2
     property int defaultMenuWidth: 120
-    property HusRadius radiusItemBg: HusRadius { all: themeSource.radiusItemBg }
-    property var themeSource: HusTheme.HusBreadcrumb
+    property HusRadius radiusItemBg: HusRadius { all: tokens.radiusItemBg }
+    property HusBreadcrumbTokens tokens: HusBreadcrumbTokens { defaults: HusTheme.HusBreadcrumb }
 
     property Component itemDelegate: HusRectangleInternal {
         id: __itemDelegate
@@ -52,8 +52,8 @@ T.Control {
         bottomLeftRadius: control.radiusItemBg.bottomLeft
         bottomRightRadius: control.radiusItemBg.bottomRight
 
-        color: isCurrent || !__hoverHandler.hovered ? control.themeSource.colorBgLast :
-                                                      control.themeSource.colorBg;
+        color: isCurrent || !__hoverHandler.hovered ? control.tokens.colorBgLast :
+                                                      control.tokens.colorBg;
 
         property int __index: index
         property var menu: model.menu ?? {}
@@ -70,8 +70,8 @@ T.Control {
             HusIconText {
                 id: __icon
                 anchors.verticalCenter: parent.verticalCenter
-                color: isCurrent || __hoverHandler.hovered ? control.themeSource.colorIconLast :
-                                                             control.themeSource.colorIcon;
+                color: isCurrent || __hoverHandler.hovered ? control.tokens.colorIconLast :
+                                                             control.tokens.colorIcon;
                 iconSize: model.iconSize
                 iconSource: model.loading ? HusIcon.LoadingOutlined : model.iconSource
                 verticalAlignment: Text.AlignVCenter
@@ -107,8 +107,8 @@ T.Control {
                 anchors.verticalCenter: parent.verticalCenter
                 active: __itemDelegate.menuItem.length > 0
                 sourceComponent: HusIconText {
-                    color: isCurrent || __hoverHandler.hovered ? control.themeSource.colorIconLast :
-                                                                 control.themeSource.colorIcon;
+                    color: isCurrent || __hoverHandler.hovered ? control.tokens.colorIconLast :
+                                                                 control.tokens.colorIcon;
                     iconSource: HusIcon.DownOutlined
                     verticalAlignment: Text.AlignVCenter
 
@@ -164,7 +164,7 @@ T.Control {
     }
     property Component separatorDelegate: HusText {
         text: model.separator ?? ''
-        color: control.themeSource.colorIcon
+        color: control.tokens.colorIcon
     }
 
     function get(index: int) {
@@ -224,8 +224,8 @@ T.Control {
     padding: 0
     spacing: 4
     font {
-        family: control.themeSource.fontFamily
-        pixelSize: parseInt(control.themeSource.fontSize)
+        family: control.tokens.fontFamily
+        pixelSize: parseInt(control.tokens.fontSize)
     }
     contentItem: ListView {
         id: __listView

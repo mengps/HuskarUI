@@ -40,38 +40,38 @@ T.ComboBox {
     property string placeholderText: ''
     property int defaultPopupMaxHeight: 240 * sizeRatio
     property color colorText: enabled ?
-                                  (popup.visible && !editable) ? themeSource.colorTextActive :
-                                                                 themeSource.colorText : themeSource.colorTextDisabled
-    property color colorBg: enabled ? themeSource.colorBg : themeSource.colorBgDisabled
+                                  (popup.visible && !editable) ? tokens.colorTextActive :
+                                                                 tokens.colorText : tokens.colorTextDisabled
+    property color colorBg: enabled ? tokens.colorBg : tokens.colorBgDisabled
 
-    property HusRadius radiusBg: HusRadius { all: themeSource.radiusBg }
-    property HusRadius radiusItemBg: HusRadius { all: themeSource.radiusItemBg }
-    property HusRadius radiusPopupBg: HusRadius { all: themeSource.radiusPopupBg }
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
+    property HusRadius radiusItemBg: HusRadius { all: tokens.radiusItemBg }
+    property HusRadius radiusPopupBg: HusRadius { all: tokens.radiusPopupBg }
     property HusBorder borderBg: HusBorder {
-        color: enabled ? active ? themeSource.colorBorderHover :
-                                  themeSource.colorBorder : themeSource.colorBorderDisabled
+        color: enabled ? active ? tokens.colorBorderHover :
+                                  tokens.colorBorder : tokens.colorBorderDisabled
     }
     property string sizeHint: 'normal'
     property real sizeRatio: HusTheme.sizeHint[sizeHint]
     property string contentDescription: ''
-    property var themeSource: HusTheme.HusSelect
+    property HusSelectTokens tokens: HusSelectTokens { defaults: HusTheme.HusSelect }
 
     property Component indicatorDelegate: HusIconText {
         id: __indicatorIcon
         colorIcon: {
             if (control.enabled) {
                 if (__clearMouseArea.active) {
-                    return __clearMouseArea.pressed ? control.themeSource.colorIndicatorActive :
-                                                      __clearMouseArea.hovered ? control.themeSource.colorIndicatorHover :
-                                                                                 control.themeSource.colorIndicator;
+                    return __clearMouseArea.pressed ? control.tokens.colorIndicatorActive :
+                                                      __clearMouseArea.hovered ? control.tokens.colorIndicatorHover :
+                                                                                 control.tokens.colorIndicator;
                 } else {
-                    return control.themeSource.colorIndicator;
+                    return control.tokens.colorIndicator;
                 }
             } else {
-                return control.themeSource.colorIndicatorDisabled;
+                return control.tokens.colorIndicatorDisabled;
             }
         }
-        iconSize: parseInt(control.themeSource.fontSize) * control.sizeRatio
+        iconSize: parseInt(control.tokens.fontSize) * control.sizeRatio
         iconSource: {
             if (control.enabled && control.clearEnabled && __clearMouseArea.active)
                 return control.clearIconSource;
@@ -147,8 +147,8 @@ T.ComboBox {
     textRole: 'label'
     valueRole: 'value'
     font {
-        family: themeSource.fontFamily
-        pixelSize: parseInt(themeSource.fontSize) * sizeRatio
+        family: tokens.fontFamily
+        pixelSize: parseInt(tokens.fontSize) * sizeRatio
     }
     selectTextByMouse: editable
     delegate: T.ItemDelegate { }
@@ -227,7 +227,7 @@ T.ComboBox {
         bottomPadding: 6 * control.sizeRatio
         animationEnabled: control.animationEnabled
         radiusBg: control.radiusPopupBg
-        colorBg: HusTheme.isDark ? control.themeSource.colorPopupBgDark : control.themeSource.colorPopupBg
+        colorBg: HusTheme.isDark ? control.tokens.colorPopupBgDark : control.tokens.colorPopupBg
         transformOrigin: isTop ? Item.Bottom : Item.Top
         enter: Transition {
             NumberAnimation {
@@ -283,7 +283,7 @@ T.ComboBox {
                 enabled: model.enabled ?? true
                 contentItem: HusText {
                     text: __popupDelegate.model[control.textRole]
-                    color: __popupDelegate.enabled ? control.themeSource.colorItemText : control.themeSource.colorItemTextDisabled
+                    color: __popupDelegate.enabled ? control.tokens.colorItemText : control.tokens.colorItemTextDisabled
                     font {
                         family: control.font.family
                         pixelSize: control.font.pixelSize
@@ -300,11 +300,11 @@ T.ComboBox {
                     bottomRightRadius: control.radiusItemBg.bottomRight
                     color: {
                         if (__popupDelegate.enabled)
-                            return highlighted ? control.themeSource.colorItemBgActive :
-                                                 hovered ? control.themeSource.colorItemBgHover :
-                                                           control.themeSource.colorItemBg;
+                            return highlighted ? control.tokens.colorItemBgActive :
+                                                 hovered ? control.tokens.colorItemBgHover :
+                                                           control.tokens.colorItemBg;
                         else
-                            return control.themeSource.colorItemBgDisabled;
+                            return control.tokens.colorItemBgDisabled;
                     }
 
                     Behavior on color { enabled: control.animationEnabled; ColorAnimation { duration: HusTheme.Primary.durationFast } }

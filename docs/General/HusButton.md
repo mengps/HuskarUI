@@ -33,6 +33,7 @@ active | bool | down丨checked | 是否处于激活状态
 hoverCursorShape | int | Qt.PointingHandCursor | 悬浮时鼠标形状(来自 Qt.*Cursor)
 type | enum | HusButton.Type_Default | 按钮类型(来自 HusButton)
 shape | enum | HusButton.Shape_Default | 按钮形状(来自 HusButton)
+tokens | HusButtonTokens | - | 局部主题，未设置的字段跟随全局主题
 colorText | color | - | 文本颜色
 colorBg | color | - | 背景颜色
 radiusBg | [HusRadius](./HusRadius.md) | - | 背景圆角
@@ -133,6 +134,39 @@ Column {
 
 ### 示例 2
 
+通过 `tokens` 为单个按钮绑定主题属性。拖动滑块调整圆角，给字段赋值 `undefined` 可恢复主题默认值。
+
+
+```qml
+import QtQuick
+import HuskarUI.Basic
+
+Row {
+    spacing: 15
+
+    HusButton {
+        text: qsTr('局部主题')
+        type: HusButton.Type_Primary
+        tokens {
+            colorPrimaryBg: HusTheme.Primary.colorSuccess
+            radiusBg: radiusSlider.currentValue
+        }
+    }
+
+    HusSlider {
+        id: radiusSlider
+        width: 180
+        height: 30
+        max: 16
+        value: 8
+    }
+}
+```
+
+---
+
+### 示例 3
+
 通过 `enabled` 属性启用或禁用按钮，禁用的按钮不会响应任何交互。
 
 
@@ -182,7 +216,7 @@ Row {
 
 ---
 
-### 示例 3
+### 示例 4
 
 通过 `shape` 属性改变按钮形状，支持的形状：
 

@@ -86,12 +86,12 @@ T.Control {
     property real labelGap: 8
     property real lineWidth: 1
     property real responsiveWidth: 576
-    property color colorPrimary: themeSource.colorPrimary
-    property color colorError: themeSource.colorError
-    property color colorText: themeSource.colorText
-    property color colorLine: themeSource.colorLine
+    property color colorPrimary: tokens.colorPrimary
+    property color colorError: tokens.colorError
+    property color colorText: tokens.colorText
+    property color colorLine: tokens.colorLine
     property string sizeHint: 'normal'
-    property var themeSource: HusTheme.HusSteps
+    property HusStepsTokens tokens: HusStepsTokens { defaults: HusTheme.HusSteps }
 
     property Component iconDelegate: null
     property Component contentDelegate: null
@@ -102,8 +102,8 @@ T.Control {
     implicitWidth: implicitContentWidth + leftPadding + rightPadding
     implicitHeight: implicitContentHeight + topPadding + bottomPadding
     font {
-        family: themeSource.fontFamily
-        pixelSize: parseInt(themeSource.fontSize)
+        family: tokens.fontFamily
+        pixelSize: parseInt(tokens.fontSize)
     }
     padding: __private.styles.root?.padding ?? 0
     background: HusRectangle {
@@ -295,42 +295,42 @@ T.Control {
                                              Math.min(naturalHeadingWidth, Math.max(0, labelWidth - __private.branchGap)) :
                                              labelWidth
         readonly property color accent: error ? control.colorError : control.colorPrimary
-        readonly property color hoverColor: error ? control.themeSource.colorErrorHover : control.themeSource.colorPrimaryHover
+        readonly property color hoverColor: error ? control.tokens.colorErrorHover : control.tokens.colorPrimaryHover
         readonly property color iconBackground: {
             if (__private.outlined)
-                return activeStyle ? (waiting ? control.themeSource.colorFill : error ? control.themeSource.colorErrorBg :
-                                     control.themeSource.colorPrimaryBg) : control.themeSource.colorContainer;
+                return activeStyle ? (waiting ? control.tokens.colorFill : error ? control.tokens.colorErrorBg :
+                                     control.tokens.colorPrimaryBg) : control.tokens.colorContainer;
             if (activeStyle)
                 return accent;
             if (highlighted)
-                return error ? control.themeSource.colorErrorBgHover : control.themeSource.colorPrimaryBgHover;
-            return waiting ? control.themeSource.colorFill : error ? control.themeSource.colorErrorBg :
-                                     control.themeSource.colorPrimaryBg;
+                return error ? control.tokens.colorErrorBgHover : control.tokens.colorPrimaryBgHover;
+            return waiting ? control.tokens.colorFill : error ? control.tokens.colorErrorBg :
+                                     control.tokens.colorPrimaryBg;
         }
         readonly property color iconForeground: {
             if (activeStyle && !__private.outlined)
-                return control.themeSource.colorOnPrimary;
+                return control.tokens.colorOnPrimary;
             if (highlighted)
                 return hoverColor;
             if (waiting)
-                return __private.outlined ? control.themeSource.colorDisabled : control.themeSource.colorLabel;
+                return __private.outlined ? control.tokens.colorDisabled : control.tokens.colorLabel;
             return accent;
         }
         readonly property color titleColor: {
             if (__private.inline)
-                return control.themeSource.colorLabel;
+                return control.tokens.colorLabel;
             if (__private.panel && active)
                 return iconForeground;
             if (highlighted)
                 return hoverColor;
-            return error ? control.colorError : waiting ? control.themeSource.colorDescription : control.colorText;
+            return error ? control.colorError : waiting ? control.tokens.colorDescription : control.colorText;
         }
         readonly property color contentColor: {
             if (__private.panel && active)
                 return iconForeground;
             if (highlighted)
                 return hoverColor;
-            return error ? control.colorError : activeStyle ? control.colorText : control.themeSource.colorDescription;
+            return error ? control.colorError : activeStyle ? control.colorText : control.tokens.colorDescription;
         }
 
         Layout.alignment: Qt.AlignTop
@@ -370,9 +370,9 @@ T.Control {
 
             readonly property real strokeWidth: control.lineWidth * (__private.outlined ? 2 : 0)
             readonly property real tip: __layout.panelTip
-            readonly property real corner: Number(control.themeSource.panelRadius) - (__private.small ? 2 : 0)
+            readonly property real corner: Number(control.tokens.panelRadius) - (__private.small ? 2 : 0)
             readonly property color fillColor: __step.iconBackground
-            readonly property color strokeColor: __step.waiting ? control.themeSource.colorDisabled : __step.accent
+            readonly property color strokeColor: __step.waiting ? control.tokens.colorDisabled : __step.accent
 
             x: control.mirrored && !__step.last ? -tip : 0
             width: visible ? __step.width + (__step.last ? 0 : tip) : 0
@@ -444,7 +444,7 @@ T.Control {
                     ctx.moveTo(base, half);
                     ctx.lineTo(right, height / 2);
                     ctx.lineTo(base, bottom);
-                    ctx.strokeStyle = control.themeSource.colorContainer;
+                    ctx.strokeStyle = control.tokens.colorContainer;
                     ctx.lineWidth = control.lineWidth;
                     ctx.stroke();
                 }
@@ -457,7 +457,7 @@ T.Control {
             anchors.leftMargin: __private.inline ? 2 : 0
             anchors.rightMargin: anchors.leftMargin
             radius: 4
-            color: __private.inline && __hover.hovered ? control.themeSource.colorFill : 'transparent'
+            color: __private.inline && __hover.hovered ? control.tokens.colorFill : 'transparent'
             border.width: __button.visualFocus ? control.lineWidth : 0
             border.color: control.colorPrimary
         }
@@ -525,12 +525,12 @@ T.Control {
                 visible: !__step.custom
                 radius: __private.styles.itemIcon?.radius ?? width / 2
                 color: __private.styles.itemIcon?.color ??
-                       (__step.dot ? (__private.outlined ? control.themeSource.colorContainer :
-                                    __step.waiting ? control.themeSource.colorDisabled : __step.accent) : __step.iconBackground)
+                       (__step.dot ? (__private.outlined ? control.tokens.colorContainer :
+                                    __step.waiting ? control.tokens.colorDisabled : __step.accent) : __step.iconBackground)
                 border.width: __private.outlined ? (__step.dot ? 2 : 1) * control.lineWidth : 0
                 border.color: __private.styles.itemIcon?.borderColor ??
                               (__step.highlighted ? __step.hoverColor :
-                               __step.waiting ? control.themeSource.colorDisabled : __step.accent)
+                               __step.waiting ? control.tokens.colorDisabled : __step.accent)
 
                 Behavior on color {
                     enabled: control.animationEnabled
@@ -560,7 +560,7 @@ T.Control {
                 iconSize: __step.custom ? (__step.dot ? control.dotCustomIconSize : control.customIconFontSize) :
                           control.iconFontSize
                 colorIcon: __private.styles.itemIcon?.textColor ??
-                           (__step.custom ? (__step.waiting ? control.themeSource.colorDisabled : __step.accent) : __step.iconForeground)
+                           (__step.custom ? (__step.waiting ? control.tokens.colorDisabled : __step.accent) : __step.iconForeground)
                 Accessible.ignored: true
 
                 NumberAnimation on rotation {
@@ -594,7 +594,7 @@ T.Control {
                     percent: Math.min(100, control.percent)
                     barThickness: 2
                     colorBar: control.colorPrimary
-                    colorTrack: control.themeSource.colorProgressTrack
+                    colorTrack: control.tokens.colorProgressTrack
                     showInfo: false
                     animationEnabled: control.animationEnabled
                     Accessible.ignored: true
@@ -651,8 +651,8 @@ T.Control {
                     pixelSize:__private.subtitleSize
                 }
                 color: __private.styles.itemSubtitle?.color ??
-                       (__private.inline ? control.themeSource.colorSubtle : __private.panel && __step.active || __step.error ?
-                                           __step.contentColor : control.themeSource.colorDescription)
+                       (__private.inline ? control.tokens.colorSubtle : __private.panel && __step.active || __step.error ?
+                                           __step.contentColor : control.tokens.colorDescription)
                 lineHeightMode: Text.FixedHeight
                 lineHeight: __private.subtitleLine
                 horizontalAlignment: __titleText.horizontalAlignment

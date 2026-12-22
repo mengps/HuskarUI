@@ -40,16 +40,16 @@ T.Control {
     property bool fullscreen: false
     property string tip: ''
     property var percent: undefined
-    property color colorTip: control.fullscreen ? 'white' : themeSource.colorTip
-    property color colorIndicator: control.fullscreen ? 'white' : themeSource.colorIndicator
-    property color colorProgressBar: control.fullscreen ? 'white' : themeSource.colorProgressBar
-    property color colorProgressTrack: themeSource.colorProgressTrack
-    property color colorContentMask: themeSource.colorContentMask
-    property color colorFullscreenMask: themeSource.colorFullscreenMask
+    property color colorTip: control.fullscreen ? 'white' : tokens.colorTip
+    property color colorIndicator: control.fullscreen ? 'white' : tokens.colorIndicator
+    property color colorProgressBar: control.fullscreen ? 'white' : tokens.colorProgressBar
+    property color colorProgressTrack: tokens.colorProgressTrack
+    property color colorContentMask: tokens.colorContentMask
+    property color colorFullscreenMask: tokens.colorFullscreenMask
     property string sizeHint: 'normal'
     property real sizeRatio: HusTheme.sizeHint[sizeHint]
     property string contentDescription: ''
-    property var themeSource: HusTheme.HusSpin
+    property HusSpinTokens tokens: HusSpinTokens { defaults: HusTheme.HusSpin }
 
     property Component contentDelegate: null
     property Component indicatorDelegate: __defaultIndicator
@@ -91,8 +91,8 @@ T.Control {
     padding: 0
     spacing: 12
     font {
-        family: control.themeSource.fontFamily
-        pixelSize: parseInt(control.themeSource.fontSize)
+        family: control.tokens.fontFamily
+        pixelSize: parseInt(control.tokens.fontSize)
     }
 
     onSpinningChanged: {

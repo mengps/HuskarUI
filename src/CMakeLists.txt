@@ -135,12 +135,7 @@ qt_add_qml_module(${PROJECT_NAME}
         cpp/husglobal.h
         cpp/husdefinitions.h
         cpp/husapp.h cpp/husapp.cpp
-        cpp/theme/hustheme.h cpp/theme/hustheme.cpp cpp/theme/hustheme_p.h
-        cpp/theme/husthemefunctions.h cpp/theme/husthemefunctions.cpp
-        cpp/theme/huscolorgenerator.h cpp/theme/huscolorgenerator.cpp
-        cpp/theme/hussizegenerator.h cpp/theme/hussizegenerator.cpp
-        cpp/theme/husradiusgenerator.h cpp/theme/husradiusgenerator.cpp
-        cpp/theme/hussystemthemehelper.h cpp/theme/hussystemthemehelper.cpp
+        cpp/theme/hustheme.h cpp/theme/hustheme.cpp cpp/theme/husthemetypes_p.h
         cpp/utils/husapi.h cpp/utils/husapi.cpp
         cpp/utils/husrouter.h cpp/utils/husrouter.cpp
         cpp/utils/husasynchasher.h cpp/utils/husasynchasher.cpp
@@ -163,7 +158,9 @@ target_sources(${PLUGIN_NAME} PRIVATE
     cpp/huskaruiplugin.cpp
 )
 
+include("${CMAKE_CURRENT_SOURCE_DIR}/../3rdparty/qthemekit/qthemekit.cmake")
 hus_get_dir_sources(OUTPUT THEME_SOURCES FILTER "resources/theme/*.json")
+qthemekit_add_to(${PROJECT_NAME} ${THEME_SOURCES})
 
 qt_add_resources(${PROJECT_NAME} "theme"
     PREFIX "/HuskarUI"
@@ -268,6 +265,11 @@ endif()
 
 #Gen HuskarUI/include
 if(HUSKARUI_HEADER_OUTPUT_DIRECTORY)
+    file(COPY "${QTHEMEKIT_DIR}/src/"
+        DESTINATION ${HUSKARUI_HEADER_OUTPUT_DIRECTORY}/HuskarUI/theme
+        FILES_MATCHING PATTERN "*.h"
+        PATTERN "*_p.h" EXCLUDE
+    )
     file(COPY cpp/husglobal.h cpp/husapp.h cpp/husdefinitions.h cpp/controls cpp/theme cpp/utils
         DESTINATION ${HUSKARUI_HEADER_OUTPUT_DIRECTORY}/HuskarUI
         FILES_MATCHING PATTERN "*.h"

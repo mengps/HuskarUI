@@ -50,8 +50,8 @@ T.Control {
     property int buttonRightPadding: 10
     property int buttonTopPadding: 8
     property int buttonBottomPadding: 8
-    property HusRadius radiusBg: HusRadius { all: themeSource.radiusBg }
-    property var themeSource: HusTheme.HusButton
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
+    property HusButtonTokens tokens: HusButtonTokens { defaults: HusTheme.HusButton }
 
     property Component toolTipDelegate: HusToolTip {
         animationEnabled: control.animationEnabled
@@ -87,7 +87,7 @@ T.Control {
                                                                   control.buttonHeight
         z: (hovered || checked) ? 1 : 0
         enabled: control.enabled && (modelData.enabled === undefined ? true : modelData.enabled)
-        themeSource: control.themeSource
+        tokens: control.tokens
         locale: control.locale
         font: control.font
         type: modelData.type ?? HusButton.Type_Default
@@ -107,7 +107,7 @@ T.Control {
                 bottomLeftRadius: __bg.bottomLeftRadius
                 bottomRightRadius: __bg.bottomRightRadius
                 border.width: 0
-                border.color: __rootItem.enabled ? control.themeSource.colorBorderHover : 'transparent'
+                border.color: __rootItem.enabled ? control.tokens.colorBorderHover : 'transparent'
                 opacity: 0.2
 
                 ParallelAnimation {
@@ -176,8 +176,8 @@ T.Control {
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset,
                              implicitContentHeight + topPadding + bottomPadding)
     font {
-        family: control.themeSource.fontFamily
-        pixelSize: parseInt(control.themeSource.fontSize)
+        family: control.tokens.fontFamily
+        pixelSize: parseInt(control.tokens.fontSize)
     }
     contentItem: Row {
         spacing: -1

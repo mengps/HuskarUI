@@ -29,24 +29,24 @@ T.Label {
     id: control
 
     property alias colorText: control.color
-    property color colorBg: enabled ? themeSource.colorBg : themeSource.colorBgDisabled
-    property color colorBorder: themeSource.colorBorder
-    property HusRadius radiusBg: HusRadius { all: themeSource.radiusBg }
-    property HusBorder borderBg: HusBorder { color: themeSource.colorBorder }
+    property color colorBg: enabled ? tokens.colorBg : tokens.colorBgDisabled
+    property color colorBorder: tokens.colorBorder
+    property HusRadius radiusBg: HusRadius { all: tokens.radiusBg }
+    property HusBorder borderBg: HusBorder { color: tokens.colorBorder }
     property string sizeHint: 'normal'
     property real sizeRatio: HusTheme.sizeHint[sizeHint]
-    property var themeSource: HusTheme.HusLabel
+    property HusLabelTokens tokens: HusLabelTokens { defaults: HusTheme.HusLabel }
 
     objectName: '__HusLabel__'
     padding: 5 * sizeRatio
     leftPadding: 8 * sizeRatio
     rightPadding: 8 * sizeRatio
     renderType: HusTheme.textRenderType
-    color: enabled ? themeSource.colorText : themeSource.colorTextDisabled
-    linkColor: enabled ? themeSource.colorLinkText : themeSource.colorTextDisabled
+    color: enabled ? tokens.colorText : tokens.colorTextDisabled
+    linkColor: enabled ? tokens.colorLinkText : tokens.colorTextDisabled
     font {
-        family: themeSource.fontFamily
-        pixelSize: parseInt(themeSource.fontSize) * sizeRatio
+        family: tokens.fontFamily
+        pixelSize: parseInt(tokens.fontSize) * sizeRatio
     }
     background: HusRectangleInternal {
         color: control.colorBg

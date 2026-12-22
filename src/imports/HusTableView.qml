@@ -52,27 +52,27 @@ HusRectangleInternal {
 
     property bool showColumnHeader: true
     property font columnHeaderTitleFont: Qt.font({
-                                                     family: themeSource.fontFamily,
-                                                     pixelSize: parseInt(themeSource.fontSize)
+                                                     family: tokens.fontFamily,
+                                                     pixelSize: parseInt(tokens.fontSize)
                                                  })
-    property color colorColumnHeaderTitle: themeSource.colorColumnTitle
-    property color colorColumnHeaderBg: themeSource.colorColumnHeaderBg
+    property color colorColumnHeaderTitle: tokens.colorColumnTitle
+    property color colorColumnHeaderBg: tokens.colorColumnHeaderBg
 
     property bool showRowHeader: true
     property font rowHeaderTitleFont: Qt.font({
-                                                  family: themeSource.fontFamily,
-                                                  pixelSize: parseInt(themeSource.fontSize)
+                                                  family: tokens.fontFamily,
+                                                  pixelSize: parseInt(tokens.fontSize)
                                               })
-    property color colorRowHeaderTitle: themeSource.colorRowTitle
-    property color colorRowHeaderBg: themeSource.colorRowHeaderBg
+    property color colorRowHeaderTitle: tokens.colorRowTitle
+    property color colorRowHeaderBg: tokens.colorRowHeaderBg
 
-    property color colorGridLine: themeSource.colorGridLine
-    property color colorResizeBlockBg: themeSource.colorResizeBlockBg
+    property color colorGridLine: tokens.colorGridLine
+    property color colorResizeBlockBg: tokens.colorResizeBlockBg
     property HusRadius radiusBg: HusRadius {
-        topLeft: themeSource.radiusBg
-        topRight: themeSource.radiusBg
+        topLeft: tokens.radiusBg
+        topRight: tokens.radiusBg
     }
-    property var themeSource: HusTheme.HusTableView
+    property HusTableViewTokens tokens: HusTableViewTokens { defaults: HusTheme.HusTableView }
 
     property alias verScrollBar: __vScrollBar
     property alias horScrollBar: __hScrollBar
@@ -247,18 +247,18 @@ HusRectangleInternal {
 
             HusIconText {
                 visible: sortDirections.indexOf('ascend') !== -1
-                colorIcon: sortMode === 'ascend' ? control.themeSource.colorIconHover :
-                                                   control.themeSource.colorIcon
+                colorIcon: sortMode === 'ascend' ? control.tokens.colorIconHover :
+                                                   control.tokens.colorIcon
                 iconSource: HusIcon.CaretUpOutlined
-                iconSize: parseInt(control.themeSource.fontSize) - 2
+                iconSize: parseInt(control.tokens.fontSize) - 2
             }
 
             HusIconText {
                 visible: sortDirections.indexOf('descend') !== -1
-                colorIcon: sortMode === 'descend' ? control.themeSource.colorIconHover :
-                                                    control.themeSource.colorIcon
+                colorIcon: sortMode === 'descend' ? control.tokens.colorIconHover :
+                                                    control.tokens.colorIcon
                 iconSource: HusIcon.CaretDownOutlined
-                iconSize: parseInt(control.themeSource.fontSize) - 2
+                iconSize: parseInt(control.tokens.fontSize) - 2
             }
         }
     }
@@ -270,7 +270,7 @@ HusRectangleInternal {
             id: __headerFilterIcon
             anchors.centerIn: parent
             iconSource: HusIcon.SearchOutlined
-            colorIcon: hovered ? control.themeSource.colorIconHover : control.themeSource.colorIcon
+            colorIcon: hovered ? control.tokens.colorIconHover : control.tokens.colorIcon
             onClicked: {
                 __filterPopup.open();
             }
@@ -651,7 +651,7 @@ HusRectangleInternal {
 
     objectName: '__HusTableView__'
     clip: true
-    color: themeSource.colorBg
+    color: tokens.colorBg
     topLeftRadius: radiusBg.topLeft
     topRightRadius: radiusBg.topRight
 
@@ -805,7 +805,7 @@ HusRectangleInternal {
         height: control.defaultColumnHeaderHeight
         anchors.left: control.showRowHeader ? __rowHeaderViewBg.right : parent.left
         anchors.right: parent.right
-        topLeftRadius: control.showRowHeader ? 0 : control.themeSource.radiusBg
+        topLeftRadius: control.showRowHeader ? 0 : control.tokens.radiusBg
         topRightRadius: control.radiusBg.topRight
         color: control.colorColumnHeaderBg
         visible: control.showColumnHeader
@@ -1020,19 +1020,19 @@ HusRectangleInternal {
                 enabled: isEnabled
                 clip: true
                 color: {
-                    if (!enabled) return control.themeSource.colorBgDisabled;
+                    if (!enabled) return control.tokens.colorBgDisabled;
                     if (__private.checkedKeysSet.has(key)) {
                         if (row == __cellView.currentHoverRow) {
-                            return HusTheme.isDark ? control.themeSource.colorCellBgDarkHoverChecked :
-                                                     control.themeSource.colorCellBgHoverChecked;
+                            return HusTheme.isDark ? control.tokens.colorCellBgDarkHoverChecked :
+                                                     control.tokens.colorCellBgHoverChecked;
                         } else {
-                            return HusTheme.isDark ? control.themeSource.colorCellBgDarkChecked :
-                                                     control.themeSource.colorCellBgChecked;
+                            return HusTheme.isDark ? control.tokens.colorCellBgDarkChecked :
+                                                     control.tokens.colorCellBgChecked;
                         }
                     } else {
-                        return row == __cellView.currentHoverRow ? control.themeSource.colorCellBgHover :
+                        return row == __cellView.currentHoverRow ? control.tokens.colorCellBgHover :
                                                                    control.alternatingRow && __rootItem.row % 2 !== 0 ?
-                                                                       control.themeSource.colorCellOddBg : control.themeSource.colorCellBg;
+                                                                       control.tokens.colorCellOddBg : control.tokens.colorCellBg;
                     }
                 }
 
