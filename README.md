@@ -68,16 +68,24 @@ Anyone can discuss through issues, QQ groups, or WeChat groups, and ultimately m
 
 ## 🤖 AI Agent Assisted Development
 
-> [!Note]
-> # Intelligent agent skills
->This warehouse provides two intelligent agent skills:
-> - **`huskarui`**：: Use Python to query the documentation, properties, and examples of HuskarUI components from the repository metadata.
-> - **`qmlpreviewer`** uses the Qt 6 `qml` runtime on Linux and Windows to preview QML and save a PNG, with clipboard support when available.
-> 
-> They are designed specifically for AI Agent programming tools such as Claude Code and Codex. It can help you:
-> - Quickly query component documents and properties
-> - Obtain scenario based development examples
-> - Automatically iterate and preview code
+The repository provides three [Agent Skills](./.agents/skills).
+
+- **`huskarui`** queries HuskarUI component APIs and examples using the bundled metadata and Python 3.
+- **`qmlpreviewer`** previews QML and captures PNGs on Linux and Windows. It requires Python 3 and the Qt 6 `qml` runtime. PNG capture also requires the `QtTest` QML module.
+- **`huskarui-release`** guides maintainers through changelogs, Gallery screenshots, tags, and GitHub releases. It requires a HuskarUI checkout, a build environment, and GitHub release permissions.
+
+Codex discovers `.agents/skills` automatically when you work in a HuskarUI checkout. To use the skills in another project, run the [Skills CLI](https://github.com/vercel-labs/skills) from that project's directory.
+
+```sh
+# List the available skills
+npx skills add mengps/HuskarUI --list
+
+# Install the HuskarUI component skill
+npx skills add mengps/HuskarUI --skill huskarui
+
+# Install it for Claude Code
+npx skills add mengps/HuskarUI --skill huskarui -a claude-code
+```
 
 👉 See [AI Agent Skill Guide](./.agents/README.md) for more details.
 

@@ -68,16 +68,24 @@ Qt Qml 的 Ant 设计组件库
 
 ## 🤖 AI Agent 辅助开发
 
-> [!Note]
-> # 智能体技能
-> 本仓库提供了两个智能体技能：
-> - **`huskarui`**：通过 Python 从仓库元数据中查询 HuskarUI 组件的文档、属性和示例。
-> - **`qmlpreviewer`** 使用 Qt 6 的 `qml` 在 Linux 和 Windows 上预览 QML 并保存 PNG，支持复制到剪贴板。
-> 
-> 它们专为 Claude Code、Codex 等 AI Agent 编程工具设计。它可以帮助你：
-> - 快速查询组件文档和属性
-> - 获取场景化的开发示例
-> - 自动迭代并预览代码
+本仓库提供三个[智能体技能](./.agents/skills)。
+
+- **`huskarui`** 使用自带的元数据查询 HuskarUI 组件 API 和示例，需要 Python 3。
+- **`qmlpreviewer`** 在 Linux 和 Windows 上预览 QML 并保存 PNG，需要 Python 3 和 Qt 6 的 `qml` 运行时。截图还需要 `QtTest` QML 模块。
+- **`huskarui-release`** 帮助维护者整理更新日志、截取 Gallery 示例、创建标签并发布 GitHub Release，需要 HuskarUI 仓库、构建环境及 GitHub 发布权限。
+
+在 HuskarUI 仓库中使用 Codex 时，它会自动发现 `.agents/skills` 中的技能。要在其他项目中使用这些技能，可在目标项目目录运行 [Skills CLI](https://github.com/vercel-labs/skills)。
+
+```sh
+# 列出可用技能
+npx skills add mengps/HuskarUI --list
+
+# 安装 HuskarUI 组件查询技能
+npx skills add mengps/HuskarUI --skill huskarui
+
+# 为 Claude Code 安装该技能
+npx skills add mengps/HuskarUI --skill huskarui -a claude-code
+```
 
 👉 查看 [AI Agent 技能使用指南](./.agents/README-zh_CN.md) 了解更多。
 
