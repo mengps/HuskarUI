@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="20" viewBox="0 0 96 20" role="img" aria-label="Ask DeepWiki">
+  <title>Ask DeepWiki</title>
+  <path fill="#555" d="M0 0h28v20H0z" />
+  <path fill="#1766b3" d="M28 0h68v20H28z" />
+  <g fill="#fff" font-family="Verdana, Arial, sans-serif" font-size="11" text-anchor="middle">
+    <text x="14" y="14">Ask</text>
+    <text x="62" y="14">DeepWiki</text>
+  </g>
+</svg>
